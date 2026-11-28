@@ -34,7 +34,8 @@ export function MedicalSimulator({ college, year, subject, sourceText, sourceNam
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [history, setHistory] = useState<MedicalSimulationResult[]>([]);
-  const contextKey = `${college}|${year}|${subject.trim()}`;
+  const safeSubject = sanitizeMedicalMetadata(subject);
+  const contextKey = `${college}|${year}|${safeSubject}`;
   const activeContext = useRef(contextKey);
   const generationRequestId = useRef(0);
 
@@ -42,7 +43,7 @@ export function MedicalSimulator({ college, year, subject, sourceText, sourceNam
     const requestContext = contextKey;
     const rows = await db.medicalSimulations.where('college').equals(college).toArray();
     if (activeContext.current !== requestContext) return;
-    setHistory(rows.filter((row) => row.year === year && (!subject.trim() || row.subject === subject.trim()))
+    setHistory(rows.filter((row) => row.year === year && (!safeSubject || row.subject === safeSubject))
       .sort((a, b) => b.completedAt - a.completedAt));
   }, [college, year, subject, contextKey]);
 
@@ -60,7 +61,7 @@ export function MedicalSimulator({ college, year, subject, sourceText, sourceNam
     setNotice('');
     let alive = true;
     void db.medicalSimulations.where('college').equals(college).toArray().then((rows) => {
-      if (alive) setHistory(rows.filter((row) => row.year === year && (!subject.trim() || row.subject === subject.trim()))
+      if (alive) setHistory(rows.filter((row) => row.year === year && (!safeSubject || row.subject === safeSubject))
         .sort((a, b) => b.completedAt - a.completedAt));
     }).catch(() => { if (alive) setError('تعذّر تحميل سجل المحاكاة المحفوظ.'); });
     return () => { alive = false; generationRequestId.current += 1; };
