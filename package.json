@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "icons": "pwa-assets-generator",
-    "start:railway": "tsx server.ts"
+    "start:railway": "tsx server.ts",
+    "textbooks:validate": "node scripts/validate-textbook-content.mjs"
   },
   "dependencies": {
     "@capacitor/core": "^6.2.0",
