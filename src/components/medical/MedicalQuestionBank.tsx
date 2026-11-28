@@ -3,7 +3,7 @@ import { AlertCircle, BookCheck, CheckCircle2, ClipboardList, Loader2, Sparkles,
 import { db, type MedicalQuestion } from '../../db';
 import { requestMedicalQuiz } from '../../lib/chatStore';
 import { filterMedicalQuestions, parseMedicalQuestions, recordMedicalAnswer, saveMedicalQuestions } from '../../lib/medicalQuestionBank';
-import { sanitizeMedicalSourceText } from '../../lib/medicalDataSanitization';
+import { sanitizeMedicalMetadata, sanitizeMedicalSourceText } from '../../lib/medicalDataSanitization';
 import { getMedicalDataEpoch, isMedicalDataClearing } from '../../lib/medicalDataPrivacy';
 
 interface Props {
@@ -27,14 +27,15 @@ export function MedicalQuestionBank({ college, year, subject, sourceText, source
   const [showAll, setShowAll] = useState(false);
   const [historyFilter, setHistoryFilter] = useState<'all' | 'weak' | 'new'>('all');
   const generationRequestId = useRef(0);
-  const contextKey = `${college}|${year}|${subject.trim()}`;
+  const safeSubject = sanitizeMedicalMetadata(subject);
+  const contextKey = `${college}|${year}|${safeSubject}`;
   const activeContext = useRef(contextKey);
 
   const refresh = useCallback(async () => {
     const requestContext = contextKey;
     const rows = await db.medicalQuestions.where('college').equals(college).toArray();
     if (activeContext.current !== requestContext) return;
-    const filtered = rows.filter((q) => q.year === year && (!subject.trim() || q.subject === subject.trim()))
+    const filtered = rows.filter((q) => q.year === year && (!safeSubject || q.subject === safeSubject))
       .sort((a, b) => (a.attempts - b.attempts) || (b.createdAt - a.createdAt));
     setQuestions(filtered);
     setActiveIndex(0);
@@ -51,7 +52,7 @@ export function MedicalQuestionBank({ college, year, subject, sourceText, source
     let alive = true;
     void db.medicalQuestions.where('college').equals(college).toArray().then((rows) => {
       if (!alive) return;
-      setQuestions(rows.filter((q) => q.year === year && (!subject.trim() || q.subject === subject.trim()))
+      setQuestions(rows.filter((q) => q.year === year && (!safeSubject || q.subject === safeSubject))
         .sort((a, b) => (a.attempts - b.attempts) || (b.createdAt - a.createdAt)));
     }).catch(() => { if (alive) setError('تعذّر تحميل بنك الأسئلة المحفوظ.'); });
     return () => { alive = false; generationRequestId.current += 1; };
@@ -126,7 +127,7 @@ export function MedicalQuestionBank({ college, year, subject, sourceText, source
       // Keep the answered question visible without resetting its feedback state.
       const refreshed = await db.medicalQuestions.where('college').equals(college).toArray();
       if (activeContext.current !== answerContext) return;
-      const filtered = refreshed.filter((q) => q.year === year && (!subject.trim() || q.subject === subject.trim()));
+      const filtered = refreshed.filter((q) => q.year === year && (!safeSubject || q.subject === safeSubject));
       const answered = filtered.find((q) => q.id === active.id);
       const others = filtered.filter((q) => q.id !== active.id).sort((a, b) => a.attempts - b.attempts);
       setQuestions([...(answered ? [answered] : []), ...others]);
