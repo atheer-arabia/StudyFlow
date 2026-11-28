@@ -103,12 +103,34 @@ export default function Library() {
     <div className="mx-auto max-w-3xl space-y-4">
       <PageTitle title="مكتبة الكتب المدرسية" subtitle="كتبك الدراسية داخل مسار، بواجهة قراءة مدمجة تعمل دون اتصال" />
 
-      <section className="card">
-        <h2 className="font-bold">كتب البكالوريا المدمجة · 2026–2027</h2>
-        <p className="mt-1 text-sm leading-6 text-muted">ستُعرض كتب الفرعين العلمي والأدبي داخل التطبيق كمواد وفصول ودروس وصفحات، عبر قارئ مسار المدمج، من دون مطالبة الطالب بتنزيل ملفات PDF أو فتحها خارج التطبيق. ستُجهّز بيانات الكتب بصيغة داخلية مناسبة للعرض، وتُحفظ محلياً لتعمل دون اتصال. لن يُضاف أي كتاب قبل التحقق من اعتماده الرسمي للعام الدراسي 2026–2027.</p>
-        <p className="mt-2 text-xs leading-5 text-muted">قد تكون سنة طباعة الكتاب أقدم من سنة الاعتماد؛ سنوثّق سنة الطباعة الفعلية. النطاق يستبعد الروسية والكردية والتربية الدينية المسيحية، والكيمياء ضمن العلمي فقط.</p>
-      </section>
-
+      {activeTextbook ? (
+        <TextbookReader book={activeTextbook} onClose={() => setActiveTextbookId(null)} />
+      ) : (
+        <>
+          <section className="card space-y-3">
+            <div>
+              <h2 className="font-bold">كتب البكالوريا المدمجة · 2026–2027</h2>
+              <p className="mt-1 text-sm leading-6 text-muted">تُقرأ كتب الفرعين العلمي والأدبي داخل مسار عبر فهرس وفصول ودروس وصفحات، دون تنزيل ملفات PDF أو فتحها خارج التطبيق. يُحفظ المحتوى المنظم محلياً ليعمل دون اتصال.</p>
+              <p className="mt-2 text-xs leading-5 text-muted">قد تكون سنة الطباعة أقدم من سنة الاعتماد. يُستبعد الروسي والكردي والتربية الدينية المسيحية، والكيمياء ضمن العلمي فقط.</p>
+            </div>
+            {VERIFIED_TEXTBOOKS.length === 0 ? (
+              <Empty>لم يُنشر أي كتاب بعد. ستظهر الكتب هنا بعد التحقق من النسخة الرسمية وتحويل محتواها إلى صيغة مسار الداخلية.</Empty>
+            ) : (
+              <div className="space-y-2">
+                {VERIFIED_TEXTBOOKS.map((book) => (
+                  <button key={book.id} type="button" onClick={() => setActiveTextbookId(book.id)}
+                    className="flex w-full items-center gap-3 rounded-xl border border-line/70 bg-base/40 p-3 text-right transition hover:border-accent/50">
+                    <BookOpen className="shrink-0 text-accent" size={21} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold">{book.title}</span>
+                      <span className="block text-xs text-muted">{book.subject} · {book.branch === 'both' ? 'مشترك' : book.branch === 'literary' ? 'أدبي' : 'علمي'} · طبعة {book.printYear}</span>
+                    </span>
+                    <span className="text-xs text-accent">قراءة</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </section>
       <form onSubmit={submit} className="card space-y-3">
         <h2 className="font-bold">ملفات PDF الشخصية</h2>
         <p className="text-sm leading-6 text-muted">هذا القسم اختياري لملفاتك الخاصة فقط، وهو منفصل عن كتب المنهاج الرسمية التي ستُقرأ داخل مسار.</p>
@@ -188,6 +210,8 @@ export default function Library() {
             ))}
           </section>
         ))
+      )}
+        </>
       )}
     </div>
   );
