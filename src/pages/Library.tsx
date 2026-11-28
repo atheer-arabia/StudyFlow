@@ -101,7 +101,7 @@ export default function Library() {
 
       <section className="card">
         <h2 className="font-bold">كتب البكالوريا 2026–2027</h2>
-        <p className="mt-1 text-sm leading-6 text-muted">لم نُدرج كتباً رسمية في المكتبة بعد؛ إذ لم نتمكن من فحص أغلفة ملفات PDF والتأكد من سنة طباعتها. ستظهر الكتب هنا بعد التحقق من أن كل نسخة تخص العام الدراسي 2026–2027.</p>
+        <p className="mt-1 text-sm leading-6 text-muted">لم نُدرج كتباً رسمية في المكتبة بعد؛ إذ لم نتمكن من فحص أغلفة ملفات PDF والتأكد من سنة طباعتها. ستظهر الكتب هنا بعد التحقق من أن كل نسخة تخص العام الدراسي 2026–2027. لن تشمل المكتبة كتب اللغة الروسية أو الكردية أو التربية الدينية المسيحية.</p>
       </section>
 
       <form onSubmit={submit} className="card space-y-3">
