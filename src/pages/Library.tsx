@@ -1,5 +1,7 @@
 import { useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
-import { ExternalLink, FileText, Plus, Trash2 } from 'lucide-react';
+import { BookOpen, ExternalLink, FileText, Plus, Trash2 } from 'lucide-react';
+import TextbookReader from '../components/TextbookReader';
+import { VERIFIED_TEXTBOOKS } from '../lib/textbookContent';
 import { useApp } from '../store';
 import { Empty, PageTitle, SubjectSelect } from '../components/ui';
 
@@ -18,6 +20,7 @@ export default function Library() {
   const getBookBlob = useApp((s) => s.getBookBlob);
 
   const [subjectId, setSubjectId] = useState<number | null>(null);
+  const [activeTextbookId, setActiveTextbookId] = useState<string | null>(null);
   const [title, setTitle] = useState('');
   const [unit, setUnit] = useState('');
   const [lesson, setLesson] = useState('');
@@ -45,6 +48,7 @@ export default function Library() {
   }, [books, filter, search]);
 
   const nameOf = (id: number | null) => subjects.find((s) => s.id === id)?.name ?? 'بدون مادة';
+  const activeTextbook = VERIFIED_TEXTBOOKS.find((book) => book.id === activeTextbookId) ?? null;
 
   const pick = async (e: ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files ?? []);
