@@ -148,19 +148,32 @@ export async function extractPdfPages(file: File, onProgress?: (page: number, to
     const worker = (await import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?url')).default as string;
     pdfjs.GlobalWorkerOptions.workerSrc = worker;
     const doc = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
-    const total = Math.min(doc.numPages, MAX_BOOK_PAGES);
-    const pages: string[] = [];
-    for (let p = 1; p <= total; p++) {
-      const content = await (await doc.getPage(p)).getTextContent();
-      const text = (content.items as { str?: string; hasEOL?: boolean }[])
-        .map((it) => (typeof it.str === 'string' ? it.str + (it.hasEOL ? '\n' : ' ') : ''))
-        .join('');
-      // NFKC يحوّل أشكال الحروف العربية المتصلة (Presentation Forms) إلى حروفها العادية
-      pages.push(normalizeText(text.normalize('NFKC')));
-      onProgress?.(p, total);
+    try {
+      if (doc.numPages > MAX_BOOK_PAGES) {
+        throw new FileTextError(`الكتاب يحتوي على أكثر من ${MAX_BOOK_PAGES} صفحة؛ قسّمه إلى ملفات أصغر ثم أعد المحاولة.`);
+      }
+      const total = doc.numPages;
+      const pages: string[] = [];
+      for (let p = 1; p <= total; p++) {
+        const page = await doc.getPage(p);
+        try {
+          const content = await page.getTextContent();
+          const text = (content.items as { str?: string; hasEOL?: boolean }[])
+            .map((it) => (typeof it.str === 'string' ? it.str + (it.hasEOL ? '\n' : ' ') : ''))
+            .join('');
+          // NFKC يحوّل أشكال الحروف العربية المتصلة (Presentation Forms) إلى حروفها العادية
+          pages.push(normalizeText(text.normalize('NFKC')));
+        } finally {
+          page.cleanup();
+        }
+        onProgress?.(p, total);
+      }
+      return pages;
+    } finally {
+      await doc.destroy();
     }
-    return pages;
-  } catch {
+  } catch (error) {
+    if (error instanceof FileTextError) throw error;
     throw new FileTextError('تعذّرت قراءة الكتاب. تأكد أنه PDF سليم وغير محمي بكلمة سر.');
   }
 }
