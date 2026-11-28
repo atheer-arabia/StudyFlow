@@ -54,7 +54,7 @@ export default function Library() {
     let added = 0;
     const errors: string[] = [];
     for (const f of files) {
-      const isPdf = f.type === 'application/pdf' || /\\.pdf$/i.test(f.name);
+      const isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
       if (!isPdf) errors.push(`«${f.name}» ليس ملفًا بصيغة PDF`);
       else if (f.size > MAX_MB * 1024 * 1024) errors.push(`حجم الملف «${f.name}» يتجاوز ${MAX_MB} م.ب`);
       else {
