@@ -3,6 +3,7 @@ import { BookOpenCheck, Clock3, Layers3, RotateCcw, Sparkles } from 'lucide-reac
 import { db, type MedicalFlashcard } from '../../db';
 import { buildMedicalFlashcards, saveMedicalFlashcards, scheduleMedicalReview, type MedicalCardSource, type MedicalCardRating } from '../../lib/medicalFlashcards';
 import { assertMedicalDataWriteAllowed, getMedicalDataEpoch, isMedicalDataClearing } from '../../lib/medicalDataPrivacy';
+import { sanitizeMedicalMetadata } from '../../lib/medicalDataSanitization';
 
 interface Props {
   analysis: MedicalCardSource | null;
@@ -25,7 +26,8 @@ export function MedicalFlashcards({ analysis, college, year, subject, sourceName
   const [revealed, setRevealed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
-  const contextKey = `${college}|${year}|${subject.trim()}`;
+  const safeSubject = sanitizeMedicalMetadata(subject);
+  const contextKey = `${college}|${year}|${safeSubject}`;
   const activeContext = useRef(contextKey);
   const now = Date.now();
 
@@ -33,7 +35,7 @@ export function MedicalFlashcards({ analysis, college, year, subject, sourceName
     const requestContext = contextKey;
     const rows = await db.medicalCards.where('college').equals(college).toArray();
     if (activeContext.current !== requestContext) return;
-    setCards(rows.filter((card) => card.year === year && (!subject.trim() || card.subject === subject.trim()))
+    setCards(rows.filter((card) => card.year === year && (!safeSubject || card.subject === safeSubject))
       .sort((a, b) => a.dueAt - b.dueAt));
   }, [college, year, subject, contextKey]);
 
@@ -44,7 +46,7 @@ export function MedicalFlashcards({ analysis, college, year, subject, sourceName
     setBusy(false);
     let alive = true;
     void db.medicalCards.where('college').equals(college).toArray().then((rows) => {
-      if (alive) setCards(rows.filter((card) => card.year === year && (!subject.trim() || card.subject === subject.trim()))
+      if (alive) setCards(rows.filter((card) => card.year === year && (!safeSubject || card.subject === safeSubject))
         .sort((a, b) => a.dueAt - b.dueAt));
     }).catch(() => { if (alive) setMessage('تعذّر تحميل البطاقات المحفوظة من الجهاز.'); });
     return () => { alive = false; };
