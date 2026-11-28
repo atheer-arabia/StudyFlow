@@ -4,6 +4,7 @@ import {
   List, Minus, Plus, Search, X,
 } from 'lucide-react';
 import type { InAppTextbook } from '../lib/textbookContent';
+import { normalizeArabicSearchText } from '../lib/textbookSearch';
 
 type ReaderLocation = { chapterId: string; lessonId: string; pageIndex: number };
 type ReaderPage = ReaderLocation & {
@@ -66,13 +67,13 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
 
   const current = pages[pagePosition];
   const currentKey = current ? locationKey(current) : '';
-  const query = search.trim().toLocaleLowerCase('ar');
+  const query = normalizeArabicSearchText(search);
   const searchResults = useMemo(() => {
     if (!query) return [];
     return pages.flatMap((item, index) => {
-      const content = [item.chapterTitle, item.lessonTitle, item.page.title,
-        ...item.page.blocks.flatMap((block) => [block.text ?? '', ...(block.items ?? [])])]
-        .join(' ').toLocaleLowerCase('ar');
+      const content = normalizeArabicSearchText([item.chapterTitle, item.lessonTitle, item.page.title,
+        ...item.page.blocks.flatMap((block) => [block.text ?? '', ...(block.items ?? []), ...(block.headers ?? []), ...(block.rows ?? []).flat()])]
+        .join(' '));
       return content.includes(query) ? [{ index, ...item }] : [];
     });
   }, [pages, query]);
@@ -213,8 +214,58 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
           </div>
           <div style={{ fontSize: `${fontSize}px` }} className="space-y-4 leading-[2]">
             {current.page.blocks.map((block, index) => {
-              if (block.type === 'heading') return <h4 key={index} className="pt-2 text-[1.15em] font-bold">{block.text}</h4>;
-              if (block.type === 'list') return <ul key={index} className="list-disc space-y-2 pr-6">{(block.items ?? []).map((item, i) => <li key={i}>{item}</li>)}</ul>;
+              if (block.type === 'heading') {
+                const HeadingTag = block.level === 1 ? 'h2' : block.level === 3 ? 'h5' : 'h4';
+                return <HeadingTag key={index} className="pt-2 text-[1.15em] font-bold">{block.text}</HeadingTag>;
+              }
+              if (block.type === 'list') {
+                const ListTag = block.ordered ? 'ol' : 'ul';
+                return <ListTag key={index} className={`space-y-2 pr-6 ${block.ordered ? 'list-decimal' : 'list-disc'}`}>{(block.items ?? []).map((item, i) => <li key={i}>{item}</li>)}</ListTag>;
+              }
+              if (block.type === 'definition') return (
+                <aside key={index} className="rounded-xl border-r-4 border-accent bg-accent/5 p-4">
+                  <p className="mb-1 text-xs font-bold text-accent">{block.label || 'تعريف'}</p>
+                  <p className="whitespace-pre-wrap font-medium">{block.text}</p>
+                </aside>
+              );
+              if (block.type === 'callout') return (
+                <aside key={index} className="rounded-xl border border-line bg-base/70 p-4">
+                  <p className="mb-1 text-xs font-bold text-accent">{block.label || (block.tone === 'warning' ? 'تنبيه' : block.tone === 'conclusion' ? 'استنتاج' : 'ملاحظة')}</p>
+                  <p className="whitespace-pre-wrap">{block.text}</p>
+                </aside>
+              );
+              if (block.type === 'poem' || block.type === 'verse') return (
+                <figure key={index} className="rounded-xl bg-base/60 p-4 text-center">
+                  <div className="grid grid-cols-2 gap-3 text-[0.95em] font-medium">
+                    <p>{block.صدر || block.text || ''}</p><p>{block.عجز || ''}</p>
+                  </div>
+                  {block.caption && <figcaption className="mt-2 text-xs text-muted">{block.caption}</figcaption>}
+                </figure>
+              );
+              if (block.type === 'table') return (
+                <figure key={index} className="space-y-1">
+                  <div className="overflow-x-auto rounded-lg border border-line">
+                    <table className="min-w-full border-collapse text-sm">
+                      {block.headers?.length ? <thead><tr>{block.headers.map((header, i) => <th key={i} className="border-b border-line bg-base px-3 py-2 text-right font-bold">{header}</th>)}</tr></thead> : null}
+                      <tbody>{(block.rows ?? []).map((row, ri) => <tr key={ri}>{row.map((cell, ci) => <td key={ci} className="border-b border-line/60 px-3 py-2 align-top">{cell}</td>)}</tr>)}</tbody>
+                    </table>
+                  </div>
+                  {block.caption && <figcaption className="text-xs text-muted">{block.caption}</figcaption>}
+                </figure>
+              );
+              if (block.type === 'formula') return (
+                <figure key={index} className="overflow-x-auto rounded-xl border border-line bg-base/60 p-4">
+                  <p className="mb-2 text-xs text-muted">معادلة</p>
+                  <pre dir="ltr" className="whitespace-pre-wrap text-center font-mono text-sm">{block.latex || block.text}</pre>
+                  {block.caption && <figcaption className="mt-2 text-xs text-muted">{block.caption}</figcaption>}
+                </figure>
+              );
+              if (block.type === 'image') return (
+                <figure key={index} className="rounded-xl border border-dashed border-line bg-base/40 p-4 text-center">
+                  <p className="text-sm font-medium">{block.alt || 'رسم أو صورة تعليمية'}</p>
+                  <p className="mt-1 text-xs text-muted">{block.caption || (block.assetId ? `وسيط: ${block.assetId}` : 'لم يُربط ملف الصورة بعد')}</p>
+                </figure>
+              );
               return <p key={index} className="whitespace-pre-wrap">{block.text}</p>;
             })}
           </div>
