@@ -52,7 +52,7 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
         </nav>
       )}
 
-      {page ? (
+      {current && page ? (
         <article className="mx-auto min-h-[48vh] max-w-2xl space-y-4 py-3">
           <div className="border-b border-line pb-3">
             <p className="text-xs text-muted">{current.chapterTitle}</p>
