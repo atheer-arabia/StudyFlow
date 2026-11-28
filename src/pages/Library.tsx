@@ -2,8 +2,6 @@ import { useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'rea
 import { ExternalLink, FileText, Plus, Trash2 } from 'lucide-react';
 import { useApp } from '../store';
 import { Empty, PageTitle, SubjectSelect } from '../components/ui';
-import type { Branch } from '../db';
-import { SYRIAN_TEXTBOOKS } from '../lib/syrianTextbooks';
 
 const MAX_MB = 200;
 
@@ -15,7 +13,6 @@ function formatSize(bytes: number): string {
 export default function Library() {
   const books = useApp((s) => s.books);
   const subjects = useApp((s) => s.subjects);
-  const currentBranch = useApp((s) => s.settings.branch);
   const addBook = useApp((s) => s.addBook);
   const removeBook = useApp((s) => s.removeBook);
   const getBookBlob = useApp((s) => s.getBookBlob);
@@ -26,7 +23,6 @@ export default function Library() {
   const [lesson, setLesson] = useState('');
   const [filter, setFilter] = useState<number | 'all'>('all');
   const [search, setSearch] = useState('');
-  const [catalogueBranch, setCatalogueBranch] = useState<Branch>(currentBranch);
   const [message, setMessage] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -47,15 +43,6 @@ export default function Library() {
     }
     return [...bySubject.entries()];
   }, [books, filter, search]);
-
-  const onlineBooks = useMemo(() => {
-    const query = search.trim().toLocaleLowerCase('ar');
-    return SYRIAN_TEXTBOOKS.filter((book) => {
-      const matchesBranch = book.branch === catalogueBranch;
-      const matchesSearch = !query || `${book.title} ${book.subject}`.toLocaleLowerCase('ar').includes(query);
-      return matchesBranch && matchesSearch;
-    });
-  }, [catalogueBranch, search]);
 
   const nameOf = (id: number | null) => subjects.find((s) => s.id === id)?.name ?? 'بدون مادة';
 
@@ -110,36 +97,11 @@ export default function Library() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-4">
-      <PageTitle title="مكتبة الكتب المدرسية" subtitle="كتب البكالوريا للفرعين العلمي والأدبي، إضافة إلى ملفات PDF التي تحفظها على جهازك" />
+      <PageTitle title="مكتبة الكتب المدرسية" subtitle="احفظ ملفات PDF على جهازك لتتمكن من فتحها دون اتصال بالإنترنت" />
 
-      <section className="card space-y-3">
-        <div>
-          <h2 className="font-bold">كتب البكالوريا السورية على الإنترنت</h2>
-          <p className="mt-1 text-xs leading-6 text-muted">روابط كتب الثالث الثانوي المنشورة للعام الدراسي 2026–2027. قد تفتح صفحة المصدر أولاً قبل الوصول إلى ملف PDF.</p>
-        </div>
-        <div className="grid grid-cols-2 gap-2" role="group" aria-label="اختيار الفرع">
-          <button type="button" aria-pressed={catalogueBranch === 'literary'} onClick={() => setCatalogueBranch('literary')} className={`btn ${catalogueBranch === 'literary' ? 'btn-primary' : 'btn-ghost'}`}>الفرع الأدبي</button>
-          <button type="button" aria-pressed={catalogueBranch === 'scientific'} onClick={() => setCatalogueBranch('scientific')} className={`btn ${catalogueBranch === 'scientific' ? 'btn-primary' : 'btn-ghost'}`}>الفرع العلمي</button>
-        </div>
-        {onlineBooks.length ? (
-          <ul className="space-y-2">
-            {onlineBooks.map((book) => (
-              <li key={book.id} className="flex items-center gap-3 rounded-xl border border-line/70 bg-base/40 p-3">
-                <FileText className="shrink-0 text-accent" size={20} />
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold">{book.title}</p>
-                  <p className="mt-0.5 text-xs text-muted">{book.subject} · {book.schoolYear} · المصدر: {book.source}</p>
-                </div>
-                <a href={book.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary !px-3 !py-1.5" aria-label={`فتح ${book.title}`}>
-                  <ExternalLink size={15} /> فتح PDF
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <Empty>لا توجد كتب تطابق البحث في هذا الفرع.</Empty>
-        )}
-        <p className="text-[11px] leading-5 text-muted">المصدر الخارجي: أفدني – مناهج سورية التعليمية. الروابط خارجية، وقد تتغير أو تتطلب الانتقال إلى صفحة تحميل.</p>
+      <section className="card">
+        <h2 className="font-bold">كتب البكالوريا 2026–2027</h2>
+        <p className="mt-1 text-sm leading-6 text-muted">لم نُدرج كتباً رسمية في المكتبة بعد؛ إذ لم نتمكن من فحص أغلفة ملفات PDF والتأكد من سنة طباعتها. ستظهر الكتب هنا بعد التحقق من أن كل نسخة تخص العام الدراسي 2026–2027.</p>
       </section>
 
       <form onSubmit={submit} className="card space-y-3">
