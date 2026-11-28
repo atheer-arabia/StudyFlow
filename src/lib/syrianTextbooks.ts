@@ -30,7 +30,7 @@ export const SYRIAN_TEXTBOOKS: SyrianTextbook[] = [
   { id: 'lit-philosophy-2', branch: 'literary', subject: 'الفلسفة والعلوم الإنسانية', title: 'الفلسفة والعلوم الإنسانية – الفصل الثاني', url: 'https://afdne.com/sy/ShoSergoIqeP', schoolYear: '2026–2027', source: 'أفدني' },
   { id: 'lit-geography', branch: 'literary', subject: 'الجغرافيا', title: 'كتاب الجغرافيا – الأدبي', url: 'https://afdne.com/sy/ShopsHWpoXN7', schoolYear: '2026–2027', source: 'أفدني' },
   { id: 'lit-history', branch: 'literary', subject: 'التاريخ', title: 'كتاب التاريخ – الأدبي', url: 'https://afdne.com/sy/ShoDPUO3zJ1n', schoolYear: '2026–2027', source: 'أفدني' },
-  { id: 'lit-national', branch: 'literary', subject: 'التربية الوطنية', title: 'كتاب التربية الوطنية – الأدبي', url: 'https://afdne.com/sy/ShoFXqE7pov9', schoolYear: '2026–2027', source: 'أفدني' },
+  { id: 'lit-national', branch: 'literary', subject: 'التربية الوطنية', title: 'كتاب التربية الوطنية – الأدبي', url: 'https://afdne.com/sy/ShoFXqE7pov9', schoolYear: 'طبعة سابقة – تحقّق من اعتمادها', source: 'أفدني' },
   { id: 'lit-christian', branch: 'literary', subject: 'التربية الدينية المسيحية', title: 'كتاب التربية الدينية المسيحية – الأدبي', url: 'https://afdne.com/sy/ShoryvGR3FhV', schoolYear: '2026–2027', source: 'أفدني' },
   { id: 'lit-islamic', branch: 'literary', subject: 'التربية الدينية الإسلامية', title: 'كتاب التربية الدينية الإسلامية – الأدبي', url: 'https://afdne.com/sy/Shoo9Dm0QRPn', schoolYear: '2026–2027', source: 'أفدني' },
   { id: 'lit-english', branch: 'literary', subject: 'اللغة الإنكليزية', title: 'كتاب اللغة الإنكليزية – الأدبي', url: 'https://afdne.com/sy/ShojmRLUe4rF', schoolYear: '2026–2027', source: 'أفدني' },
