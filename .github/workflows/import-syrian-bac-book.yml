@@ -6,6 +6,7 @@ on:
     paths:
       - "textbook-sources/syrian-bac-2026-2027.json"
       - "scripts/import-syrian-bac-book.mjs"
+      - "scripts/validate-textbook-content.mjs"
       - ".github/workflows/import-syrian-bac-book.yml"
   workflow_dispatch:
     inputs:
