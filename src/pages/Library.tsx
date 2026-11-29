@@ -92,6 +92,7 @@ export default function Library() {
         printYear: manifest.printYear ?? 'غير محددة',
         sourceUrl: manifest.sourceUrl,
         verificationNote: manifest.verificationNote,
+        contentVersion: manifest.version,
         chapters,
       };
       setActiveTextbook(textbook);
