@@ -20,7 +20,7 @@ export function normalizeArabicSearchText(value: string): string {
     .replace(/[ة]/g, 'ه')
     .toLocaleLowerCase('ar')
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
-    .replace(/\\s+/g, ' ')
+    .replace(/\s+/g, ' ')
     .trim();
 }
 
