@@ -33,6 +33,7 @@ let vectorHeavyLayoutPages = 0;
 let extractedImageAssets = 0;
 let skippedImageCandidates = 0;
 let duplicateImageCandidates = 0;
+let totalImageAssetBytes = 0;
 const coverText = [];
 const imageAssetIds = new Set();
 const imageHashes = new Map();
@@ -40,6 +41,9 @@ const imageAssetsDirName = 'assets';
 const MAX_IMAGES_PER_PAGE = 12;
 const MAX_IMAGES_PER_BOOK = 300;
 const MAX_IMAGE_PIXELS = 20_000_000;
+const MAX_IMAGE_DIMENSION = 1400;
+const MAX_IMAGE_ASSET_BYTES = 1_200_000;
+const MAX_TOTAL_IMAGE_BYTES = 90_000_000;
 const MIN_IMAGE_WIDTH = 96;
 const MIN_IMAGE_HEIGHT = 64;
 const MIN_IMAGE_BYTES = 2048;
@@ -91,21 +95,39 @@ function encodePng(image) {
     rgba = data.subarray(0, width * height * 4);
   } else return null;
 
-  const stride = width * 4;
-  const scanlines = Buffer.alloc((stride + 1) * height);
-  for (let y = 0; y < height; y++) {
-    const target = y * (stride + 1);
-    scanlines[target] = 0;
-    rgba.copy ? rgba.copy(scanlines, target + 1, y * stride, (y + 1) * stride)
-      : scanlines.set(rgba.subarray(y * stride, (y + 1) * stride), target + 1);
+  // Downscale large scans and quantize to a compact 3-3-2 palette PNG.
+  const scale = Math.min(1, MAX_IMAGE_DIMENSION / Math.max(width, height));
+  const outputWidth = Math.max(1, Math.round(width * scale));
+  const outputHeight = Math.max(1, Math.round(height * scale));
+  const scanlines = Buffer.alloc((outputWidth + 1) * outputHeight);
+  const palette = Buffer.alloc(256 * 3);
+  for (let index = 0; index < 256; index++) {
+    palette[index * 3] = Math.round(((index >> 5) & 7) * 255 / 7);
+    palette[index * 3 + 1] = Math.round(((index >> 2) & 7) * 255 / 7);
+    palette[index * 3 + 2] = Math.round((index & 3) * 255 / 3);
+  }
+  for (let y = 0; y < outputHeight; y++) {
+    const row = y * (outputWidth + 1);
+    scanlines[row] = 0;
+    const sourceY = Math.min(height - 1, Math.floor(y / scale));
+    for (let x = 0; x < outputWidth; x++) {
+      const sourceX = Math.min(width - 1, Math.floor(x / scale));
+      const sourceIndex = (sourceY * width + sourceX) * 4;
+      const alpha = rgba[sourceIndex + 3] / 255;
+      const red = Math.round(rgba[sourceIndex] * alpha + 255 * (1 - alpha));
+      const green = Math.round(rgba[sourceIndex + 1] * alpha + 255 * (1 - alpha));
+      const blue = Math.round(rgba[sourceIndex + 2] * alpha + 255 * (1 - alpha));
+      scanlines[row + 1 + x] = ((red >> 5) << 5) | ((green >> 5) << 2) | (blue >> 6);
+    }
   }
   const header = Buffer.alloc(13);
-  header.writeUInt32BE(width, 0); header.writeUInt32BE(height, 4);
-  header[8] = 8; header[9] = 6; header[10] = 0; header[11] = 0; header[12] = 0;
+  header.writeUInt32BE(outputWidth, 0); header.writeUInt32BE(outputHeight, 4);
+  header[8] = 8; header[9] = 3; header[10] = 0; header[11] = 0; header[12] = 0;
   return { bytes: Buffer.concat([
     Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
-    pngChunk('IHDR', header), pngChunk('IDAT', deflateSync(scanlines)), pngChunk('IEND', Buffer.alloc(0)),
-  ]), width, height };
+    pngChunk('IHDR', header), pngChunk('PLTE', palette),
+    pngChunk('IDAT', deflateSync(scanlines, { level: 9 })), pngChunk('IEND', Buffer.alloc(0)),
+  ]), width: outputWidth, height: outputHeight };
 }
 
 function isDecorativeOrLowValue(image, encoded) {
@@ -158,9 +180,14 @@ async function extractPageImages(page, pageNumber, operatorList, outputDir) {
     if (assetId) {
       duplicateImageCandidates++;
     } else {
+      if (encoded.bytes.length > MAX_IMAGE_ASSET_BYTES || totalImageAssetBytes + encoded.bytes.length > MAX_TOTAL_IMAGE_BYTES) {
+        skippedImageCandidates++;
+        continue;
+      }
       assetId = `img-${hash.slice(0, 20)}`;
       imageHashes.set(hash, assetId);
       imageAssetIds.add(assetId);
+      totalImageAssetBytes += encoded.bytes.length;
       await mkdir(path.join(outputDir, imageAssetsDirName), { recursive: true });
       await writeFile(path.join(outputDir, imageAssetsDirName, `${assetId}.png`), encoded.bytes);
       extractedImageAssets++;
