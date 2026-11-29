@@ -57,7 +57,7 @@ describe('Arabic textbook search', () => {
   it('builds a normalized token index and keeps printed page numbering', () => {
     const index = buildBookSearchIndex('literary-book', 1, [chapter('literary-book')]);
     expect(index.terms['اثار']).toHaveLength(1);
-    expect(index.terms['الفتى']).toHaveLength(1);
+    expect(index.terms['الفتى'.replace('ى', 'ي')]).toHaveLength(1);
     expect(index.terms['الفتاه']).toHaveLength(1);
     expect(index.terms['التاريخ'][0].pageNumber).toBe(12);
   });
