@@ -19,6 +19,7 @@ const bytes = new Uint8Array(await response.arrayBuffer());
 if (bytes.length < 1024 || new TextDecoder().decode(bytes.subarray(0, 5)) !== '%PDF-') {
   throw new Error('الاستجابة ليست ملف PDF صالحاً أو أن حجمها غير منطقي.');
 }
+const pdfByteLength = bytes.byteLength;
 const sha256 = createHash('sha256').update(bytes).digest('hex');
 const pdf = await pdfjs.getDocument({ data: bytes, useSystemFonts: true, isEvalSupported: false }).promise;
 const pages = [];
@@ -92,14 +93,14 @@ await writeFile(path.join(outputDir, 'chapter-all-pages.json'), JSON.stringify(c
 await writeFile(path.join(outputDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
 await writeFile(path.join(outputDir, 'source-audit.json'), JSON.stringify({
   bookId: book.id, sourceUrl: book.sourceUrl, finalUrl: response.url,
-  httpStatus: response.status, bytes: bytes.length, sha256, pages: pdf.numPages,
+  httpStatus: response.status, bytes: pdfByteLength, sha256, pages: pdf.numPages,
   pagesWithExtractedText: textPages, searchableRatio,
   coverSample: cover.slice(0, 5000), printYear,
   approval: 'pending-human-review',
 }, null, 2) + '\n');
 console.log(JSON.stringify({
   bookId: book.id, pages: pdf.numPages, pagesWithText: textPages,
-  searchableRatio: Number(searchableRatio.toFixed(3)), bytes: bytes.length,
+  searchableRatio: Number(searchableRatio.toFixed(3)), bytes: pdfByteLength,
   sha256, printYear, outputDir,
 }, null, 2));
 if (searchableRatio < 0.75) {
