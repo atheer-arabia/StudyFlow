@@ -13,12 +13,12 @@ on:
         description: "First book ID from the catalog"
         required: true
         type: string
-        default: "lit-geography"
+        default: "lit-english-student"
       book_id_2:
         description: "Second book ID from the catalog"
         required: true
         type: string
-        default: "lit-philosophy-1"
+        default: "lit-english-activity"
 
 permissions:
   contents: read
@@ -32,7 +32,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        book_id: ${{ fromJSON(format('["{0}","{1}"]', github.event.inputs.book_id_1 || 'lit-geography', github.event.inputs.book_id_2 || 'lit-philosophy-1')) }}
+        book_id: ${{ fromJSON(format('["{0}","{1}"]', github.event.inputs.book_id_1 || 'lit-english-student', github.event.inputs.book_id_2 || 'lit-english-activity')) }}
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
