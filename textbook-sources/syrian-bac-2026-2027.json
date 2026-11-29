@@ -1,0 +1,179 @@
+{
+  "academicYear": "2026–2027",
+  "approvalBasis": "وزارة التربية أعلنت استمرار اعتماد منهاج 2025–2026 خلال 2026–2027؛ الملفات أدناه مرشحة من نطاق المركز الوطني لتطوير المناهج ويجب فحص الغلاف والمحتوى عند الاستيراد.",
+  "books": [
+    {
+      "id": "sci-arabic",
+      "title": "اللغة العربية وآدابها",
+      "subject": "اللغة العربية",
+      "tracks": [
+        "scientific"
+      ],
+      "sourceUrl": "https://nccd.gov.sy/imges/books/Gr12/ar12al.pdf"
+    },
+    {
+      "id": "sci-biology",
+      "title": "علم الأحياء والأرض",
+      "subject": "علم الأحياء",
+      "tracks": [
+        "scientific"
+      ],
+      "sourceUrl": "https://nccd.gov.sy/imges/books/Gr12/sci12al.pdf"
+    },
+    {
+      "id": "sci-chemistry",
+      "title": "الكيمياء",
+      "subject": "الكيمياء",
+      "tracks": [
+        "scientific"
+      ],
+      "sourceUrl": "https://nccd.gov.sy/imges/books/Gr12/k12al.pdf"
+    },
+    {
+      "id": "sci-physics",
+      "title": "الفيزياء",
+      "subject": "الفيزياء",
+      "tracks": [
+        "scientific"
+      ],
+      "sourceUrl": "https://nccd.gov.sy/imges/books/Gr12/p12al.pdf"
+    },
+    {
+      "id": "sci-math-1",
+      "title": "الرياضيات – الجزء الأول",
+      "subject": "الرياضيات",
+      "tracks": [
+        "scientific"
+      ],
+      "part": "الجزء الأول",
+      "sourceUrl": "https://nccd.gov.sy/imges/books/Gr12/m12al1.pdf"
+    },
+    {
+      "id": "sci-math-2",
+      "title": "الرياضيات – الجزء الثاني",
+      "subject": "الرياضيات",
+      "tracks": [
+        "scientific"
+      ],
+      "part": "الجزء الثاني",
+      "sourceUrl": "https://nccd.gov.sy/imges/books/Gr12/m12al2.pdf"
+    },
+    {
+      "id": "sci-english-student",
+      "title": "اللغة الإنكليزية – كتاب الطالب",
+      "subject": "اللغة الإنكليزية",
+      "tracks": [
+        "scientific"
+      ],
+      "part": "كتاب الطالب",
+      "sourceUrl": "https://nccd.gov.sy/imges/books/E/e12kal.pdf"
+    },
+    {
+      "id": "sci-english-activity",
+      "title": "اللغة الإنكليزية – كتاب الأنشطة",
+      "subject": "اللغة الإنكليزية",
+      "tracks": [
+        "scientific"
+      ],
+      "part": "كتاب الأنشطة",
+      "sourceUrl": "https://nccd.gov.sy/imges/books/E/e12kal_activity.pdf"
+    },
+    {
+      "id": "lit-arabic",
+      "title": "اللغة العربية وآدابها",
+      "subject": "اللغة العربية",
+      "tracks": [
+        "literary"
+      ],
+      "sourceUrl": "https://nccd.gov.sy/imges/books/Gr12/ar12ad.pdf"
+    },
+    {
+      "id": "lit-geography",
+      "title": "الجغرافيا",
+      "subject": "الجغرافيا",
+      "tracks": [
+        "literary"
+      ],
+      "sourceUrl": "https://nccd.gov.sy/imges/books/Gr12/geo12ad.pdf"
+    },
+    {
+      "id": "lit-history",
+      "title": "التاريخ",
+      "subject": "التاريخ",
+      "tracks": [
+        "literary"
+      ],
+      "sourceUrl": "https://nccd.gov.sy/imges/books/Gr12/hi12ad.pdf"
+    },
+    {
+      "id": "lit-philosophy-1",
+      "title": "الفلسفة والعلوم الإنسانية – الفصل الأول",
+      "subject": "الفلسفة",
+      "tracks": [
+        "literary"
+      ],
+      "part": "الفصل الأول",
+      "sourceUrl": "https://nccd.gov.sy/imges/books/Gr12/f12adf1.pdf"
+    },
+    {
+      "id": "lit-philosophy-2",
+      "title": "الفلسفة والعلوم الإنسانية – الفصل الثاني",
+      "subject": "الفلسفة",
+      "tracks": [
+        "literary"
+      ],
+      "part": "الفصل الثاني",
+      "sourceUrl": "https://nccd.gov.sy/imges/books/Gr12/f12adf2.pdf"
+    },
+    {
+      "id": "lit-english-student",
+      "title": "اللغة الإنكليزية – كتاب الطالب",
+      "subject": "اللغة الإنكليزية",
+      "tracks": [
+        "literary"
+      ],
+      "part": "كتاب الطالب",
+      "sourceUrl": "https://nccd.gov.sy/imges/books/E/e12kad.pdf"
+    },
+    {
+      "id": "lit-english-activity",
+      "title": "اللغة الإنكليزية – كتاب الأنشطة",
+      "subject": "اللغة الإنكليزية",
+      "tracks": [
+        "literary"
+      ],
+      "part": "كتاب الأنشطة",
+      "sourceUrl": "https://nccd.gov.sy/imges/books/E/e12kad_activity.pdf"
+    },
+    {
+      "id": "shared-french",
+      "title": "اللغة الفرنسية",
+      "subject": "اللغة الفرنسية",
+      "tracks": [
+        "literary",
+        "scientific"
+      ],
+      "sourceUrl": "https://nccd.gov.sy/imges/books/F/f12.pdf"
+    },
+    {
+      "id": "shared-french-appendix",
+      "title": "ملحق اللغة الفرنسية",
+      "subject": "اللغة الفرنسية",
+      "tracks": [
+        "literary",
+        "scientific"
+      ],
+      "sourceUrl": "https://nccd.gov.sy/imges/books/F/f12_appendix.pdf"
+    },
+    {
+      "id": "shared-islamic",
+      "title": "التربية الدينية الإسلامية",
+      "subject": "التربية الإسلامية",
+      "tracks": [
+        "literary",
+        "scientific"
+      ],
+      "sourceUrl": "https://nccd.gov.sy/imges/books/Gr12/islm12.pdf"
+    }
+  ]
+}
