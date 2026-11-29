@@ -133,6 +133,7 @@ async function resolveImageObject(page, operator, args) {
 
 async function extractPageImages(page, pageNumber, operatorList, outputDir) {
   const extracted = [];
+  const seenOnPage = new Set();
   if (imageAssetIds.size >= MAX_IMAGES_PER_BOOK) {
     skippedImageCandidates += 1;
     return extracted;
@@ -140,7 +141,7 @@ async function extractPageImages(page, pageNumber, operatorList, outputDir) {
   const imageOps = new Set([
     pdfjs.OPS.paintImageXObject, pdfjs.OPS.paintImageXObjectRepeat,
     pdfjs.OPS.paintInlineImageXObject, pdfjs.OPS.paintInlineImageXObjectGroup,
-    pdfjs.OPS.paintImageMaskXObject, pdfjs.OPS.paintImageMaskXObjectGroup,
+    // Image-mask operators are alpha/stencil masks rather than useful page illustrations.
     pdfjs.OPS.paintJpegXObject,
   ].filter(Number.isInteger));
   for (let index = 0; index < operatorList.fnArray.length; index++) {
@@ -164,6 +165,9 @@ async function extractPageImages(page, pageNumber, operatorList, outputDir) {
       await writeFile(path.join(outputDir, imageAssetsDirName, `${assetId}.png`), encoded.bytes);
       extractedImageAssets++;
     }
+    // Do not emit the same illustration repeatedly when the PDF paints it more than once on a page.
+    if (seenOnPage.has(assetId)) continue;
+    seenOnPage.add(assetId);
     extracted.push({
       type: 'image',
       assetId,
