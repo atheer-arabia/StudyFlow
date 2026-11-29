@@ -130,16 +130,16 @@ export function searchChapterContent(
   chapter: BookChapterContent,
   rawQuery: string,
 ): TextbookSearchHit[] {
-  const query = normalizeArabicSearchText(rawQuery);
-  if (!query) return [];
+  const queryTokens = tokensOf(rawQuery);
+  if (queryTokens.length === 0) return [];
   const hits: TextbookSearchHit[] = [];
   for (const lesson of chapter.lessons) {
     for (let pageIndex = 0; pageIndex < lesson.pages.length; pageIndex++) {
       const page = lesson.pages[pageIndex];
       const originalText = [lesson.title, pageText(page)].filter(Boolean).join(' ');
       const normalized = normalizeArabicSearchText(originalText);
-      if (!normalized.includes(query)) continue;
-      const matchIndex = normalized.indexOf(query);
+      if (!queryTokens.every((token) => normalized.includes(token))) continue;
+      const matchIndex = normalized.indexOf(queryTokens[0]);
       const start = Math.max(0, Math.min(originalText.length - 1, matchIndex - 65));
       hits.push({
         chapterId: chapter.chapterId,
