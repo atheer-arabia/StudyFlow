@@ -128,8 +128,19 @@ for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
 }
 const searchableRatio = textPages / pdf.numPages;
 const cover = coverText.join('\n');
-const yearMatch = cover.match(/(?:20[0-9]{2})\s*[-–/]\s*(20[0-9]{2})|(?:20[0-9]{2})/);
-const printYear = yearMatch?.[0]?.replace(/\s/g, '') || 'غير مذكورة';
+const yearRanges = [...cover.matchAll(/(20[0-9]{2})\s*[-–/]\s*(20[0-9]{2})/g)];
+const normalizeYearRange = (first, second) => {
+  const years = [Number(first), Number(second)].sort((a, b) => a - b);
+  return `${years[0]}–${years[1]}`;
+};
+// Keep the cover's academic-year range separate from the first-printing year.
+const coverAcademicYear = yearRanges[0]
+  ? normalizeYearRange(yearRanges[0][1], yearRanges[0][2])
+  : 'غير محددة';
+const firstPrintMatch = cover.match(/طبع\s+أول\s+مرة[^\n]{0,80}?(20[0-9]{2})\s*[-–/]\s*(20[0-9]{2})/);
+const printYear = firstPrintMatch
+  ? normalizeYearRange(firstPrintMatch[1], firstPrintMatch[2])
+  : 'غير محددة';
 const safeBook = book.id.replace(/[^a-z0-9-]/g, '');
 const outputDir = path.resolve(root, outputArg, safeBook);
 await mkdir(outputDir, { recursive: true });
