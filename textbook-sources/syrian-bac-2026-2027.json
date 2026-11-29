@@ -133,7 +133,15 @@
         "literary"
       ],
       "part": "كتاب الطالب",
-      "sourceUrl": "https://nccd.gov.sy/imges/books/E/e12kad.pdf"
+      "sourceUrl": "https://nccd.gov.sy/imges/books/E/e12kad.pdf",
+      "academicStructure": [
+        {"title":"Module 1 — Learning for Life","startPage":10,"units":[{"title":"Unit 1 — Life Choices","startPage":10},{"title":"Unit 2 — Success","startPage":19}]},
+        {"title":"Module 2 — Genres of Literature 1","startPage":28,"units":[{"title":"Unit 3 — Poetry","startPage":28},{"title":"Unit 4 — Drama","startPage":36}]},
+        {"title":"Module 3 — Politics","startPage":52,"units":[{"title":"Unit 5 — Civil Rights","startPage":52},{"title":"Unit 6 — United Nations","startPage":59}]},
+        {"title":"Module 4 — Genres of Literature 2","startPage":66,"units":[{"title":"Unit 7 — Prose","startPage":66},{"title":"Unit 8 — Essays","startPage":74}]},
+        {"title":"Module 5 — Culture","startPage":88,"units":[{"title":"Unit 9 — Citizenship","startPage":88},{"title":"Unit 10 — Culture Shock","startPage":97}]},
+        {"title":"Module 6 — Masterpieces","startPage":108,"units":[{"title":"Unit 11 — Epics","startPage":108},{"title":"Unit 12 — Masterpieces","startPage":116}]}
+      ]
     },
     {
       "id": "lit-english-activity",
