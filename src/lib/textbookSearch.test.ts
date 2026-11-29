@@ -21,7 +21,7 @@ const chapter = (bookId: string, chapterId = 'chapter-1'): BookChapterContent =>
     startPage: 12,
     pages: [{
       title: 'عنوان الصفحة',
-      blocks: [{ type: 'paragraph', text: 'أَإِآثار الحضارة، والفتى والفتاة في المدرسة.' }],
+      blocks: [{ type: 'paragraph', text: 'آثَار الحضارة، والفتى والفتاة في المدرسة.' }],
     }],
   }],
 });
