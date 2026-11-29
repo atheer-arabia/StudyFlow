@@ -13,6 +13,8 @@ import {
   ensureBookSearchIndex, normalizeArabicSearchText, searchBookIndex,
 } from '../lib/textbookSearch';
 import type { BookChapterContent } from '../lib/textbookContent';
+import { renderFormulaSafely } from '../lib/textbookMath';
+import 'katex/dist/katex.min.css';
 
 type ReaderLocation = { chapterId: string; lessonId: string; pageIndex: number };
 type ReaderPage = ReaderLocation & {
@@ -78,6 +80,33 @@ function CachedTextbookImage({ bookId, assetId, alt, caption }: {
     <figure className="rounded-xl border border-dashed border-line bg-base/40 p-4 text-center">
       <p className="text-sm font-medium">{alt || 'رسم أو صورة تعليمية'}</p>
       <p className="mt-1 text-xs text-muted">الصورة غير متاحة في التخزين المحلي لهذا الجهاز</p>
+    </figure>
+  );
+}
+
+
+function TextbookFormula({ latex, caption }: { latex: string; caption?: string }) {
+  const rendered = renderFormulaSafely(latex);
+
+  return (
+    <figure className="overflow-x-auto rounded-xl border border-line bg-base/60 p-4">
+      <p className="mb-2 text-xs text-muted">معادلة</p>
+      {rendered.html ? (
+        <div
+          dir="ltr"
+          className="min-w-max text-center text-main"
+          role="img"
+          aria-label="معادلة رياضية"
+          // KaTeX generates this markup locally; trust remains disabled in its renderer.
+          dangerouslySetInnerHTML={{ __html: rendered.html }}
+        />
+      ) : (
+        <div role="alert" className="space-y-2">
+          <pre dir="ltr" className="whitespace-pre-wrap text-center font-mono text-sm">{latex || '—'}</pre>
+          <p className="text-center text-xs text-muted">تعذر تنسيق هذه المعادلة؛ عُرض نصها الأصلي بدلاً من إيقاف القارئ.</p>
+        </div>
+      )}
+      {caption && <figcaption className="mt-2 text-xs text-muted">{caption}</figcaption>}
     </figure>
   );
 }
@@ -483,11 +512,7 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
                 </figure>
               );
               if (block.type === 'formula') return (
-                <figure key={index} className="overflow-x-auto rounded-xl border border-line bg-base/60 p-4">
-                  <p className="mb-2 text-xs text-muted">معادلة</p>
-                  <pre dir="ltr" className="whitespace-pre-wrap text-center font-mono text-sm">{block.latex || block.text}</pre>
-                  {block.caption && <figcaption className="mt-2 text-xs text-muted">{block.caption}</figcaption>}
-                </figure>
+                <TextbookFormula key={index} latex={block.latex || block.text || ''} caption={block.caption} />
               );
               if (block.type === 'image') return block.assetId ? (
                 <CachedTextbookImage key={index} bookId={book.id} assetId={block.assetId}
