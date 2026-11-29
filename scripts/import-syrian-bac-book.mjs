@@ -268,8 +268,19 @@ for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
   if (!hasSearchableText) lowTextPages++;
   if (!hasSearchableText && imageObjectCount > 0) imageOnlyCandidates++;
   if (vectorHeavyLayoutCandidate) vectorHeavyLayoutPages++;
+  const humanReview = {
+    status: 'pending',
+    visualContent: 'not-reviewed',
+    pageNumberMatch: 'not-reviewed',
+    editionMatch: 'not-reviewed',
+    exclusionReason: null,
+    reviewer: null,
+    reviewedAt: null,
+    notes: '',
+  };
   pageAudit.push({
     pageNumber,
+    humanReview,
     textChars,
     textItemCount,
     imageObjectCount,
@@ -286,6 +297,7 @@ for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
       ? text.split(/\n{1,}/).map((paragraph) => ({ type: 'paragraph', text: paragraph.trim() })).filter((block) => block.text)
       : [{ type: 'callout', tone: 'warning', label: 'صفحة تحتاج معالجة بصرية', text: 'لم يُستخرج نص قابل للقراءة آلياً من هذه الصفحة؛ قد تحتوي صورة أو خريطة أو جدولاً أو تكون فارغة، ويلزم فحصها بصرياً.' }],
     visualAudit: {
+      humanReview: { ...humanReview },
       imageObjectCount,
       drawingOperatorCount,
       classification,
