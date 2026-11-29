@@ -1,15 +1,18 @@
 #!/usr/bin/env node
-import { readdir, readFile, access } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-const root = path.resolve(process.argv[2] || 'textbook-content');
+const explicitRoot = process.argv[2];
+const root = path.resolve(explicitRoot || 'textbook-content');
 const errors = [];
 const jsonFiles = [];
 
 async function walk(dir) {
   let entries;
-  try { entries = await readdir(dir, { withFileTypes: true }); }
-  catch (error) {
+  try {
+    entries = await readdir(dir, { withFileTypes: true });
+  } catch (error) {
+    if (!explicitRoot && error.code === 'ENOENT') return;
     errors.push(`تعذر فتح مجلد المحتوى: ${dir} (${error.message})`);
     return;
   }
@@ -31,12 +34,17 @@ function checkFormula(value, file, pageNumber) {
 }
 
 await walk(root);
+if (!jsonFiles.length && !explicitRoot && !errors.length) {
+  console.log('تخطي فحص المحتوى: لا توجد كتب محوّلة بعد؛ سيُفعّل الفحص تلقائياً عند إضافة ملفات الفصول.');
+  process.exit(0);
+}
 if (!jsonFiles.length) errors.push('لم يُعثر على ملفات JSON؛ لا توجد بيانات كتب لفحصها.');
 
 for (const file of jsonFiles) {
   let chapter;
-  try { chapter = JSON.parse(await readFile(file, 'utf8')); }
-  catch (error) {
+  try {
+    chapter = JSON.parse(await readFile(file, 'utf8'));
+  } catch (error) {
     errors.push(`${file}: JSON غير صالح: ${error.message}`);
     continue;
   }
@@ -63,8 +71,9 @@ for (const file of jsonFiles) {
       }
       for (const block of page.blocks) {
         if (block.type === 'image') {
-          if (!block.assetId) errors.push(`${file}: كتلة صورة بلا assetId في الصفحة ${page.pageNumber}.`);
-          else {
+          if (!block.assetId) {
+            errors.push(`${file}: كتلة صورة بلا assetId في الصفحة ${page.pageNumber}.`);
+          } else {
             const assetDir = path.join(path.dirname(file), 'assets');
             const candidates = await readdir(assetDir).catch(() => []);
             if (!candidates.some((name) => path.parse(name).name === block.assetId)) {
