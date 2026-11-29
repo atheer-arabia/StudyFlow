@@ -262,6 +262,11 @@ for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
       needsVisualReview,
     },
   });
+  // Keep the page-to-asset relationship in the structured chapter as well as the audit.
+  pages[pages.length - 1].blocks.push(...extractedImages);
+  pages[pages.length - 1].visualAudit.extractedImageCount = extractedImages.length;
+  pageAudit[pageAudit.length - 1].extractedImageAssetIds = extractedImages.map((image) => image.assetId);
+  pageAudit[pageAudit.length - 1].extractedImageCount = extractedImages.length;
   page.cleanup();
 }
 const searchableRatio = textPages / pdf.numPages;
@@ -325,6 +330,7 @@ await writeFile(path.join(outputDir, 'source-audit.json'), JSON.stringify({
   visualSummary: {
     pagesWithImages, imageOnlyCandidates, lowTextPages,
     vectorHeavyLayoutCandidates: vectorHeavyLayoutPages,
+    extractedImageAssets, skippedImageCandidates, duplicateImageCandidates,
     pagesRequiringVisualReview: pageAudit.filter((item) => item.needsVisualReview).map((item) => item.pageNumber),
   },
   pageAudit,
