@@ -29,7 +29,8 @@
     "redis": "^5.8.3",
     "tsx": "^4.20.6",
     "@capacitor/browser": "^6.0.4",
-    "@vayora/native-audio-capture": "file:./native-audio-capture"
+    "@vayora/native-audio-capture": "file:./native-audio-capture",
+    "katex": "^0.16.22"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.0",
