@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { createHash } from 'node:crypto';
 import { deflateSync } from 'node:zlib';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const root = process.cwd();
@@ -273,6 +273,35 @@ for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
   pageAudit[pageAudit.length - 1].extractedImageCount = extractedImages.length;
   page.cleanup();
 }
+// Remove assets painted on a large fraction of pages: these are usually repeated PDF ornaments, masks, or template marks.
+const repeatedDecorationThresholdPages = Math.max(8, Math.ceil(pdf.numPages * 0.15));
+const assetPageUsage = new Map();
+for (const page of pages) {
+  for (const block of page.blocks.filter((item) => item.type === 'image')) {
+    if (!assetPageUsage.has(block.assetId)) assetPageUsage.set(block.assetId, new Set());
+    assetPageUsage.get(block.assetId).add(page.pageNumber);
+  }
+}
+const repeatedDecorationAssetIds = new Set(
+  [...assetPageUsage.entries()]
+    .filter(([, pageSet]) => pageSet.size >= repeatedDecorationThresholdPages)
+    .map(([assetId]) => assetId),
+);
+if (repeatedDecorationAssetIds.size) {
+  for (const page of pages) {
+    page.blocks = page.blocks.filter((block) => block.type !== 'image' || !repeatedDecorationAssetIds.has(block.assetId));
+    page.visualAudit.extractedImageCount = page.blocks.filter((block) => block.type === 'image').length;
+  }
+  for (const audit of pageAudit) {
+    audit.extractedImageAssetIds = (audit.extractedImageAssetIds || []).filter((assetId) => !repeatedDecorationAssetIds.has(assetId));
+    audit.extractedImageCount = audit.extractedImageAssetIds.length;
+  }
+  for (const assetId of repeatedDecorationAssetIds) {
+    await rm(path.join(root, outputArg, book.id.replace(/[^a-z0-9-]/g, ''), imageAssetsDirName, `${assetId}.png`), { force: true });
+  }
+}
+const retainedImageAssets = imageAssetIds.size - repeatedDecorationAssetIds.size;
+
 const searchableRatio = textPages / pdf.numPages;
 const cover = coverText.join('\n');
 const yearRanges = [...cover.matchAll(/(20[0-9]{2})\s*[-–/]\s*(20[0-9]{2})/g)];
