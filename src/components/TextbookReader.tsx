@@ -3,7 +3,11 @@ import {
   ArrowRight, BookOpen, Bookmark, BookmarkCheck, ChevronLeft, ChevronRight,
   List, Minus, Plus, Search, X,
 } from 'lucide-react';
-import type { InAppTextbook } from '../lib/textbookContent';
+import type { InAppTextbook, TextbookBookmark, TextHighlightAndNote } from '../lib/textbookContent';
+import {
+  deleteBookmark, getReadingProgress, listBookChapters, listBookmarks,
+  listBookNotes, saveBookmark, saveHighlightOrNote, saveReadingProgress,
+} from '../lib/textbookStorage';
 import { normalizeArabicSearchText } from '../lib/textbookSearch';
 
 type ReaderLocation = { chapterId: string; lessonId: string; pageIndex: number };
@@ -41,7 +45,27 @@ function readStoredBookmarks(key: string): string[] {
 }
 
 export default function TextbookReader({ book, onClose }: { book: InAppTextbook; onClose: () => void }) {
-  const pages = useMemo<ReaderPage[]>(() => book.chapters.flatMap((chapter) =>
+  const [chapters, setChapters] = useState(book.chapters);
+  const [storageReady, setStorageReady] = useState(false);
+  const [notes, setNotes] = useState<TextHighlightAndNote[]>([]);
+  const [noteDraft, setNoteDraft] = useState('');
+
+  useEffect(() => {
+    let cancelled = false;
+    listBookChapters(book.id).then((stored) => {
+      if (cancelled || stored.length === 0) return;
+      setChapters(stored.map((chapter) => ({
+        id: chapter.chapterId,
+        title: book.chapters.find((item) => item.id === chapter.chapterId)?.title ?? chapter.chapterId,
+        lessons: chapter.lessons,
+      })));
+    }).catch(() => {
+      // Fall back to the bundled legacy model if IndexedDB is unavailable.
+    });
+    return () => { cancelled = true; };
+  }, [book.id, book.chapters]);
+
+  const pages = useMemo<ReaderPage[]>(() => chapters.flatMap((chapter) =>
     chapter.lessons.flatMap((lesson) => lesson.pages.map((page, pageIndex) => ({
       chapterId: chapter.id,
       lessonId: lesson.id,
@@ -50,20 +74,19 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
       lessonTitle: lesson.title,
       page,
     }))),
-  ), [book]);
+  ), [chapters]);
 
-  const [pagePosition, setPagePosition] = useState(() => {
-    const saved = readStoredLocation(progressKey(book.id));
-    if (!saved) return 0;
-    const index = pages.findIndex((page) => page.chapterId === saved.chapterId &&
-      page.lessonId === saved.lessonId && page.pageIndex === saved.pageIndex);
-    return index >= 0 ? index : 0;
-  });
+  const [pagePosition, setPagePosition] = useState(0);
   const [tocOpen, setTocOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [fontSize, setFontSize] = useState(17);
-  const [bookmarks, setBookmarks] = useState<string[]>(() => readStoredBookmarks(bookmarksKey(book.id)));
+  const [bookmarks, setBookmarks] = useState<TextbookBookmark[]>([]);
+  const bookmarkKeys = useMemo(() => new Set(bookmarks.map((item) => {
+    const pageIndex = pages.findIndex((page) => page.chapterId === item.chapterId &&
+      page.lessonId === item.lessonId && (page.page.pageNumber ?? page.pageIndex + 1) === item.pageNumber);
+    return pageIndex >= 0 ? locationKey(pages[pageIndex]) : '';
+  }).filter(Boolean)), [bookmarks, pages]);
 
   const current = pages[pagePosition];
   const currentKey = current ? locationKey(current) : '';
@@ -79,32 +102,84 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
   }, [pages, query]);
 
   useEffect(() => {
-    if (!current) return;
-    try {
-      localStorage.setItem(progressKey(book.id), JSON.stringify({
-        chapterId: current.chapterId,
-        lessonId: current.lessonId,
-        pageIndex: current.pageIndex,
-      }));
-    } catch {
-      // Reading remains available when browser storage is unavailable.
-    }
-  }, [book.id, current]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(bookmarksKey(book.id), JSON.stringify(bookmarks));
-    } catch {
-      // Bookmarks are a convenience; storage failure must not block reading.
-    }
-  }, [book.id, bookmarks]);
-
-  useEffect(() => {
-    setPagePosition(0);
-    setBookmarks(readStoredBookmarks(bookmarksKey(book.id)));
+    let cancelled = false;
+    setStorageReady(false);
+    Promise.all([getReadingProgress(book.id), listBookmarks(book.id), listBookNotes(book.id)])
+      .then(async ([progress, storedBookmarks, storedNotes]) => {
+        if (cancelled) return;
+        let target = progress ? pages.findIndex((page) =>
+          page.chapterId === progress.chapterId && page.lessonId === progress.lessonId &&
+          (page.page.pageNumber ?? page.pageIndex + 1) === progress.pageNumber) : -1;
+        if (target < 0) {
+          const legacy = readStoredLocation(progressKey(book.id));
+          if (legacy) target = pages.findIndex((page) => page.chapterId === legacy.chapterId &&
+            page.lessonId === legacy.lessonId && page.pageIndex === legacy.pageIndex);
+        }
+        if (target >= 0) setPagePosition(target);
+        let nextBookmarks = storedBookmarks;
+        if (nextBookmarks.length === 0) {
+          nextBookmarks = readStoredBookmarks(bookmarksKey(book.id)).flatMap((key): TextbookBookmark[] => {
+            const page = pages.find((item) => locationKey(item) === key);
+            return page ? [{
+              id: `${book.id}:${key}`, bookId: book.id, chapterId: page.chapterId,
+              lessonId: page.lessonId, pageNumber: page.page.pageNumber ?? page.pageIndex + 1,
+              label: page.page.title || page.lessonTitle, createdAt: Date.now(),
+            }] : [];
+          });
+          await Promise.all(nextBookmarks.map((item) => saveBookmark(item)));
+        }
+        setBookmarks(nextBookmarks);
+        setNotes(storedNotes);
+        setStorageReady(true);
+      }).catch(() => {
+        if (cancelled) return;
+        const legacy = readStoredLocation(progressKey(book.id));
+        if (legacy) {
+          const target = pages.findIndex((page) => page.chapterId === legacy.chapterId &&
+            page.lessonId === legacy.lessonId && page.pageIndex === legacy.pageIndex);
+          if (target >= 0) setPagePosition(target);
+        }
+        setBookmarks(readStoredBookmarks(bookmarksKey(book.id)).flatMap((key): TextbookBookmark[] => {
+          const page = pages.find((item) => locationKey(item) === key);
+          return page ? [{
+            id: `${book.id}:${key}`, bookId: book.id, chapterId: page.chapterId,
+            lessonId: page.lessonId, pageNumber: page.page.pageNumber ?? page.pageIndex + 1,
+            label: page.page.title || page.lessonTitle, createdAt: Date.now(),
+          }] : [];
+        }));
+        setStorageReady(true);
+      });
     setSearch('');
     setFontSize(17);
-  }, [book.id]);
+    return () => { cancelled = true; };
+  }, [book.id, pages]);
+
+  useEffect(() => {
+    if (!current || !storageReady) return;
+    void saveReadingProgress({
+      bookId: book.id, chapterId: current.chapterId, lessonId: current.lessonId,
+      pageNumber: current.page.pageNumber ?? current.pageIndex + 1,
+      scrollOffset: 0, updatedAt: Date.now(),
+    });
+    try {
+      localStorage.setItem(progressKey(book.id), JSON.stringify({
+        chapterId: current.chapterId, lessonId: current.lessonId, pageIndex: current.pageIndex,
+      }));
+    } catch { /* Legacy recovery copy is best-effort. */ }
+  }, [book.id, current, storageReady]);
+
+  useEffect(() => {
+    if (!storageReady) return;
+    try {
+      localStorage.setItem(bookmarksKey(book.id), JSON.stringify(
+        bookmarks.map((item) => {
+          const index = pages.findIndex((page) => page.chapterId === item.chapterId &&
+            page.lessonId === item.lessonId && (page.page.pageNumber ?? page.pageIndex + 1) === item.pageNumber);
+          return index >= 0 ? locationKey(pages[index]) : '';
+        }).filter(Boolean),
+      ));
+    } catch { /* Legacy recovery copy is best-effort. */ }
+  }, [book.id, bookmarks, pages, storageReady]);
 
   const selectPage = (index: number) => {
     if (index < 0 || index >= pages.length) return;
@@ -113,14 +188,41 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
     setSearchOpen(false);
   };
 
+  const currentBookmark = current ? bookmarks.find((item) =>
+    item.chapterId === current.chapterId && item.lessonId === current.lessonId &&
+    item.pageNumber === (current.page.pageNumber ?? current.pageIndex + 1)) : undefined;
+
   const toggleBookmark = () => {
-    if (!currentKey) return;
-    setBookmarks((existing) => existing.includes(currentKey)
-      ? existing.filter((key) => key !== currentKey)
-      : [...existing, currentKey]);
+    if (!current || !storageReady) return;
+    if (currentBookmark) {
+      setBookmarks((existing) => existing.filter((item) => item.id !== currentBookmark.id));
+      void deleteBookmark(currentBookmark.id);
+      return;
+    }
+    const bookmark: TextbookBookmark = {
+      id: `${book.id}:${currentKey}`, bookId: book.id,
+      chapterId: current.chapterId, lessonId: current.lessonId,
+      pageNumber: current.page.pageNumber ?? current.pageIndex + 1,
+      label: current.page.title || current.lessonTitle, createdAt: Date.now(),
+    };
+    setBookmarks((existing) => [...existing, bookmark]);
+    void saveBookmark(bookmark);
   };
 
-  const lessons = useMemo(() => book.chapters.flatMap((chapter) =>
+  const addNote = () => {
+    if (!current || !noteDraft.trim()) return;
+    const note: TextHighlightAndNote = {
+      id: `${book.id}:${currentKey}:note:${Date.now()}`,
+      bookId: book.id, chapterId: current.chapterId, lessonId: current.lessonId,
+      pageNumber: current.page.pageNumber ?? current.pageIndex + 1,
+      selectedText: '', color: 'gold', note: noteDraft.trim(), createdAt: Date.now(),
+    };
+    setNotes((existing) => [...existing, note]);
+    setNoteDraft('');
+    void saveHighlightOrNote(note);
+  };
+
+  const lessons = useMemo(() => chapters.flatMap((chapter) =>
     chapter.lessons.map((lesson) => ({
       chapterId: chapter.id,
       lessonId: lesson.id,
@@ -128,7 +230,7 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
       lessonTitle: lesson.title,
       firstPage: pages.findIndex((page) => page.lessonId === lesson.id && page.chapterId === chapter.id),
     })),
-  ), [book, pages]);
+  ), [chapters, pages]);
 
   const activeLessonIndex = current
     ? lessons.findIndex((lesson) => lesson.lessonId === current.lessonId && lesson.chapterId === current.chapterId)
@@ -179,7 +281,7 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
           {bookmarks.length > 0 && (
             <div className="mt-3 border-t border-line pt-2">
               <p className="px-3 py-1 text-xs font-semibold text-muted">الصفحات المحفوظة</p>
-              {pages.map((item, index) => bookmarks.includes(locationKey(item)) ? (
+              {pages.map((item, index) => bookmarkKeys.has(locationKey(item)) ? (
                 <button key={locationKey(item)} type="button" onClick={() => selectPage(index)}
                   className="block w-full rounded-lg px-3 py-2 text-right text-sm hover:bg-base">
                   <span className="block text-[11px] text-muted">{item.chapterTitle} · {item.lessonTitle}</span>{item.page.title || `صفحة ${item.pageIndex + 1}`}
@@ -199,9 +301,9 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
               <p className="mt-1 text-xs text-muted">{current.page.title}</p>
             </div>
             <button type="button" className="btn btn-ghost !px-2" onClick={toggleBookmark}
-              aria-label={bookmarks.includes(currentKey) ? 'إزالة العلامة المرجعية' : 'حفظ الصفحة بعلامة مرجعية'}
-              title={bookmarks.includes(currentKey) ? 'إزالة العلامة المرجعية' : 'حفظ الصفحة'}>
-              {bookmarks.includes(currentKey) ? <BookmarkCheck size={19} className="text-accent" /> : <Bookmark size={19} />}
+              aria-label={currentBookmark ? 'إزالة العلامة المرجعية' : 'حفظ الصفحة بعلامة مرجعية'}
+              title={currentBookmark ? 'إزالة العلامة المرجعية' : 'حفظ الصفحة'}>
+              {currentBookmark ? <BookmarkCheck size={19} className="text-accent" /> : <Bookmark size={19} />}
             </button>
           </div>
           <div className="flex items-center justify-between rounded-lg bg-base/50 px-3 py-2">
@@ -274,6 +376,16 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
         <p className="py-16 text-center text-sm text-muted">لا يوجد محتوى في هذا الكتاب بعد.</p>
       )}
 
+      <section className="space-y-3 rounded-xl border border-line p-3" aria-label="ملاحظات القراءة">
+        <h4 className="text-sm font-bold">ملاحظاتي على هذه الصفحة</h4>
+        <textarea className="input min-h-20 w-full" value={noteDraft} onChange={(event) => setNoteDraft(event.target.value)}
+          placeholder="أضف ملاحظة دراسية…" aria-label="ملاحظة دراسية" />
+        <button type="button" className="btn btn-secondary" onClick={addNote} disabled={!noteDraft.trim() || !current}>حفظ الملاحظة</button>
+        {notes.filter((note) => current && note.chapterId === current.chapterId &&
+          note.lessonId === current.lessonId && note.pageNumber === (current.page.pageNumber ?? current.pageIndex + 1))
+          .map((note) => <p key={note.id} className="rounded-lg bg-base/60 p-3 text-sm whitespace-pre-wrap">{note.note}</p>)}
+      </section>
+
       <footer className="space-y-2 border-t border-line pt-3">
         <div className="h-1.5 overflow-hidden rounded-full bg-base" role="progressbar" aria-label="تقدم القراءة"
           aria-valuemin={0} aria-valuemax={pages.length} aria-valuenow={current ? pagePosition + 1 : 0}>
@@ -287,7 +399,7 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
           <button type="button" className="btn btn-primary" onClick={() => selectPage(pagePosition + 1)} disabled={pagePosition >= pages.length - 1}>التالي <ChevronLeft size={17} /></button>
         </div>
       </footer>
-      <p className="flex items-center justify-center gap-2 text-[11px] text-muted"><BookOpen size={14} /> يُحفظ موضع القراءة والعلامات على هذا الجهاز</p>
+      <p className="flex items-center justify-center gap-2 text-[11px] text-muted"><BookOpen size={14} /> تُحفظ القراءة والعلامات والملاحظات محلياً داخل مسار</p>
     </section>
   );
 }
