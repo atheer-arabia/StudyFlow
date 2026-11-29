@@ -363,7 +363,9 @@ await writeFile(path.join(outputDir, 'source-audit.json'), JSON.stringify({
   visualSummary: {
     pagesWithImages, imageOnlyCandidates, lowTextPages,
     vectorHeavyLayoutCandidates: vectorHeavyLayoutPages,
-    extractedImageAssets, skippedImageCandidates, duplicateImageCandidates,
+    extractedImageAssets: retainedImageAssets, skippedImageCandidates, duplicateImageCandidates,
+    repeatedDecorationAssets: repeatedDecorationAssetIds.size,
+    repeatedDecorationThresholdPages,
     pagesRequiringVisualReview: pageAudit.filter((item) => item.needsVisualReview).map((item) => item.pageNumber),
   },
   pageAudit,
@@ -373,7 +375,14 @@ console.log(JSON.stringify({
   bookId: book.id, pages: pdf.numPages, pagesWithText: textPages,
   searchableRatio: Number(searchableRatio.toFixed(3)), bytes: pdfByteLength,
   sha256, printYear,
-  visualSummary: { pagesWithImages, imageOnlyCandidates, lowTextPages, vectorHeavyLayoutCandidates: vectorHeavyLayoutPages, extractedImageAssets, skippedImageCandidates, duplicateImageCandidates },
+  visualSummary: {
+    pagesWithImages, imageOnlyCandidates, lowTextPages,
+    vectorHeavyLayoutCandidates: vectorHeavyLayoutPages,
+    extractedImageAssets: retainedImageAssets,
+    skippedImageCandidates, duplicateImageCandidates,
+    repeatedDecorationAssets: repeatedDecorationAssetIds.size,
+    repeatedDecorationThresholdPages,
+  },
   outputDir,
 }, null, 2));
 if (searchableRatio < 0.75) {
