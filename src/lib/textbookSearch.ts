@@ -2,6 +2,7 @@ import type { BookChapterContent } from './textbookContent';
 import {
   getSearchIndex,
   saveSearchIndex,
+  listBookManifests,
   type SearchIndexPosting,
   type SearchIndexRecord,
 } from './textbookStorage';
@@ -133,8 +134,9 @@ export function searchChapterContent(
   if (!query) return [];
   const hits: TextbookSearchHit[] = [];
   for (const lesson of chapter.lessons) {
-    for (const page of lesson.pages) {
-      const originalText = pageText(page);
+    for (let pageIndex = 0; pageIndex < lesson.pages.length; pageIndex++) {
+      const page = lesson.pages[pageIndex];
+      const originalText = [lesson.title, pageText(page)].filter(Boolean).join(' ');
       const normalized = normalizeArabicSearchText(originalText);
       if (!normalized.includes(query)) continue;
       const matchIndex = normalized.indexOf(query);
@@ -142,7 +144,7 @@ export function searchChapterContent(
       hits.push({
         chapterId: chapter.chapterId,
         lessonId: lesson.id,
-        pageNumber: page.pageNumber ?? lesson.startPage ?? 1,
+        pageNumber: page.pageNumber ?? (lesson.startPage ?? 1) + pageIndex,
         pageTitle: page.title,
         excerpt: originalText.slice(start, Math.min(originalText.length, start + 180)),
         matchedText: rawQuery.trim(),
@@ -150,4 +152,44 @@ export function searchChapterContent(
     }
   }
   return hits;
+}
+
+
+export interface SearchAcrossBooksOptions {
+  bookIds?: string[];
+  tracks?: Array<'literary' | 'scientific'>;
+  limit?: number;
+}
+export interface SearchAcrossBooksHit extends TextbookSearchHit {
+  bookId: string;
+  bookTitle: string;
+  subject: string;
+  tracks: Array<'literary' | 'scientific'>;
+}
+
+/** Search persisted indexes across the selected books and/or school tracks. */
+export async function searchAcrossBooks(
+  rawQuery: string,
+  options: SearchAcrossBooksOptions = {},
+): Promise<SearchAcrossBooksHit[]> {
+  if (tokensOf(rawQuery).length === 0) return [];
+  const manifests = await listBookManifests();
+  const selectedIds = options.bookIds ? new Set(options.bookIds) : null;
+  const selectedTracks = options.tracks ? new Set(options.tracks) : null;
+  const selected = manifests.filter((manifest) =>
+    (!selectedIds || selectedIds.has(manifest.id)) &&
+    (!selectedTracks || manifest.tracks.some((track) => selectedTracks.has(track))));
+  const results = await Promise.all(selected.map(async (manifest) => {
+    const hits = await searchBookIndex(manifest.id, manifest.version, rawQuery);
+    return hits.map((hit) => ({
+      ...hit,
+      bookId: manifest.id,
+      bookTitle: manifest.title,
+      subject: manifest.subject,
+      tracks: manifest.tracks,
+    }));
+  }));
+  return results.flat()
+    .sort((a, b) => a.bookTitle.localeCompare(b.bookTitle, 'ar') || a.pageNumber - b.pageNumber)
+    .slice(0, Math.max(1, options.limit ?? 100));
 }
