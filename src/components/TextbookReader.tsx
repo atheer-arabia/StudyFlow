@@ -19,6 +19,7 @@ type ReaderPage = ReaderLocation & {
 
 const progressKey = (bookId: string) => `masar:textbook-progress:${bookId}`;
 const bookmarksKey = (bookId: string) => `masar:textbook-bookmarks:${bookId}`;
+const notesKey = (bookId: string) => `masar:textbook-notes:${bookId}`;
 const locationKey = (location: ReaderLocation) =>
   `${location.chapterId}:${location.lessonId}:${location.pageIndex}`;
 
@@ -80,21 +81,27 @@ function CachedTextbookImage({ bookId, assetId, alt, caption }: {
 export default function TextbookReader({ book, onClose }: { book: InAppTextbook; onClose: () => void }) {
   const [chapters, setChapters] = useState(book.chapters);
   const [storageReady, setStorageReady] = useState(false);
+  const [chaptersReady, setChaptersReady] = useState(false);
   const [notes, setNotes] = useState<TextHighlightAndNote[]>([]);
   const [noteDraft, setNoteDraft] = useState('');
 
   useEffect(() => {
     let cancelled = false;
+    setChaptersReady(false);
     setChapters(book.chapters);
     listBookChapters(book.id).then((stored) => {
-      if (cancelled || stored.length === 0) return;
-      setChapters(stored.map((chapter) => ({
-        id: chapter.chapterId,
-        title: book.chapters.find((item) => item.id === chapter.chapterId)?.title ?? chapter.chapterId,
-        lessons: chapter.lessons,
-      })));
+      if (cancelled) return;
+      if (stored.length > 0) {
+        setChapters(stored.map((chapter) => ({
+          id: chapter.chapterId,
+          title: book.chapters.find((item) => item.id === chapter.chapterId)?.title ?? chapter.chapterId,
+          lessons: chapter.lessons,
+        })));
+      }
+      setChaptersReady(true);
     }).catch(() => {
       // Fall back to the bundled legacy model if IndexedDB is unavailable.
+      if (!cancelled) setChaptersReady(true);
     });
     return () => { cancelled = true; };
   }, [book.id, book.chapters]);
@@ -136,6 +143,7 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
   }, [pages, query]);
 
   useEffect(() => {
+    if (!chaptersReady) return;
     let cancelled = false;
     setStorageReady(false);
     Promise.all([getReadingProgress(book.id), listBookmarks(book.id), listBookNotes(book.id)])
@@ -163,7 +171,19 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
           await Promise.all(nextBookmarks.map((item) => saveBookmark(item)));
         }
         setBookmarks(nextBookmarks);
-        setNotes(storedNotes);
+        let nextNotes = storedNotes;
+        if (nextNotes.length === 0) {
+          try {
+            const legacyNotes: unknown = JSON.parse(localStorage.getItem(notesKey(book.id)) ?? '[]');
+            if (Array.isArray(legacyNotes)) {
+              nextNotes = legacyNotes.filter((item): item is TextHighlightAndNote =>
+                item && typeof item === 'object' && typeof item.id === 'string' &&
+                typeof item.note === 'string' && item.bookId === book.id);
+              await Promise.all(nextNotes.map((item) => saveHighlightOrNote(item)));
+            }
+          } catch { /* Ignore malformed or unavailable legacy notes. */ }
+        }
+        setNotes(nextNotes);
         setStorageReady(true);
       }).catch(() => {
         if (cancelled) return;
@@ -181,12 +201,18 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
             label: page.page.title || page.lessonTitle, createdAt: Date.now(),
           }] : [];
         }));
+        try {
+          const legacyNotes: unknown = JSON.parse(localStorage.getItem(notesKey(book.id)) ?? '[]');
+          if (Array.isArray(legacyNotes)) setNotes(legacyNotes.filter((item): item is TextHighlightAndNote =>
+            item && typeof item === 'object' && typeof item.id === 'string' &&
+            typeof item.note === 'string' && item.bookId === book.id));
+        } catch { /* Ignore unavailable legacy notes. */ }
         setStorageReady(true);
       });
     setSearch('');
     setFontSize(17);
     return () => { cancelled = true; };
-  }, [book.id, pages]);
+  }, [book.id, pages, chaptersReady]);
 
   useEffect(() => {
     if (!current || !storageReady) return;
@@ -419,7 +445,7 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
         <h4 className="text-sm font-bold">ملاحظاتي على هذه الصفحة</h4>
         <textarea className="input min-h-20 w-full" value={noteDraft} onChange={(event) => setNoteDraft(event.target.value)}
           placeholder="أضف ملاحظة دراسية…" aria-label="ملاحظة دراسية" />
-        <button type="button" className="btn btn-secondary" onClick={addNote} disabled={!noteDraft.trim() || !current}>حفظ الملاحظة</button>
+        <button type="button" className="btn btn-secondary" onClick={addNote} disabled={!noteDraft.trim() || !current || !storageReady}>حفظ الملاحظة</button>
         {notes.filter((note) => current && note.chapterId === current.chapterId &&
           note.lessonId === current.lessonId && note.pageNumber === (current.page.pageNumber ?? current.pageIndex + 1))
           .map((note) => <p key={note.id} className="rounded-lg bg-base/60 p-3 text-sm whitespace-pre-wrap">{note.note}</p>)}
