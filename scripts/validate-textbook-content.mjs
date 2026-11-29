@@ -65,6 +65,22 @@ for (const file of jsonFiles) {
       if (!Number.isInteger(page.pageNumber) || page.pageNumber < 1) {
         errors.push(`${file}: رقم صفحة غير صالح في الدرس ${lesson.id}.`);
       } else pageNumbers.push(page.pageNumber);
+      const review = page.visualAudit?.humanReview;
+      if (!review || !['pending', 'reviewed', 'excluded'].includes(review.status)) {
+        errors.push(`${file}: سجل المراجعة البشرية مفقود أو حالته غير صالحة في الصفحة ${page.pageNumber}.`);
+      } else {
+        for (const field of ['visualContent', 'pageNumberMatch', 'editionMatch']) {
+          if (typeof review[field] !== 'string' || !review[field]) {
+            errors.push(`${file}: حقل المراجعة ${field} مفقود في الصفحة ${page.pageNumber}.`);
+          }
+        }
+        if (review.status === 'excluded' && !review.exclusionReason) {
+          errors.push(`${file}: يجب توثيق سبب الاستبعاد في الصفحة ${page.pageNumber}.`);
+        }
+        if (review.status === 'reviewed' && (!review.reviewer || !review.reviewedAt)) {
+          errors.push(`${file}: المراجعة المكتملة تتطلب اسم المراجع وتاريخها في الصفحة ${page.pageNumber}.`);
+        }
+      }
       if (!Array.isArray(page.blocks)) {
         errors.push(`${file}: blocks يجب أن تكون مصفوفة في الصفحة ${page.pageNumber}.`);
         continue;
