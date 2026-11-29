@@ -7,19 +7,19 @@ import {
   type SearchIndexRecord,
 } from './textbookStorage';
 
-const ARABIC_DIACRITICS = /[\\u0610-\\u061A\\u064B-\\u065F\\u0670\\u06D6-\\u06ED]/g;
+const ARABIC_DIACRITICS = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g;
 
 /** Normalization is search-only; the original textbook text is never modified. */
 export function normalizeArabicSearchText(value: string): string {
   return value
     .normalize('NFKC')
     .replace(ARABIC_DIACRITICS, '')
-    .replace(/[\\u0640]/g, '')
+    .replace(/[\u0640]/g, '')
     .replace(/[أإآٱ]/g, 'ا')
     .replace(/[ى]/g, 'ي')
     .replace(/[ة]/g, 'ه')
     .toLocaleLowerCase('ar')
-    .replace(/[^\\p{L}\\p{N}]+/gu, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .replace(/\\s+/g, ' ')
     .trim();
 }
