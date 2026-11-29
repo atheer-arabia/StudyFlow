@@ -53,6 +53,14 @@ export async function getBookChapter(bookId: string, chapterId: string): Promise
   return textbookDb.chapters.get([bookId, chapterId]);
 }
 
+export async function listBookChapters(bookId: string): Promise<BookChapterContent[]> {
+  return textbookDb.chapters.where('bookId').equals(bookId).toArray();
+}
+
+export async function getBookAsset(bookId: string, assetId: string): Promise<TextbookAsset | undefined> {
+  return textbookDb.assets.get([bookId, assetId]);
+}
+
 export async function saveBookAsset(asset: TextbookAsset): Promise<void> {
   await textbookDb.assets.put(asset);
 }
