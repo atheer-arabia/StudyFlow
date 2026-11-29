@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import type { InAppTextbook, TextbookBookmark, TextHighlightAndNote } from '../lib/textbookContent';
 import {
-  deleteBookmark, getReadingProgress, listBookChapters, listBookmarks,
+  deleteBookmark, getBookAsset, getReadingProgress, listBookChapters, listBookmarks,
   listBookNotes, saveBookmark, saveHighlightOrNote, saveReadingProgress,
 } from '../lib/textbookStorage';
 import { normalizeArabicSearchText } from '../lib/textbookSearch';
@@ -44,6 +44,39 @@ function readStoredBookmarks(key: string): string[] {
   }
 }
 
+function CachedTextbookImage({ bookId, assetId, alt, caption }: {
+  bookId: string; assetId: string; alt: string; caption?: string;
+}) {
+  const [src, setSrc] = useState<string | null>(null);
+  useEffect(() => {
+    let objectUrl: string | null = null;
+    let cancelled = false;
+    getBookAsset(bookId, assetId).then((asset) => {
+      if (cancelled || !asset || !(asset.blob instanceof Blob) || asset.blob.size === 0) return;
+      objectUrl = URL.createObjectURL(asset.blob);
+      setSrc(objectUrl);
+    }).catch(() => {
+      // Never request a remote asset before checking the local Blob store.
+    });
+    return () => {
+      cancelled = true;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [bookId, assetId]);
+
+  return src ? (
+    <figure className="space-y-1">
+      <img src={src} alt={alt || 'صورة تعليمية'} className="mx-auto max-h-[70vh] max-w-full rounded-lg object-contain" />
+      {caption && <figcaption className="text-center text-xs text-muted">{caption}</figcaption>}
+    </figure>
+  ) : (
+    <figure className="rounded-xl border border-dashed border-line bg-base/40 p-4 text-center">
+      <p className="text-sm font-medium">{alt || 'رسم أو صورة تعليمية'}</p>
+      <p className="mt-1 text-xs text-muted">الصورة غير متاحة في التخزين المحلي لهذا الجهاز</p>
+    </figure>
+  );
+}
+
 export default function TextbookReader({ book, onClose }: { book: InAppTextbook; onClose: () => void }) {
   const [chapters, setChapters] = useState(book.chapters);
   const [storageReady, setStorageReady] = useState(false);
@@ -52,6 +85,7 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
 
   useEffect(() => {
     let cancelled = false;
+    setChapters(book.chapters);
     listBookChapters(book.id).then((stored) => {
       if (cancelled || stored.length === 0) return;
       setChapters(stored.map((chapter) => ({
@@ -160,6 +194,8 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
       bookId: book.id, chapterId: current.chapterId, lessonId: current.lessonId,
       pageNumber: current.page.pageNumber ?? current.pageIndex + 1,
       scrollOffset: 0, updatedAt: Date.now(),
+    }).catch(() => {
+      // Keep the localStorage recovery copy below when IndexedDB is unavailable.
     });
     try {
       localStorage.setItem(progressKey(book.id), JSON.stringify({
@@ -196,7 +232,7 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
     if (!current || !storageReady) return;
     if (currentBookmark) {
       setBookmarks((existing) => existing.filter((item) => item.id !== currentBookmark.id));
-      void deleteBookmark(currentBookmark.id);
+      void deleteBookmark(currentBookmark.id).catch(() => { /* Local fallback remains available. */ });
       return;
     }
     const bookmark: TextbookBookmark = {
@@ -206,7 +242,7 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
       label: current.page.title || current.lessonTitle, createdAt: Date.now(),
     };
     setBookmarks((existing) => [...existing, bookmark]);
-    void saveBookmark(bookmark);
+    void saveBookmark(bookmark).catch(() => { /* Local fallback remains available. */ });
   };
 
   const addNote = () => {
@@ -219,7 +255,7 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
     };
     setNotes((existing) => [...existing, note]);
     setNoteDraft('');
-    void saveHighlightOrNote(note);
+    void saveHighlightOrNote(note).catch(() => { /* In-memory note remains visible for this session. */ });
   };
 
   const lessons = useMemo(() => chapters.flatMap((chapter) =>
@@ -362,10 +398,13 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
                   {block.caption && <figcaption className="mt-2 text-xs text-muted">{block.caption}</figcaption>}
                 </figure>
               );
-              if (block.type === 'image') return (
+              if (block.type === 'image') return block.assetId ? (
+                <CachedTextbookImage key={index} bookId={book.id} assetId={block.assetId}
+                  alt={block.alt || 'صورة تعليمية'} caption={block.caption} />
+              ) : (
                 <figure key={index} className="rounded-xl border border-dashed border-line bg-base/40 p-4 text-center">
                   <p className="text-sm font-medium">{block.alt || 'رسم أو صورة تعليمية'}</p>
-                  <p className="mt-1 text-xs text-muted">{block.caption || (block.assetId ? `وسيط: ${block.assetId}` : 'لم يُربط ملف الصورة بعد')}</p>
+                  <p className="mt-1 text-xs text-muted">لم يُحدد معرّف للصورة</p>
                 </figure>
               );
               return <p key={index} className="whitespace-pre-wrap">{block.text}</p>;
