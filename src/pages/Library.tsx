@@ -1,7 +1,9 @@
-import { useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { BookOpen, ExternalLink, FileText, Plus, Trash2 } from 'lucide-react';
 import TextbookReader from '../components/TextbookReader';
-import { VERIFIED_TEXTBOOKS } from '../lib/textbookContent';
+import { VERIFIED_TEXTBOOKS, type BookManifest, type InAppTextbook } from '../lib/textbookContent';
+import { listBookChapters, listBookManifests } from '../lib/textbookStorage';
+import { ensureBookSearchIndex } from '../lib/textbookSearch';
 import { useApp } from '../store';
 import { Empty, PageTitle, SubjectSelect } from '../components/ui';
 
@@ -20,7 +22,9 @@ export default function Library() {
   const getBookBlob = useApp((s) => s.getBookBlob);
 
   const [subjectId, setSubjectId] = useState<number | null>(null);
-  const [activeTextbookId, setActiveTextbookId] = useState<string | null>(null);
+  const [activeTextbook, setActiveTextbook] = useState<InAppTextbook | null>(null);
+  const [officialManifests, setOfficialManifests] = useState<BookManifest[]>([]);
+  const [manifestLoading, setManifestLoading] = useState(true);
   const [title, setTitle] = useState('');
   const [unit, setUnit] = useState('');
   const [lesson, setLesson] = useState('');
@@ -29,6 +33,18 @@ export default function Library() {
   const [message, setMessage] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    listBookManifests().then((items) => {
+      if (!cancelled) setOfficialManifests(items);
+    }).catch(() => {
+      if (!cancelled) setOfficialManifests([]);
+    }).finally(() => {
+      if (!cancelled) setManifestLoading(false);
+    });
+    return () => { cancelled = true; };
+  }, []);
 
   const grouped = useMemo(() => {
     const query = search.trim().toLocaleLowerCase('ar');
@@ -48,7 +64,43 @@ export default function Library() {
   }, [books, filter, search]);
 
   const nameOf = (id: number | null) => subjects.find((s) => s.id === id)?.name ?? 'بدون مادة';
-  const activeTextbook = VERIFIED_TEXTBOOKS.find((book) => book.id === activeTextbookId) ?? null;
+  const openManifestBook = async (manifest: BookManifest) => {
+    setBusy(true);
+    try {
+      const storedChapters = await listBookChapters(manifest.id);
+      if (storedChapters.length === 0) {
+        setMessage({ kind: 'err', text: 'بيانات فصول هذا الكتاب غير موجودة على الجهاز بعد.' });
+        return;
+      }
+      await ensureBookSearchIndex(manifest.id, manifest.version, storedChapters);
+      const chapters = manifest.toc.map((tocChapter) => {
+        const content = storedChapters.find((chapter) => chapter.chapterId === tocChapter.id);
+        return {
+          id: tocChapter.id,
+          title: tocChapter.title,
+          startPage: tocChapter.startPage,
+          endPage: tocChapter.endPage,
+          lessons: content?.lessons ?? [],
+        };
+      });
+      const textbook: InAppTextbook = {
+        id: manifest.id,
+        title: manifest.title,
+        subject: manifest.subject,
+        branch: manifest.tracks.length > 1 ? 'both' : manifest.tracks[0],
+        approvalYear: '2026–2027',
+        printYear: manifest.printYear ?? 'غير محددة',
+        sourceUrl: manifest.sourceUrl,
+        verificationNote: manifest.verificationNote,
+        chapters,
+      };
+      setActiveTextbook(textbook);
+    } catch {
+      setMessage({ kind: 'err', text: 'تعذّر تجهيز الكتاب من التخزين المحلي.' });
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const pick = async (e: ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files ?? []);
@@ -104,7 +156,7 @@ export default function Library() {
       <PageTitle title="مكتبة الكتب المدرسية" subtitle="كتبك الدراسية داخل مسار، بواجهة قراءة مدمجة تعمل دون اتصال" />
 
       {activeTextbook ? (
-        <TextbookReader book={activeTextbook} onClose={() => setActiveTextbookId(null)} />
+        <TextbookReader book={activeTextbook} onClose={() => setActiveTextbook(null)} />
       ) : (
         <>
           <section className="card space-y-3">
@@ -113,12 +165,27 @@ export default function Library() {
               <p className="mt-1 text-sm leading-6 text-muted">تُقرأ كتب الفرعين العلمي والأدبي داخل مسار عبر فهرس وفصول ودروس وصفحات، دون تنزيل ملفات PDF أو فتحها خارج التطبيق. يُحفظ المحتوى المنظم محلياً ليعمل دون اتصال.</p>
               <p className="mt-2 text-xs leading-5 text-muted">قد تكون سنة الطباعة أقدم من سنة الاعتماد. يُستبعد الروسي والكردي والتربية الدينية المسيحية، والكيمياء ضمن العلمي فقط.</p>
             </div>
-            {VERIFIED_TEXTBOOKS.length === 0 ? (
-              <Empty>لم يُنشر أي كتاب بعد. ستظهر الكتب هنا بعد التحقق من النسخة الرسمية وتحويل محتواها إلى صيغة مسار الداخلية.</Empty>
-            ) : (
+            {manifestLoading ? (
+              <p className="text-sm text-muted">جارٍ تحميل فهرس الكتب المحفوظة…</p>
+            ) : officialManifests.length > 0 ? (
+              <div className="space-y-2">
+                {officialManifests.map((manifest) => (
+                  <button key={manifest.id} type="button" onClick={() => void openManifestBook(manifest)}
+                    disabled={busy}
+                    className="flex w-full items-center gap-3 rounded-xl border border-line/70 bg-base/40 p-3 text-right transition hover:border-accent/50 disabled:opacity-50">
+                    <BookOpen className="shrink-0 text-accent" size={21} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold">{manifest.title}</span>
+                      <span className="block text-xs text-muted">{manifest.subject} · {manifest.tracks.length > 1 ? 'مشترك' : manifest.tracks[0] === 'literary' ? 'أدبي' : 'علمي'} · {manifest.academicYear} · {manifest.totalPages} صفحة</span>
+                    </span>
+                    <span className="text-xs text-accent">قراءة</span>
+                  </button>
+                ))}
+              </div>
+            ) : VERIFIED_TEXTBOOKS.length > 0 ? (
               <div className="space-y-2">
                 {VERIFIED_TEXTBOOKS.map((book) => (
-                  <button key={book.id} type="button" onClick={() => setActiveTextbookId(book.id)}
+                  <button key={book.id} type="button" onClick={() => setActiveTextbook(book)}
                     className="flex w-full items-center gap-3 rounded-xl border border-line/70 bg-base/40 p-3 text-right transition hover:border-accent/50">
                     <BookOpen className="shrink-0 text-accent" size={21} />
                     <span className="min-w-0 flex-1">
@@ -129,6 +196,8 @@ export default function Library() {
                   </button>
                 ))}
               </div>
+            ) : (
+              <Empty>لا توجد بيانات فهرس كتب محفوظة أو كتب معتمدة منشورة بعد. ستظهر الكتب هنا بعد التحقق من النسخة الرسمية وتحويل محتواها إلى صيغة مسار الداخلية.</Empty>
             )}
           </section>
       <form onSubmit={submit} className="card space-y-3">
