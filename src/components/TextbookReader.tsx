@@ -81,13 +81,13 @@ function CachedTextbookImage({ bookId, assetId, alt, caption }: {
 export default function TextbookReader({ book, onClose }: { book: InAppTextbook; onClose: () => void }) {
   const [chapters, setChapters] = useState(book.chapters);
   const [storageReady, setStorageReady] = useState(false);
-  const [chaptersReady, setChaptersReady] = useState(false);
+  const [chaptersReadyFor, setChaptersReadyFor] = useState<string | null>(null);
   const [notes, setNotes] = useState<TextHighlightAndNote[]>([]);
   const [noteDraft, setNoteDraft] = useState('');
 
   useEffect(() => {
     let cancelled = false;
-    setChaptersReady(false);
+    setChaptersReadyFor(null);
     setChapters(book.chapters);
     listBookChapters(book.id).then((stored) => {
       if (cancelled) return;
@@ -98,10 +98,10 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
           lessons: chapter.lessons,
         })));
       }
-      setChaptersReady(true);
+      setChaptersReadyFor(book.id);
     }).catch(() => {
       // Fall back to the bundled legacy model if IndexedDB is unavailable.
-      if (!cancelled) setChaptersReady(true);
+      if (!cancelled) setChaptersReadyFor(book.id);
     });
     return () => { cancelled = true; };
   }, [book.id, book.chapters]);
@@ -143,7 +143,7 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
   }, [pages, query]);
 
   useEffect(() => {
-    if (!chaptersReady) return;
+    if (chaptersReadyFor !== book.id) return;
     let cancelled = false;
     setStorageReady(false);
     Promise.all([getReadingProgress(book.id), listBookmarks(book.id), listBookNotes(book.id)])
@@ -212,7 +212,7 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
     setSearch('');
     setFontSize(17);
     return () => { cancelled = true; };
-  }, [book.id, pages, chaptersReady]);
+  }, [book.id, pages, chaptersReadyFor]);
 
   useEffect(() => {
     if (!current || !storageReady) return;
@@ -242,6 +242,12 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
       ));
     } catch { /* Legacy recovery copy is best-effort. */ }
   }, [book.id, bookmarks, pages, storageReady]);
+
+  useEffect(() => {
+    if (!storageReady) return;
+    try { localStorage.setItem(notesKey(book.id), JSON.stringify(notes)); }
+    catch { /* Local notes backup is best-effort. */ }
+  }, [book.id, notes, storageReady]);
 
   const selectPage = (index: number) => {
     if (index < 0 || index >= pages.length) return;
