@@ -1,4 +1,4 @@
-name: Import Syrian Baccalaureate Textbook (Staging)
+name: Import Syrian Baccalaureate Textbooks (Two at a Time)
 
 on:
   push:
@@ -9,19 +9,30 @@ on:
       - ".github/workflows/import-syrian-bac-book.yml"
   workflow_dispatch:
     inputs:
-      book_id:
-        description: "Book ID from textbook-sources/syrian-bac-2026-2027.json"
+      book_id_1:
+        description: "First book ID from the catalog"
         required: true
         type: string
         default: "lit-arabic"
+      book_id_2:
+        description: "Second book ID from the catalog"
+        required: true
+        type: string
+        default: "lit-history"
 
 permissions:
   contents: read
 
 jobs:
-  import-one-book:
+  import-books:
+    name: Import ${{ matrix.book_id }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        book_id: ${{ fromJSON(format('["{0}","{1}"]', github.event.inputs.book_id_1 || 'lit-arabic', github.event.inputs.book_id_2 || 'lit-history')) }}
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -39,13 +50,13 @@ jobs:
 
       - name: Download and extract one candidate textbook
         env:
-          BOOK_ID: ${{ github.event.inputs.book_id || 'lit-arabic' }}
+          BOOK_ID: ${{ matrix.book_id }}
         run: node scripts/import-syrian-bac-book.mjs --book="$BOOK_ID" --output=textbook-staging
 
       - name: Upload staged structured content and source audit
         uses: actions/upload-artifact@v4
         with:
-          name: masar-textbook-staging-${{ github.event.inputs.book_id || 'lit-arabic' }}
-          path: textbook-staging/${{ github.event.inputs.book_id || 'lit-arabic' }}/
+          name: masar-textbook-staging-${{ matrix.book_id }}
+          path: textbook-staging/${{ matrix.book_id }}/
           if-no-files-found: error
           retention-days: 14
