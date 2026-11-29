@@ -28,7 +28,7 @@ let textPages = 0;
 let pagesWithImages = 0;
 let imageOnlyCandidates = 0;
 let lowTextPages = 0;
-let possibleTablePages = 0;
+let vectorHeavyLayoutPages = 0;
 const coverText = [];
 
 const imageOperatorNames = [
@@ -64,8 +64,6 @@ for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
   const page = await pdf.getPage(pageNumber);
   const content = await page.getTextContent();
   const lines = [];
-  const rowItemCounts = new Map();
-  const xPositions = new Map();
   let previousY = null;
   let currentLine = '';
   let textItemCount = 0;
@@ -73,10 +71,6 @@ for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
     if (!('str' in item) || !item.str.trim()) continue;
     textItemCount++;
     const y = Math.round(item.transform?.[5] ?? 0);
-    const x = Math.round((item.transform?.[4] ?? 0) / 8) * 8;
-    const rowKey = String(Math.round(y / 3) * 3);
-    rowItemCounts.set(rowKey, (rowItemCounts.get(rowKey) || 0) + 1);
-    xPositions.set(x, (xPositions.get(x) || 0) + 1);
     if (previousY !== null && Math.abs(y - previousY) > 3 && currentLine.trim()) {
       lines.push(currentLine.trim());
       currentLine = '';
@@ -94,38 +88,24 @@ for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
   const operatorList = await page.getOperatorList();
   const imageObjectCount = operatorList.fnArray.reduce((count, operator) => count + (imageOperatorIds.has(operator) ? 1 : 0), 0);
   const drawingOperatorCount = operatorList.fnArray.reduce((count, operator) => count + (drawingOperatorIds.has(operator) ? 1 : 0), 0);
-  const rowColumns = new Map();
-  for (const item of content.items) {
-    if (!('str' in item) || !item.str.trim()) continue;
-    const y = Math.round(item.transform?.[5] ?? 0);
-    const x = Math.round((item.transform?.[4] ?? 0) / 12) * 12;
-    const rowKey = String(Math.round(y / 3) * 3);
-    if (!rowColumns.has(rowKey)) rowColumns.set(rowKey, new Set());
-    rowColumns.get(rowKey).add(x);
-  }
-  const rowsWithThreeColumns = [...rowColumns.values()].filter((columns) => columns.size >= 3);
-  const recurringColumns = new Map();
-  for (const columns of rowColumns.values()) {
-    for (const x of columns) recurringColumns.set(x, (recurringColumns.get(x) || 0) + 1);
-  }
-  const recurringColumnCount = [...recurringColumns.values()].filter((rows) => rows >= 5).length;
-  const possibleTableLayout = rowsWithThreeColumns.length >= 5 && recurringColumnCount >= 3;
+  // Vector-heavy pages may contain tables, maps, charts, or diagrams; this is a review hint, not a confirmed table label.
+  const vectorHeavyLayoutCandidate = drawingOperatorCount >= 80;
   const classification = !hasSearchableText
     ? (imageObjectCount > 0 ? 'image-only-candidate' : 'low-text-candidate')
     : (imageObjectCount > 0 ? 'text-and-image' : 'text');
-  const needsVisualReview = imageObjectCount > 0 || !hasSearchableText || possibleTableLayout;
+  const needsVisualReview = imageObjectCount > 0 || !hasSearchableText || vectorHeavyLayoutCandidate;
 
   if (imageObjectCount > 0) pagesWithImages++;
   if (!hasSearchableText) lowTextPages++;
   if (!hasSearchableText && imageObjectCount > 0) imageOnlyCandidates++;
-  if (possibleTableLayout) possibleTablePages++;
+  if (vectorHeavyLayoutCandidate) vectorHeavyLayoutPages++;
   pageAudit.push({
     pageNumber,
     textChars,
     textItemCount,
     imageObjectCount,
     drawingOperatorCount,
-    possibleTableLayout,
+    vectorHeavyLayoutCandidate,
     classification,
     needsVisualReview,
   });
@@ -140,7 +120,7 @@ for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
       imageObjectCount,
       drawingOperatorCount,
       classification,
-      possibleTableLayout,
+      vectorHeavyLayoutCandidate,
       needsVisualReview,
     },
   });
@@ -192,7 +172,7 @@ await writeFile(path.join(outputDir, 'source-audit.json'), JSON.stringify({
   coverSample: cover.slice(0, 5000), printYear,
   visualSummary: {
     pagesWithImages, imageOnlyCandidates, lowTextPages,
-    possibleTablePages,
+    vectorHeavyLayoutCandidates: vectorHeavyLayoutPages,
     pagesRequiringVisualReview: pageAudit.filter((item) => item.needsVisualReview).map((item) => item.pageNumber),
   },
   pageAudit,
@@ -202,7 +182,7 @@ console.log(JSON.stringify({
   bookId: book.id, pages: pdf.numPages, pagesWithText: textPages,
   searchableRatio: Number(searchableRatio.toFixed(3)), bytes: pdfByteLength,
   sha256, printYear,
-  visualSummary: { pagesWithImages, imageOnlyCandidates, lowTextPages, possibleTablePages },
+  visualSummary: { pagesWithImages, imageOnlyCandidates, lowTextPages, vectorHeavyLayoutCandidates: vectorHeavyLayoutPages },
   outputDir,
 }, null, 2));
 if (searchableRatio < 0.75) {
