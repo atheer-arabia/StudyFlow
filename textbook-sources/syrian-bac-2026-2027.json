@@ -89,12 +89,161 @@
     },
     {
       "id": "lit-geography",
-      "title": "الجغرافيا",
+      "title": "عالم الجغرافية",
       "subject": "الجغرافيا",
       "tracks": [
         "literary"
       ],
-      "sourceUrl": "https://nccd.gov.sy/imges/books/Gr12/geo12ad.pdf"
+      "sourceUrl": "https://nccd.gov.sy/imges/books/Gr12/geo12ad.pdf",
+      "academicStructure": [
+        {
+          "title": "الفصل الأول — الوحدة: الكون",
+          "startPage": 8,
+          "units": [
+            {
+              "title": "الدرس الأول — أغلفة الأرض: ارتباط وتوازن",
+              "startPage": 8
+            },
+            {
+              "title": "الدرس الثاني — أجرام تسجّل التاريخ",
+              "startPage": 14
+            }
+          ]
+        },
+        {
+          "title": "الفصل الأول — الوحدة: التقانة واستخدام المكان",
+          "startPage": 24,
+          "units": [
+            {
+              "title": "الدرس الأول — نظم المعلومات الجغرافية (GIS): تقنية واحدة واستخدامات متنوعة",
+              "startPage": 24
+            },
+            {
+              "title": "الدرس الثاني — أنماط العمران (1)",
+              "startPage": 34
+            },
+            {
+              "title": "الدرس الثالث — أنماط العمران (2)",
+              "startPage": 40
+            }
+          ]
+        },
+        {
+          "title": "الفصل الأول — الوحدة: التضاريس",
+          "startPage": 52,
+          "units": [
+            {
+              "title": "الدرس الأول — جيولوجيا في خدمة الإنسان",
+              "startPage": 52
+            },
+            {
+              "title": "الدرس الثاني — تراكيب جيولوجية مختلفة وأنشطة اقتصادية مختلفة",
+              "startPage": 60
+            }
+          ]
+        },
+        {
+          "title": "الفصل الأول — الوحدة: المناخ",
+          "startPage": 70,
+          "units": [
+            {
+              "title": "الدرس الأول — القوة الخفية (بين الخير والدمار)",
+              "startPage": 70
+            },
+            {
+              "title": "الدرس الثاني — التغير المناخي: كارثة تهدد الأرض ومواجهة تتطلبها الحياة",
+              "startPage": 82
+            },
+            {
+              "title": "الدرس الثالث — الأعاصير المدارية",
+              "startPage": 92
+            },
+            {
+              "title": "الدرس الرابع — الجزر الحرارية",
+              "startPage": 100
+            },
+            {
+              "title": "درس من تصميم المدرّس",
+              "startPage": 106
+            }
+          ]
+        },
+        {
+          "title": "الفصل الثاني — الوحدة: المياه",
+          "startPage": 110,
+          "units": [
+            {
+              "title": "الدرس الأول — كوكب الحياة",
+              "startPage": 110
+            },
+            {
+              "title": "الدرس الثاني — الموارد المائية ضحية غضب الطبيعة وجشع الإنسان",
+              "startPage": 118
+            },
+            {
+              "title": "الدرس الثالث — سياسات مائية متنوعة لتحقيق الأمن المائي",
+              "startPage": 126
+            },
+            {
+              "title": "الدرس الرابع — مياه سورية بين الصعوبات والحلول",
+              "startPage": 134
+            }
+          ]
+        },
+        {
+          "title": "الفصل الثاني — الوحدة: التربة",
+          "startPage": 142,
+          "units": [
+            {
+              "title": "الدرس — مفتاح كنوز التربة بيد الإنسان والطبيعة",
+              "startPage": 142
+            }
+          ]
+        },
+        {
+          "title": "الفصل الثاني — الوحدة: السكان",
+          "startPage": 152,
+          "units": [
+            {
+              "title": "الدرس الأول — دراسة التحولات الديموغرافية: مفتاح التخطيط للمستقبل (1)",
+              "startPage": 152
+            },
+            {
+              "title": "الدرس الثاني — دراسة التحولات الديموغرافية: مفتاح التخطيط للمستقبل (2)",
+              "startPage": 160
+            },
+            {
+              "title": "الدرس الثالث — التخطيط الجغرافي: السبيل لحل مشكلات العالم ونماذج مختارة من السياسات العمرانية",
+              "startPage": 166
+            },
+            {
+              "title": "الدرس الرابع — الأقطاب الجاذبة الكبرى: ضغط على الموارد وارتفاع الأسعار",
+              "startPage": 172
+            }
+          ]
+        },
+        {
+          "title": "الفصل الثاني — الوحدة: الاقتصاد",
+          "startPage": 182,
+          "units": [
+            {
+              "title": "الدرس الأول — المصالح الاقتصادية: تجاوز للحدود السياسية",
+              "startPage": 182
+            },
+            {
+              "title": "الدرس الثاني — تحديات التنمية (1): مستقبلنا المشترك",
+              "startPage": 192
+            },
+            {
+              "title": "الدرس الثالث — تحديات التنمية (2): تجارب تنموية ونتائج متنوعة",
+              "startPage": 204
+            }
+          ]
+        }
+      ],
+      "tocWarnings": [
+        "فهرس النسخة يذكر «مشاريع التميّز للفصلين الأول والثاني» في الصفحة 216، بينما ملف PDF المستورد يحتوي 215 صفحة فقط؛ لم يُدرج هذا المدخل خارج نطاق الصفحات حتى مطابقة النسخة."
+      ]
     },
     {
       "id": "lit-history",
@@ -113,7 +262,161 @@
         "literary"
       ],
       "part": "الفصل الأول",
-      "sourceUrl": "https://nccd.gov.sy/imges/books/Gr12/f12adf1.pdf"
+      "sourceUrl": "https://nccd.gov.sy/imges/books/Gr12/f12adf1.pdf",
+      "academicStructure": [
+        {
+          "title": "الفصل الأول — الوحدة الأولى: وحدة المعرفة",
+          "startPage": 8,
+          "units": [
+            {
+              "title": "الدرس الأول — قوانين الفكر",
+              "startPage": 8
+            },
+            {
+              "title": "الدرس الثاني — مبحث المعرفة وتداخُلاتها مع العلوم الأخرى",
+              "startPage": 14
+            },
+            {
+              "title": "الدرس الثالث — خطوات المعرفة العلمية",
+              "startPage": 19
+            },
+            {
+              "title": "الدرس الرابع — تحليل نص (ضرورة الفلسفة)",
+              "startPage": 25
+            }
+          ]
+        },
+        {
+          "title": "الفصل الأول — الوحدة الثانية: الأخلاق",
+          "startPage": 31,
+          "units": [
+            {
+              "title": "الدرس الأول — لا أخلاقية العنف",
+              "startPage": 31
+            },
+            {
+              "title": "الدرس الثاني — اللاعنف",
+              "startPage": 37
+            },
+            {
+              "title": "الدرس الثالث — التسامح",
+              "startPage": 43
+            },
+            {
+              "title": "الدرس الرابع — التواصل",
+              "startPage": 49
+            },
+            {
+              "title": "الدرس الخامس — المحبة",
+              "startPage": 55
+            },
+            {
+              "title": "الدرس السادس — تحليل نص (المحبة)",
+              "startPage": 63
+            }
+          ]
+        },
+        {
+          "title": "الفصل الأول — الوحدة الثالثة: الأخلاق والعلم",
+          "startPage": 71,
+          "units": [
+            {
+              "title": "الدرس الأول — الإنسان والتكنولوجيا",
+              "startPage": 71
+            },
+            {
+              "title": "الدرس الثاني — أبعاد مشكلة الإنسان المعاصر",
+              "startPage": 77
+            },
+            {
+              "title": "الدرس الثالث — أخلاقيات العلم والتكنولوجيا",
+              "startPage": 83
+            },
+            {
+              "title": "الدرس الرابع — تحليل نص (الإنسان والاستهلاك)",
+              "startPage": 90
+            }
+          ]
+        },
+        {
+          "title": "الفصل الأول — الوحدة الرابعة: الفلسفة الحديثة",
+          "startPage": 96,
+          "units": [
+            {
+              "title": "الدرس الأول — المذهب العقلي",
+              "startPage": 96
+            },
+            {
+              "title": "الدرس الثاني — المذهب التجريبي",
+              "startPage": 102
+            },
+            {
+              "title": "الدرس الثالث — المذهب النقدي",
+              "startPage": 107
+            },
+            {
+              "title": "الدرس الرابع — المذهب المادي الجدلي",
+              "startPage": 112
+            },
+            {
+              "title": "الدرس الخامس — تحليل نص (المثالية الهيغلية)",
+              "startPage": 118
+            }
+          ]
+        },
+        {
+          "title": "الفصل الأول — الوحدة الخامسة: الفلسفة المعاصرة",
+          "startPage": 125,
+          "units": [
+            {
+              "title": "الدرس الأول — الفلسفة الوجودية",
+              "startPage": 125
+            },
+            {
+              "title": "الدرس الثاني — الفلسفة الحيوية",
+              "startPage": 130
+            },
+            {
+              "title": "الدرس الثالث — فلسفة الظواهر",
+              "startPage": 136
+            },
+            {
+              "title": "الدرس الرابع — تحليل نص (البراجماتية)",
+              "startPage": 141
+            }
+          ]
+        },
+        {
+          "title": "الفصل الأول — الوحدة السادسة: الفكر العربي المعاصر",
+          "startPage": 145,
+          "units": [
+            {
+              "title": "الدرس الأول — التأويل في الفكر العربي المعاصر",
+              "startPage": 145
+            },
+            {
+              "title": "الدرس الثاني — النزعة الجمالية عند عبد الكريم اليافي",
+              "startPage": 150
+            },
+            {
+              "title": "الدرس الثالث — النزعة الأخلاقية عند عادل العوا",
+              "startPage": 156
+            },
+            {
+              "title": "الدرس الرابع — الوضعية المنطقية عند زكي نجيب محمود",
+              "startPage": 163
+            },
+            {
+              "title": "الدرس الخامس — الشخصانية عند عبد العزيز الحبابي",
+              "startPage": 169
+            },
+            {
+              "title": "الدرس السادس — تحليل نص (ضرورة النقد في الفكر العربي)",
+              "startPage": 174
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "lit-philosophy-2",
@@ -135,12 +438,90 @@
       "part": "كتاب الطالب",
       "sourceUrl": "https://nccd.gov.sy/imges/books/E/e12kad.pdf",
       "academicStructure": [
-        {"title":"Module 1 — Learning for Life","startPage":10,"units":[{"title":"Unit 1 — Life Choices","startPage":10},{"title":"Unit 2 — Success","startPage":19}]},
-        {"title":"Module 2 — Genres of Literature 1","startPage":28,"units":[{"title":"Unit 3 — Poetry","startPage":28},{"title":"Unit 4 — Drama","startPage":36}]},
-        {"title":"Module 3 — Politics","startPage":52,"units":[{"title":"Unit 5 — Civil Rights","startPage":52},{"title":"Unit 6 — United Nations","startPage":59}]},
-        {"title":"Module 4 — Genres of Literature 2","startPage":66,"units":[{"title":"Unit 7 — Prose","startPage":66},{"title":"Unit 8 — Essays","startPage":74}]},
-        {"title":"Module 5 — Culture","startPage":88,"units":[{"title":"Unit 9 — Citizenship","startPage":88},{"title":"Unit 10 — Culture Shock","startPage":97}]},
-        {"title":"Module 6 — Masterpieces","startPage":108,"units":[{"title":"Unit 11 — Epics","startPage":108},{"title":"Unit 12 — Masterpieces","startPage":116}]}
+        {
+          "title": "Module 1 — Learning for Life",
+          "startPage": 10,
+          "units": [
+            {
+              "title": "Unit 1 — Life Choices",
+              "startPage": 10
+            },
+            {
+              "title": "Unit 2 — Success",
+              "startPage": 19
+            }
+          ]
+        },
+        {
+          "title": "Module 2 — Genres of Literature 1",
+          "startPage": 28,
+          "units": [
+            {
+              "title": "Unit 3 — Poetry",
+              "startPage": 28
+            },
+            {
+              "title": "Unit 4 — Drama",
+              "startPage": 36
+            }
+          ]
+        },
+        {
+          "title": "Module 3 — Politics",
+          "startPage": 52,
+          "units": [
+            {
+              "title": "Unit 5 — Civil Rights",
+              "startPage": 52
+            },
+            {
+              "title": "Unit 6 — United Nations",
+              "startPage": 59
+            }
+          ]
+        },
+        {
+          "title": "Module 4 — Genres of Literature 2",
+          "startPage": 66,
+          "units": [
+            {
+              "title": "Unit 7 — Prose",
+              "startPage": 66
+            },
+            {
+              "title": "Unit 8 — Essays",
+              "startPage": 74
+            }
+          ]
+        },
+        {
+          "title": "Module 5 — Culture",
+          "startPage": 88,
+          "units": [
+            {
+              "title": "Unit 9 — Citizenship",
+              "startPage": 88
+            },
+            {
+              "title": "Unit 10 — Culture Shock",
+              "startPage": 97
+            }
+          ]
+        },
+        {
+          "title": "Module 6 — Masterpieces",
+          "startPage": 108,
+          "units": [
+            {
+              "title": "Unit 11 — Epics",
+              "startPage": 108
+            },
+            {
+              "title": "Unit 12 — Masterpieces",
+              "startPage": 116
+            }
+          ]
+        }
       ]
     },
     {
@@ -153,12 +534,90 @@
       "part": "كتاب الأنشطة",
       "sourceUrl": "https://nccd.gov.sy/imges/books/E/e12aad.pdf",
       "academicStructure": [
-        {"title":"Module 1 — Learning for Life","startPage":6,"units":[{"title":"Unit 1 — Life Choices","startPage":6},{"title":"Unit 2 — Success","startPage":14}]},
-        {"title":"Module 2 — Genres of Literature 1","startPage":22,"units":[{"title":"Unit 3 — Poetry","startPage":22},{"title":"Unit 4 — Drama","startPage":32}]},
-        {"title":"Module 3 — Politics","startPage":42,"units":[{"title":"Unit 5 — Civil Rights","startPage":42},{"title":"Unit 6 — United Nations","startPage":50}]},
-        {"title":"Module 4 — Genres of Literature 2","startPage":58,"units":[{"title":"Unit 7 — Prose","startPage":58},{"title":"Unit 8 — Essays","startPage":65}]},
-        {"title":"Module 5 — Culture","startPage":74,"units":[{"title":"Unit 9 — Citizenship","startPage":74},{"title":"Unit 10 — Culture Shock","startPage":80}]},
-        {"title":"Module 6 — Masterpieces","startPage":88,"units":[{"title":"Unit 11 — Epics","startPage":88},{"title":"Unit 12 — Masterpieces","startPage":96}]}
+        {
+          "title": "Module 1 — Learning for Life",
+          "startPage": 6,
+          "units": [
+            {
+              "title": "Unit 1 — Life Choices",
+              "startPage": 6
+            },
+            {
+              "title": "Unit 2 — Success",
+              "startPage": 14
+            }
+          ]
+        },
+        {
+          "title": "Module 2 — Genres of Literature 1",
+          "startPage": 22,
+          "units": [
+            {
+              "title": "Unit 3 — Poetry",
+              "startPage": 22
+            },
+            {
+              "title": "Unit 4 — Drama",
+              "startPage": 32
+            }
+          ]
+        },
+        {
+          "title": "Module 3 — Politics",
+          "startPage": 42,
+          "units": [
+            {
+              "title": "Unit 5 — Civil Rights",
+              "startPage": 42
+            },
+            {
+              "title": "Unit 6 — United Nations",
+              "startPage": 50
+            }
+          ]
+        },
+        {
+          "title": "Module 4 — Genres of Literature 2",
+          "startPage": 58,
+          "units": [
+            {
+              "title": "Unit 7 — Prose",
+              "startPage": 58
+            },
+            {
+              "title": "Unit 8 — Essays",
+              "startPage": 65
+            }
+          ]
+        },
+        {
+          "title": "Module 5 — Culture",
+          "startPage": 74,
+          "units": [
+            {
+              "title": "Unit 9 — Citizenship",
+              "startPage": 74
+            },
+            {
+              "title": "Unit 10 — Culture Shock",
+              "startPage": 80
+            }
+          ]
+        },
+        {
+          "title": "Module 6 — Masterpieces",
+          "startPage": 88,
+          "units": [
+            {
+              "title": "Unit 11 — Epics",
+              "startPage": 88
+            },
+            {
+              "title": "Unit 12 — Masterpieces",
+              "startPage": 96
+            }
+          ]
+        }
       ]
     },
     {
