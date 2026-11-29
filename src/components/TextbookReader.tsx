@@ -5,8 +5,9 @@ import {
 } from 'lucide-react';
 import type { InAppTextbook, TextbookBookmark, TextHighlightAndNote } from '../lib/textbookContent';
 import {
-  deleteBookmark, getBookAsset, getReadingProgress, listBookChapters, listBookmarks,
-  listBookNotes, saveBookmark, saveHighlightOrNote, saveReadingProgress,
+  deleteBookmark, getBookAsset, getReadingProgress, hasLegacyReaderMigrationCompleted,
+  listBookChapters, listBookmarks, listBookNotes, markLegacyReaderMigrationCompleted,
+  saveBookmark, saveHighlightOrNote, saveReadingProgress,
 } from '../lib/textbookStorage';
 import { normalizeArabicSearchText } from '../lib/textbookSearch';
 
@@ -146,47 +147,70 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
     if (chaptersReadyFor !== book.id) return;
     let cancelled = false;
     setStorageReady(false);
-    Promise.all([getReadingProgress(book.id), listBookmarks(book.id), listBookNotes(book.id)])
-      .then(async ([progress, storedBookmarks, storedNotes]) => {
+    Promise.all([getReadingProgress(book.id), listBookmarks(book.id), listBookNotes(book.id),
+      hasLegacyReaderMigrationCompleted(book.id)])
+      .then(async ([progress, storedBookmarks, storedNotes, migrated]) => {
         if (cancelled) return;
-        let target = progress ? pages.findIndex((page) =>
-          page.chapterId === progress.chapterId && page.lessonId === progress.lessonId &&
-          (page.page.pageNumber ?? page.pageIndex + 1) === progress.pageNumber) : -1;
-        if (target < 0) {
-          const legacy = readStoredLocation(progressKey(book.id));
-          if (legacy) target = pages.findIndex((page) => page.chapterId === legacy.chapterId &&
-            page.lessonId === legacy.lessonId && page.pageIndex === legacy.pageIndex);
-        }
-        if (target >= 0) setPagePosition(target);
+        let nextProgress = progress;
         let nextBookmarks = storedBookmarks;
-        if (nextBookmarks.length === 0) {
-          nextBookmarks = readStoredBookmarks(bookmarksKey(book.id)).flatMap((key): TextbookBookmark[] => {
-            const page = pages.find((item) => locationKey(item) === key);
-            return page ? [{
-              id: `${book.id}:${key}`, bookId: book.id, chapterId: page.chapterId,
-              lessonId: page.lessonId, pageNumber: page.page.pageNumber ?? page.pageIndex + 1,
-              label: page.page.title || page.lessonTitle, createdAt: Date.now(),
-            }] : [];
-          });
-          await Promise.all(nextBookmarks.map((item) => saveBookmark(item)));
+        let nextNotes = storedNotes;
+
+        // Import legacy localStorage data once, and only fill records absent from IndexedDB.
+        if (!migrated) {
+          if (!nextProgress) {
+            const legacy = readStoredLocation(progressKey(book.id));
+            if (legacy) {
+              const legacyPage = pages.find((page) => page.chapterId === legacy.chapterId &&
+                page.lessonId === legacy.lessonId && page.pageIndex === legacy.pageIndex);
+              if (legacyPage) {
+                nextProgress = {
+                  bookId: book.id, chapterId: legacyPage.chapterId, lessonId: legacyPage.lessonId,
+                  pageNumber: legacyPage.page.pageNumber ?? legacyPage.pageIndex + 1,
+                  scrollOffset: 0, updatedAt: Date.now(),
+                };
+                await saveReadingProgress(nextProgress);
+              }
+            }
+          }
+          if (nextBookmarks.length === 0) {
+            nextBookmarks = readStoredBookmarks(bookmarksKey(book.id)).flatMap((key): TextbookBookmark[] => {
+              const page = pages.find((item) => locationKey(item) === key);
+              return page ? [{
+                id: `${book.id}:${key}`, bookId: book.id, chapterId: page.chapterId,
+                lessonId: page.lessonId, pageNumber: page.page.pageNumber ?? page.pageIndex + 1,
+                label: page.page.title || page.lessonTitle, createdAt: Date.now(),
+              }] : [];
+            });
+            await Promise.all(nextBookmarks.map((item) => saveBookmark(item)));
+          }
+          if (nextNotes.length === 0) {
+            try {
+              const legacyNotes: unknown = JSON.parse(localStorage.getItem(notesKey(book.id)) ?? '[]');
+              if (Array.isArray(legacyNotes)) {
+                nextNotes = legacyNotes.filter((item): item is TextHighlightAndNote =>
+                  item && typeof item === 'object' && typeof item.id === 'string' &&
+                  typeof item.note === 'string' && item.bookId === book.id);
+                await Promise.all(nextNotes.map((item) => saveHighlightOrNote(item)));
+              }
+            } catch { /* Ignore malformed or unavailable legacy notes. */ }
+          }
+          // Write the marker only after every required import has completed.
+          await markLegacyReaderMigrationCompleted(book.id);
+        }
+
+        if (cancelled) return;
+        if (nextProgress) {
+          const target = pages.findIndex((page) => page.chapterId === nextProgress?.chapterId &&
+            page.lessonId === nextProgress?.lessonId &&
+            (page.page.pageNumber ?? page.pageIndex + 1) === nextProgress?.pageNumber);
+          if (target >= 0) setPagePosition(target);
         }
         setBookmarks(nextBookmarks);
-        let nextNotes = storedNotes;
-        if (nextNotes.length === 0) {
-          try {
-            const legacyNotes: unknown = JSON.parse(localStorage.getItem(notesKey(book.id)) ?? '[]');
-            if (Array.isArray(legacyNotes)) {
-              nextNotes = legacyNotes.filter((item): item is TextHighlightAndNote =>
-                item && typeof item === 'object' && typeof item.id === 'string' &&
-                typeof item.note === 'string' && item.bookId === book.id);
-              await Promise.all(nextNotes.map((item) => saveHighlightOrNote(item)));
-            }
-          } catch { /* Ignore malformed or unavailable legacy notes. */ }
-        }
         setNotes(nextNotes);
         setStorageReady(true);
       }).catch(() => {
         if (cancelled) return;
+        // IndexedDB failure keeps the legacy experience readable without claiming migration.
         const legacy = readStoredLocation(progressKey(book.id));
         if (legacy) {
           const target = pages.findIndex((page) => page.chapterId === legacy.chapterId &&
