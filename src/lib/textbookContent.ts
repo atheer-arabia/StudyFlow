@@ -142,6 +142,8 @@ export interface InAppTextbook {
   printYear: string;
   sourceUrl: string;
   verificationNote: string;
+  /** Content version used to invalidate the persisted inverted search index. */
+  contentVersion?: number;
   chapters: TextbookChapter[];
 }
 
