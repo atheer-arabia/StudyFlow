@@ -19,7 +19,7 @@ async function walk(dir) {
   for (const entry of entries) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) await walk(full);
-    else if (entry.isFile() && entry.name.endsWith('.json')) jsonFiles.push(full);
+    else if (entry.isFile() && /^chapter-.*\\.json$/.test(entry.name)) jsonFiles.push(full);
   }
 }
 
