@@ -14,7 +14,8 @@ type UserDataRecord =
   | { type: 'progress'; id: string; value: ReadingProgress }
   | { type: 'bookmark'; id: string; value: TextbookBookmark }
   | { type: 'note'; id: string; value: TextHighlightAndNote }
-  | { type: 'completed'; id: string; value: { bookId: string; lessonId: string; completedAt: number } };
+  | { type: 'completed'; id: string; value: { bookId: string; lessonId: string; completedAt: number } }
+  | { type: 'migration'; id: string; value: { bookId: string; localStorageV1: true; completedAt: number } };
 
 class MasarTextbookDatabase extends Dexie {
   manifests!: Table<BookManifest, string>;
@@ -63,6 +64,19 @@ export async function getBookAsset(bookId: string, assetId: string): Promise<Tex
 
 export async function saveBookAsset(asset: TextbookAsset): Promise<void> {
   await textbookDb.assets.put(asset);
+}
+
+export async function hasLegacyReaderMigrationCompleted(bookId: string): Promise<boolean> {
+  const record = await textbookDb.userData.get(['migration', bookId]);
+  return record?.type === 'migration' && record.value.localStorageV1 === true;
+}
+
+export async function markLegacyReaderMigrationCompleted(bookId: string): Promise<void> {
+  await textbookDb.userData.put({
+    type: 'migration',
+    id: bookId,
+    value: { bookId, localStorageV1: true, completedAt: Date.now() },
+  });
 }
 
 export async function saveReadingProgress(progress: ReadingProgress): Promise<void> {
