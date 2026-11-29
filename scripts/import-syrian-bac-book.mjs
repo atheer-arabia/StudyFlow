@@ -2,7 +2,6 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
 
 const root = process.cwd();
 const catalogPath = path.join(root, 'textbook-sources/syrian-bac-2026-2027.json');
@@ -56,8 +55,8 @@ for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
 }
 const searchableRatio = textPages / pdf.numPages;
 const cover = coverText.join('\n');
-const yearMatch = cover.match(/(?:20[0-9]{2})\\s*[-–/]\\s*(20[0-9]{2})|(?:20[0-9]{2})/);
-const printYear = yearMatch?.[0]?.replace(/\\s/g, '') || 'غير مذكورة';
+const yearMatch = cover.match(/(?:20[0-9]{2})\s*[-–/]\s*(20[0-9]{2})|(?:20[0-9]{2})/);
+const printYear = yearMatch?.[0]?.replace(/\s/g, '') || 'غير مذكورة';
 const safeBook = book.id.replace(/[^a-z0-9-]/g, '');
 const outputDir = path.resolve(root, outputArg, safeBook);
 await mkdir(outputDir, { recursive: true });
