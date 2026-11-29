@@ -48,7 +48,8 @@ describe('Arabic textbook search', () => {
   });
 
   it('normalizes hamza variants, diacritics, tatweel, alif maqsura, and ta marbuta', () => {
-    expect(normalizeArabicSearchText('أَإِآثار')).toBe('اثار');
+    expect(['أثر', 'إثر', 'آثر'].map(normalizeArabicSearchText)).toEqual(['اثر', 'اثر', 'اثر']);
+    expect(normalizeArabicSearchText('آثَار')).toBe('اثار');
     expect(normalizeArabicSearchText('الفَتَى')).toBe('الفتى'.replace('ى', 'ي'));
     expect(normalizeArabicSearchText('مدرســــة')).toBe('مدرسه');
     expect(normalizeArabicSearchText('مُعَلِّم')).toBe('معلم');
