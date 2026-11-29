@@ -2,7 +2,7 @@ name: Build ATHEER MASAR Android Debug APK
 
 on:
   push:
-    branches: ["atheer-masar-brand-preview"]
+    branches: ["atheer-masar-brand-preview", "feat/syrian-bac-textbook-library"]
     paths:
       - "src/**"
       - "public/**"
