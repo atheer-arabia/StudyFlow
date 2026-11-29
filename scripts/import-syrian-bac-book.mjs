@@ -94,9 +94,22 @@ for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
   const operatorList = await page.getOperatorList();
   const imageObjectCount = operatorList.fnArray.reduce((count, operator) => count + (imageOperatorIds.has(operator) ? 1 : 0), 0);
   const drawingOperatorCount = operatorList.fnArray.reduce((count, operator) => count + (drawingOperatorIds.has(operator) ? 1 : 0), 0);
-  const alignedRows = [...rowItemCounts.values()].filter((count) => count >= 2).length;
-  const repeatedColumns = [...xPositions.values()].filter((count) => count >= 3).length;
-  const possibleTableLayout = alignedRows >= 4 && repeatedColumns >= 2;
+  const rowColumns = new Map();
+  for (const item of content.items) {
+    if (!('str' in item) || !item.str.trim()) continue;
+    const y = Math.round(item.transform?.[5] ?? 0);
+    const x = Math.round((item.transform?.[4] ?? 0) / 12) * 12;
+    const rowKey = String(Math.round(y / 3) * 3);
+    if (!rowColumns.has(rowKey)) rowColumns.set(rowKey, new Set());
+    rowColumns.get(rowKey).add(x);
+  }
+  const rowsWithThreeColumns = [...rowColumns.values()].filter((columns) => columns.size >= 3);
+  const recurringColumns = new Map();
+  for (const columns of rowColumns.values()) {
+    for (const x of columns) recurringColumns.set(x, (recurringColumns.get(x) || 0) + 1);
+  }
+  const recurringColumnCount = [...recurringColumns.values()].filter((rows) => rows >= 5).length;
+  const possibleTableLayout = rowsWithThreeColumns.length >= 5 && recurringColumnCount >= 3;
   const classification = !hasSearchableText
     ? (imageObjectCount > 0 ? 'image-only-candidate' : 'low-text-candidate')
     : (imageObjectCount > 0 ? 'text-and-image' : 'text');
