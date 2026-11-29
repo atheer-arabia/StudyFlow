@@ -137,8 +137,9 @@ export function searchChapterContent(
     for (let pageIndex = 0; pageIndex < lesson.pages.length; pageIndex++) {
       const page = lesson.pages[pageIndex];
       const originalText = [lesson.title, pageText(page)].filter(Boolean).join(' ');
+      const pageTokens = new Set(tokensOf(originalText));
+      if (!queryTokens.every((token) => pageTokens.has(token))) continue;
       const normalized = normalizeArabicSearchText(originalText);
-      if (!queryTokens.every((token) => normalized.includes(token))) continue;
       const matchIndex = normalized.indexOf(queryTokens[0]);
       const start = Math.max(0, Math.min(originalText.length - 1, matchIndex - 65));
       hits.push({
