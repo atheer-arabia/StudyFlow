@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { createHash } from 'node:crypto';
+import { deflateSync } from 'node:zlib';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -29,7 +30,19 @@ let pagesWithImages = 0;
 let imageOnlyCandidates = 0;
 let lowTextPages = 0;
 let vectorHeavyLayoutPages = 0;
+let extractedImageAssets = 0;
+let skippedImageCandidates = 0;
+let duplicateImageCandidates = 0;
 const coverText = [];
+const imageAssetIds = new Set();
+const imageHashes = new Map();
+const imageAssetsDirName = 'assets';
+const MAX_IMAGES_PER_PAGE = 12;
+const MAX_IMAGES_PER_BOOK = 300;
+const MAX_IMAGE_PIXELS = 20_000_000;
+const MIN_IMAGE_WIDTH = 96;
+const MIN_IMAGE_HEIGHT = 64;
+const MIN_IMAGE_BYTES = 2048;
 
 const imageOperatorNames = [
   'paintImageXObject', 'paintImageXObjectRepeat', 'paintInlineImageXObject',
@@ -39,6 +52,130 @@ const imageOperatorNames = [
 const drawingOperatorNames = ['constructPath', 'stroke', 'closeStroke', 'fill', 'eoFill', 'fillStroke', 'eoFillStroke', 'shadingFill'];
 const imageOperatorIds = new Set(imageOperatorNames.map((name) => pdfjs.OPS[name]).filter(Number.isInteger));
 const drawingOperatorIds = new Set(drawingOperatorNames.map((name) => pdfjs.OPS[name]).filter(Number.isInteger));
+
+function pngChunk(type, data) {
+  const typeBytes = Buffer.from(type);
+  const body = Buffer.concat([typeBytes, Buffer.from(data)]);
+  let crc = 0xffffffff;
+  for (const byte of body) {
+    crc ^= byte;
+    for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ (0xedb88320 & -(crc & 1));
+  }
+  const checksum = (crc ^ 0xffffffff) >>> 0;
+  const length = Buffer.alloc(4); length.writeUInt32BE(data.length, 0);
+  const crcBytes = Buffer.alloc(4); crcBytes.writeUInt32BE(checksum, 0);
+  return Buffer.concat([length, body, crcBytes]);
+}
+
+function encodePng(image) {
+  const width = Number(image?.width), height = Number(image?.height);
+  const source = image?.data;
+  if (!Number.isInteger(width) || !Number.isInteger(height) || !source) return null;
+  if (width < MIN_IMAGE_WIDTH || height < MIN_IMAGE_HEIGHT || width * height > MAX_IMAGE_PIXELS) return null;
+  const data = Buffer.from(source.buffer || source, source.byteOffset || 0, source.byteLength ?? source.length);
+  const kind = image.kind;
+  let rgba;
+  if (kind === 3 && data.length >= width * height * 4) {
+    rgba = data.subarray(0, width * height * 4);
+  } else if (kind === 2 && data.length >= width * height * 3) {
+    rgba = Buffer.alloc(width * height * 4);
+    for (let src = 0, dst = 0; src < width * height * 3; src += 3, dst += 4) {
+      rgba[dst] = data[src]; rgba[dst + 1] = data[src + 1]; rgba[dst + 2] = data[src + 2]; rgba[dst + 3] = 255;
+    }
+  } else if (kind === 1 && data.length >= width * height) {
+    rgba = Buffer.alloc(width * height * 4);
+    for (let src = 0, dst = 0; src < width * height; src++, dst += 4) {
+      rgba[dst] = data[src]; rgba[dst + 1] = data[src]; rgba[dst + 2] = data[src]; rgba[dst + 3] = 255;
+    }
+  } else if (data.length >= width * height * 4) {
+    rgba = data.subarray(0, width * height * 4);
+  } else return null;
+
+  const stride = width * 4;
+  const scanlines = Buffer.alloc((stride + 1) * height);
+  for (let y = 0; y < height; y++) {
+    const target = y * (stride + 1);
+    scanlines[target] = 0;
+    rgba.copy ? rgba.copy(scanlines, target + 1, y * stride, (y + 1) * stride)
+      : scanlines.set(rgba.subarray(y * stride, (y + 1) * stride), target + 1);
+  }
+  const header = Buffer.alloc(13);
+  header.writeUInt32BE(width, 0); header.writeUInt32BE(height, 4);
+  header[8] = 8; header[9] = 6; header[10] = 0; header[11] = 0; header[12] = 0;
+  return { bytes: Buffer.concat([
+    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+    pngChunk('IHDR', header), pngChunk('IDAT', deflateSync(scanlines)), pngChunk('IEND', Buffer.alloc(0)),
+  ]), width, height };
+}
+
+function isDecorativeOrLowValue(image, encoded) {
+  if (!encoded || encoded.bytes.length < MIN_IMAGE_BYTES) return true;
+  const ratio = encoded.width / encoded.height;
+  // Discard very thin strips that are usually rules, separators, or repeated page ornaments.
+  if (ratio > 12 || ratio < 1 / 12) return true;
+  return false;
+}
+
+async function resolveImageObject(page, operator, args) {
+  const value = args?.[0];
+  if (value && typeof value === 'object' && (value.data || value.bitmap)) return value;
+  if (typeof value === 'string') {
+    for (const collection of [page.objs, page.commonObjs]) {
+      try {
+        if (collection?.has?.(value)) return collection.get(value);
+        const resolved = collection?.get?.(value);
+        if (resolved && typeof resolved === 'object') return resolved;
+      } catch { /* The object may not have been resolved by this page. */ }
+    }
+  }
+  return null;
+}
+
+async function extractPageImages(page, pageNumber, operatorList, outputDir) {
+  const extracted = [];
+  if (imageAssetIds.size >= MAX_IMAGES_PER_BOOK) {
+    skippedImageCandidates += 1;
+    return extracted;
+  }
+  const imageOps = new Set([
+    pdfjs.OPS.paintImageXObject, pdfjs.OPS.paintImageXObjectRepeat,
+    pdfjs.OPS.paintInlineImageXObject, pdfjs.OPS.paintInlineImageXObjectGroup,
+    pdfjs.OPS.paintImageMaskXObject, pdfjs.OPS.paintImageMaskXObjectGroup,
+    pdfjs.OPS.paintJpegXObject,
+  ].filter(Number.isInteger));
+  for (let index = 0; index < operatorList.fnArray.length; index++) {
+    if (extracted.length >= MAX_IMAGES_PER_PAGE || imageAssetIds.size >= MAX_IMAGES_PER_BOOK) break;
+    if (!imageOps.has(operatorList.fnArray[index])) continue;
+    const image = await resolveImageObject(page, operatorList.fnArray[index], operatorList.argsArray[index]);
+    const encoded = encodePng(image);
+    if (isDecorativeOrLowValue(image, encoded)) {
+      skippedImageCandidates++;
+      continue;
+    }
+    const hash = createHash('sha256').update(encoded.bytes).digest('hex');
+    let assetId = imageHashes.get(hash);
+    if (assetId) {
+      duplicateImageCandidates++;
+    } else {
+      assetId = `img-${hash.slice(0, 20)}`;
+      imageHashes.set(hash, assetId);
+      imageAssetIds.add(assetId);
+      await mkdir(path.join(outputDir, imageAssetsDirName), { recursive: true });
+      await writeFile(path.join(outputDir, imageAssetsDirName, `${assetId}.png`), encoded.bytes);
+      extractedImageAssets++;
+    }
+    extracted.push({
+      type: 'image',
+      assetId,
+      alt: `صورة مستخرجة من الصفحة ${pageNumber}`,
+      sourcePage: pageNumber,
+      width: encoded.width,
+      height: encoded.height,
+      sha256: hash,
+    });
+  }
+  return extracted;
+}
 
 function buildAcademicToc(structure, totalPages) {
   if (!Array.isArray(structure) || !structure.length) return null;
@@ -90,6 +227,7 @@ for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
   const drawingOperatorCount = operatorList.fnArray.reduce((count, operator) => count + (drawingOperatorIds.has(operator) ? 1 : 0), 0);
   // Vector-heavy pages may contain tables, maps, charts, or diagrams; this is a review hint, not a confirmed table label.
   const vectorHeavyLayoutCandidate = drawingOperatorCount >= 80;
+  const extractedImages = await extractPageImages(page, pageNumber, operatorList, path.resolve(root, outputArg, book.id.replace(/[^a-z0-9-]/g, '')));
   const classification = !hasSearchableText
     ? (imageObjectCount > 0 ? 'image-only-candidate' : 'low-text-candidate')
     : (imageObjectCount > 0 ? 'text-and-image' : 'text');
@@ -196,7 +334,7 @@ console.log(JSON.stringify({
   bookId: book.id, pages: pdf.numPages, pagesWithText: textPages,
   searchableRatio: Number(searchableRatio.toFixed(3)), bytes: pdfByteLength,
   sha256, printYear,
-  visualSummary: { pagesWithImages, imageOnlyCandidates, lowTextPages, vectorHeavyLayoutCandidates: vectorHeavyLayoutPages },
+  visualSummary: { pagesWithImages, imageOnlyCandidates, lowTextPages, vectorHeavyLayoutCandidates: vectorHeavyLayoutPages, extractedImageAssets, skippedImageCandidates, duplicateImageCandidates },
   outputDir,
 }, null, 2));
 if (searchableRatio < 0.75) {
