@@ -1,6 +1,12 @@
 name: Import Syrian Baccalaureate Textbook (Staging)
 
 on:
+  push:
+    branches: ["feat/syrian-bac-textbook-library"]
+    paths:
+      - "textbook-sources/syrian-bac-2026-2027.json"
+      - "scripts/import-syrian-bac-book.mjs"
+      - ".github/workflows/import-syrian-bac-book.yml"
   workflow_dispatch:
     inputs:
       book_id:
@@ -33,12 +39,14 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Download and extract one candidate textbook
-        run: node scripts/import-syrian-bac-book.mjs --book="${{ inputs.book_id }}" --output=textbook-staging
+        env:
+          BOOK_ID: ${{ github.event.inputs.book_id || 'lit-arabic' }}
+        run: node scripts/import-syrian-bac-book.mjs --book="$BOOK_ID" --output=textbook-staging
 
       - name: Upload staged structured content and source audit
         uses: actions/upload-artifact@v4
         with:
-          name: masar-textbook-staging-${{ inputs.book_id }}
-          path: textbook-staging/${{ inputs.book_id }}/
+          name: masar-textbook-staging-${{ github.event.inputs.book_id || 'lit-arabic' }}
+          path: textbook-staging/${{ github.event.inputs.book_id || 'lit-arabic' }}/
           if-no-files-found: error
           retention-days: 14
