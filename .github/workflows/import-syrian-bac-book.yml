@@ -53,6 +53,9 @@ jobs:
           BOOK_ID: ${{ matrix.book_id }}
         run: node scripts/import-syrian-bac-book.mjs --book="$BOOK_ID" --output=textbook-staging
 
+      - name: Validate staged chapter and extracted image assets
+        run: node scripts/validate-textbook-content.mjs textbook-staging
+
       - name: Upload staged structured content and source audit
         uses: actions/upload-artifact@v4
         with:
