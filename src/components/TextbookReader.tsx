@@ -117,7 +117,7 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
       pageIndex,
       chapterTitle: chapter.title,
       lessonTitle: lesson.title,
-      page,
+      page: { ...page, pageNumber: page.pageNumber ?? (lesson.startPage ?? 1) + pageIndex },
     }))),
   ), [chapters]);
 
