@@ -151,7 +151,15 @@
         "literary"
       ],
       "part": "كتاب الأنشطة",
-      "sourceUrl": "https://nccd.gov.sy/imges/books/E/e12aad.pdf"
+      "sourceUrl": "https://nccd.gov.sy/imges/books/E/e12aad.pdf",
+      "academicStructure": [
+        {"title":"Module 1 — Learning for Life","startPage":6,"units":[{"title":"Unit 1 — Life Choices","startPage":6},{"title":"Unit 2 — Success","startPage":14}]},
+        {"title":"Module 2 — Genres of Literature 1","startPage":22,"units":[{"title":"Unit 3 — Poetry","startPage":22},{"title":"Unit 4 — Drama","startPage":32}]},
+        {"title":"Module 3 — Politics","startPage":42,"units":[{"title":"Unit 5 — Civil Rights","startPage":42},{"title":"Unit 6 — United Nations","startPage":50}]},
+        {"title":"Module 4 — Genres of Literature 2","startPage":58,"units":[{"title":"Unit 7 — Prose","startPage":58},{"title":"Unit 8 — Essays","startPage":65}]},
+        {"title":"Module 5 — Culture","startPage":74,"units":[{"title":"Unit 9 — Citizenship","startPage":74},{"title":"Unit 10 — Culture Shock","startPage":80}]},
+        {"title":"Module 6 — Masterpieces","startPage":88,"units":[{"title":"Unit 11 — Epics","startPage":88},{"title":"Unit 12 — Masterpieces","startPage":96}]}
+      ]
     },
     {
       "id": "shared-french",
