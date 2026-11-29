@@ -9,7 +9,10 @@ import {
   listBookChapters, listBookmarks, listBookNotes, markLegacyReaderMigrationCompleted,
   saveBookmark, saveHighlightOrNote, saveReadingProgress,
 } from '../lib/textbookStorage';
-import { normalizeArabicSearchText } from '../lib/textbookSearch';
+import {
+  ensureBookSearchIndex, normalizeArabicSearchText, searchBookIndex,
+} from '../lib/textbookSearch';
+import type { BookChapterContent } from '../lib/textbookContent';
 
 type ReaderLocation = { chapterId: string; lessonId: string; pageIndex: number };
 type ReaderPage = ReaderLocation & {
@@ -133,15 +136,47 @@ export default function TextbookReader({ book, onClose }: { book: InAppTextbook;
   const current = pages[pagePosition];
   const currentKey = current ? locationKey(current) : '';
   const query = normalizeArabicSearchText(search);
-  const searchResults = useMemo(() => {
-    if (!query) return [];
+  const [indexedSearchResults, setIndexedSearchResults] = useState<Array<ReaderPage & { index: number }>>([]);
+  const fallbackSearchResults = useMemo(() => {
+    if (!query || book.contentVersion) return [];
     return pages.flatMap((item, index) => {
       const content = normalizeArabicSearchText([item.chapterTitle, item.lessonTitle, item.page.title,
         ...item.page.blocks.flatMap((block) => [block.text ?? '', ...(block.items ?? []), ...(block.headers ?? []), ...(block.rows ?? []).flat()])]
         .join(' '));
       return content.includes(query) ? [{ index, ...item }] : [];
     });
-  }, [pages, query]);
+  }, [pages, query, book.contentVersion]);
+  const searchResults = book.contentVersion ? indexedSearchResults : fallbackSearchResults;
+
+  useEffect(() => {
+    if (!book.contentVersion || chaptersReadyFor !== book.id || !query) {
+      setIndexedSearchResults([]);
+      return;
+    }
+    let cancelled = false;
+    const chapterContents: BookChapterContent[] = chapters.map((chapter) => ({
+      bookId: book.id,
+      chapterId: chapter.id,
+      version: book.contentVersion ?? 1,
+      lessons: chapter.lessons,
+    }));
+    ensureBookSearchIndex(book.id, book.contentVersion, chapterContents)
+      .then(() => searchBookIndex(book.id, book.contentVersion as number, query))
+      .then((hits) => {
+        if (cancelled) return;
+        const results = hits.flatMap((hit) => {
+          const index = pages.findIndex((page) => page.chapterId === hit.chapterId &&
+            page.lessonId === hit.lessonId &&
+            (page.page.pageNumber ?? page.pageIndex + 1) === hit.pageNumber);
+          return index >= 0 ? [{ ...pages[index], index }] : [];
+        });
+        setIndexedSearchResults(results);
+      })
+      .catch(() => {
+        if (!cancelled) setIndexedSearchResults([]);
+      });
+    return () => { cancelled = true; };
+  }, [book.id, book.contentVersion, chapters, chaptersReadyFor, pages, query]);
 
   useEffect(() => {
     if (chaptersReadyFor !== book.id) return;
