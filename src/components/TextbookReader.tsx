@@ -13,8 +13,7 @@ import {
   ensureBookSearchIndex, normalizeArabicSearchText, searchBookIndex,
 } from '../lib/textbookSearch';
 import type { BookChapterContent } from '../lib/textbookContent';
-import { renderFormulaSafely } from '../lib/textbookMath';
-import 'katex/dist/katex.min.css';
+import TextbookFormula from './TextbookFormula';
 
 type ReaderLocation = { chapterId: string; lessonId: string; pageIndex: number };
 type ReaderPage = ReaderLocation & {
@@ -85,31 +84,7 @@ function CachedTextbookImage({ bookId, assetId, alt, caption }: {
 }
 
 
-function TextbookFormula({ latex, caption }: { latex: string; caption?: string }) {
-  const rendered = renderFormulaSafely(latex);
 
-  return (
-    <figure className="overflow-x-auto rounded-xl border border-line bg-base/60 p-4">
-      <p className="mb-2 text-xs text-muted">معادلة</p>
-      {rendered.html ? (
-        <div
-          dir="ltr"
-          className="min-w-max text-center text-main"
-          role="img"
-          aria-label="معادلة رياضية"
-          // KaTeX generates this markup locally; trust remains disabled in its renderer.
-          dangerouslySetInnerHTML={{ __html: rendered.html }}
-        />
-      ) : (
-        <div role="alert" className="space-y-2">
-          <pre dir="ltr" className="whitespace-pre-wrap text-center font-mono text-sm">{latex || '—'}</pre>
-          <p className="text-center text-xs text-muted">تعذر تنسيق هذه المعادلة؛ عُرض نصها الأصلي بدلاً من إيقاف القارئ.</p>
-        </div>
-      )}
-      {caption && <figcaption className="mt-2 text-xs text-muted">{caption}</figcaption>}
-    </figure>
-  );
-}
 
 export default function TextbookReader({ book, onClose }: { book: InAppTextbook; onClose: () => void }) {
   const [chapters, setChapters] = useState(book.chapters);
