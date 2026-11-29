@@ -64,14 +64,15 @@ export function buildBookSearchIndex(
   const terms: Record<string, SearchIndexPosting[]> = {};
   for (const chapter of chapters) {
     for (const lesson of chapter.lessons) {
-      for (const page of lesson.pages) {
-        const original = pageText(page);
+      for (let pageIndex = 0; pageIndex < lesson.pages.length; pageIndex++) {
+        const page = lesson.pages[pageIndex];
+        const original = [lesson.title, pageText(page)].filter(Boolean).join(' ');
         const tokens = tokensOf(original);
         if (tokens.length === 0) continue;
         const posting: SearchIndexPosting = {
           chapterId: chapter.chapterId,
           lessonId: lesson.id,
-          pageNumber: page.pageNumber ?? lesson.startPage ?? 1,
+          pageNumber: page.pageNumber ?? (lesson.startPage ?? 1) + pageIndex,
           pageTitle: page.title,
           excerpt: original.slice(0, 220),
         };
