@@ -3,7 +3,7 @@ import { BookOpen, ExternalLink, FileText, Plus, Trash2 } from 'lucide-react';
 import TextbookReader from '../components/TextbookReader';
 import { VERIFIED_TEXTBOOKS, type BookManifest, type InAppTextbook } from '../lib/textbookContent';
 import { listBookChapters, listBookManifests } from '../lib/textbookStorage';
-import { ensureBookSearchIndex } from '../lib/textbookSearch';
+import { ensureBookSearchIndex, searchAcrossBooks, type SearchAcrossBooksHit } from '../lib/textbookSearch';
 import { useApp } from '../store';
 import { Empty, PageTitle, SubjectSelect } from '../components/ui';
 
@@ -25,6 +25,11 @@ export default function Library() {
   const [activeTextbook, setActiveTextbook] = useState<InAppTextbook | null>(null);
   const [officialManifests, setOfficialManifests] = useState<BookManifest[]>([]);
   const [manifestLoading, setManifestLoading] = useState(true);
+  const [officialSearch, setOfficialSearch] = useState('');
+  const [officialTrack, setOfficialTrack] = useState<'all' | 'literary' | 'scientific'>('all');
+  const [officialBookId, setOfficialBookId] = useState('all');
+  const [officialSearchResults, setOfficialSearchResults] = useState<SearchAcrossBooksHit[]>([]);
+  const [officialSearchBusy, setOfficialSearchBusy] = useState(false);
   const [title, setTitle] = useState('');
   const [unit, setUnit] = useState('');
   const [lesson, setLesson] = useState('');
@@ -64,6 +69,34 @@ export default function Library() {
   }, [books, filter, search]);
 
   const nameOf = (id: number | null) => subjects.find((s) => s.id === id)?.name ?? 'بدون مادة';
+  const runOfficialSearch = async () => {
+    const query = officialSearch.trim();
+    if (!query) {
+      setOfficialSearchResults([]);
+      return;
+    }
+    setOfficialSearchBusy(true);
+    try {
+      const selected = officialManifests.filter((manifest) =>
+        (officialBookId === 'all' || manifest.id === officialBookId) &&
+        (officialTrack === 'all' || manifest.tracks.includes(officialTrack)));
+      await Promise.all(selected.map(async (manifest) => {
+        const chapters = await listBookChapters(manifest.id);
+        if (chapters.length > 0) await ensureBookSearchIndex(manifest.id, manifest.version, chapters);
+      }));
+      const results = await searchAcrossBooks(query, {
+        bookIds: officialBookId === 'all' ? undefined : [officialBookId],
+        tracks: officialTrack === 'all' ? undefined : [officialTrack],
+        limit: 100,
+      });
+      setOfficialSearchResults(results);
+    } catch {
+      setMessage({ kind: 'err', text: 'تعذّر إكمال البحث في فهارس الكتب المحلية.' });
+    } finally {
+      setOfficialSearchBusy(false);
+    }
+  };
+
   const openManifestBook = async (manifest: BookManifest) => {
     setBusy(true);
     try {
@@ -166,6 +199,53 @@ export default function Library() {
               <p className="mt-1 text-sm leading-6 text-muted">تُقرأ كتب الفرعين العلمي والأدبي داخل مسار عبر فهرس وفصول ودروس وصفحات، دون تنزيل ملفات PDF أو فتحها خارج التطبيق. يُحفظ المحتوى المنظم محلياً ليعمل دون اتصال.</p>
               <p className="mt-2 text-xs leading-5 text-muted">قد تكون سنة الطباعة أقدم من سنة الاعتماد. يُستبعد الروسي والكردي والتربية الدينية المسيحية، والكيمياء ضمن العلمي فقط.</p>
             </div>
+            {officialManifests.length > 0 && (
+              <div className="space-y-2 rounded-xl border border-line/70 p-3">
+                <h3 className="text-sm font-semibold">بحث داخل كتب البكالوريا</h3>
+                <input className="input" value={officialSearch} onChange={(event) => setOfficialSearch(event.target.value)}
+                  placeholder="اكتب كلمة أو عبارة للبحث في الكتب…" aria-label="البحث في كتب البكالوريا" />
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <select className="input" value={officialTrack} onChange={(event) => {
+                    setOfficialTrack(event.target.value as 'all' | 'literary' | 'scientific');
+                    setOfficialBookId('all');
+                  }} aria-label="تصفية البحث حسب الفرع">
+                    <option value="all">كل الفروع</option>
+                    <option value="literary">الفرع الأدبي</option>
+                    <option value="scientific">الفرع العلمي</option>
+                  </select>
+                  <select className="input" value={officialBookId} onChange={(event) => setOfficialBookId(event.target.value)}
+                    aria-label="تصفية البحث حسب الكتاب">
+                    <option value="all">كل الكتب المطابقة للفرع</option>
+                    {officialManifests.filter((manifest) =>
+                      officialTrack === 'all' || manifest.tracks.includes(officialTrack))
+                      .map((manifest) => <option key={manifest.id} value={manifest.id}>{manifest.title}</option>)}
+                  </select>
+                </div>
+                <button type="button" className="btn btn-primary w-full" disabled={officialSearchBusy || !officialSearch.trim()}
+                  onClick={() => void runOfficialSearch()}>
+                  {officialSearchBusy ? 'جارٍ البحث في الفهارس…' : 'بحث'}
+                </button>
+                {officialSearchResults.length > 0 ? (
+                  <ul className="space-y-2">
+                    {officialSearchResults.map((hit) => {
+                      const manifest = officialManifests.find((item) => item.id === hit.bookId);
+                      return (
+                        <li key={`${hit.bookId}:${hit.chapterId}:${hit.lessonId}:${hit.pageNumber}`}
+                          className="rounded-lg border border-line/60 bg-base/40 p-2">
+                          <p className="text-xs text-muted">{hit.bookTitle} · {hit.subject} · صفحة {hit.pageNumber}</p>
+                          <p className="text-sm font-medium">{hit.pageTitle || hit.excerpt}</p>
+                          <p className="mt-1 text-xs text-muted">{hit.excerpt}</p>
+                          {manifest && <button type="button" className="mt-2 text-xs text-accent"
+                            onClick={() => void openManifestBook(manifest)}>فتح الكتاب</button>}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : officialSearch.trim() && !officialSearchBusy ? (
+                  <p className="text-xs text-muted">لا توجد نتائج مطابقة في الكتب المفهرسة لهذا الاختيار.</p>
+                ) : null}
+              </div>
+            )}
             {manifestLoading ? (
               <p className="text-sm text-muted">جارٍ تحميل فهرس الكتب المحفوظة…</p>
             ) : officialManifests.length > 0 ? (
