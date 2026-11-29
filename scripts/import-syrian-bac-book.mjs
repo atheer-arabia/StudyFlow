@@ -160,6 +160,8 @@ const manifest = {
   estimatedSizeKB: Math.ceil(JSON.stringify(chapter).length / 1024),
   sourceUrl: book.sourceUrl,
   printYear,
+  coverAcademicYear,
+  ...(Array.isArray(book.tocWarnings) && book.tocWarnings.length ? { tocWarnings: book.tocWarnings } : {}),
   verificationNote: `استخراج أولي من رابط على نطاق المركز الوطني. لم تُراجع الطبعة بصرياً أو تُطابق صفحةً بصفحة؛ صفحات الصور/المسح الضوئي تحتاج معالجة منفصلة. تغطية النص: ${Math.round(searchableRatio * 100)}% من الصفحات. أُضيف رصد آلي لعناصر الصور والصفحات ضعيفة النص والتخطيطات الشبيهة بالجداول، ولا يغني عن المراجعة البصرية.`,
   toc: academicToc || [{ id: 'all-pages', title: 'صفحات الكتاب', startPage: 1, endPage: pdf.numPages, lessons: pages.map((page) => ({ id: `page-${page.pageNumber}`, title: page.title, startPage: page.pageNumber, endPage: page.pageNumber })) }],
 };
@@ -169,7 +171,8 @@ await writeFile(path.join(outputDir, 'source-audit.json'), JSON.stringify({
   bookId: book.id, sourceUrl: book.sourceUrl, finalUrl: response.url,
   httpStatus: response.status, bytes: pdfByteLength, sha256, pages: pdf.numPages,
   pagesWithExtractedText: textPages, searchableRatio,
-  coverSample: cover.slice(0, 5000), printYear,
+  coverSample: cover.slice(0, 5000), printYear, coverAcademicYear,
+  ...(Array.isArray(book.tocWarnings) && book.tocWarnings.length ? { tocWarnings: book.tocWarnings } : {}),
   visualSummary: {
     pagesWithImages, imageOnlyCandidates, lowTextPages,
     vectorHeavyLayoutCandidates: vectorHeavyLayoutPages,
