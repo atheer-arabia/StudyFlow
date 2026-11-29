@@ -54,7 +54,8 @@ export async function getBookManifest(bookId: string): Promise<BookManifest | un
 }
 
 export async function listBookManifests(): Promise<BookManifest[]> {
-  return textbookDb.manifests.orderBy('title').toArray();
+  const manifests = await textbookDb.manifests.toArray();
+  return manifests.sort((a, b) => a.title.localeCompare(b.title, 'ar'));
 }
 
 export async function saveBookChapter(chapter: BookChapterContent): Promise<void> {
