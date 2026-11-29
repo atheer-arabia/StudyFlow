@@ -19,6 +19,7 @@ export default function TextbookFormula({ latex, caption }: TextbookFormulaProps
         >
           <div
             className="textbook-formula-content text-main"
+            dir="ltr"
             role="img"
             aria-label="معادلة رياضية"
             // KaTeX generates this markup locally; trust remains disabled in its renderer.
