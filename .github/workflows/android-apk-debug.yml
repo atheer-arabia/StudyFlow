@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: atheer-masar-android-debug-${{ github.ref }}
+  group: atheer-masar-android-debug-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: true
 
 permissions:
