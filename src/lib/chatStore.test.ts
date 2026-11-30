@@ -1,8 +1,9 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { db } from '../db';
 import { useChat } from './chatStore';
 
 beforeEach(async () => {
+  vi.unstubAllGlobals();
   await db.delete();
   await db.open();
   useChat.setState({
@@ -34,6 +35,29 @@ describe('chat extra-usage consent', () => {
 
     const saved = await db.chatLogs.get('main');
     expect(saved?.messages).toEqual(state.messages);
+  });
+
+
+  it('ignores a response from a request that was cleared while in flight', async () => {
+    let resolveFetch: (response: Response) => void = () => undefined;
+    const fetchMock = vi.fn(() => new Promise<Response>((resolve) => {
+      resolveFetch = resolve;
+    }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const pending = useChat.getState().send('سؤال قديم');
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+
+    useChat.getState().clear();
+    resolveFetch(new Response(JSON.stringify({ reply: 'رد قديم لا يجب أن يظهر' }), {
+      status: 200,
+      headers: { 'content-type': 'application/json' },
+    }));
+    await pending;
+
+    expect(useChat.getState().messages).toEqual([]);
+    expect(useChat.getState().loading).toBe(false);
+    expect(await db.chatLogs.get('main')).toBeUndefined();
   });
 
   it('does nothing when there is no pending consent request', () => {
