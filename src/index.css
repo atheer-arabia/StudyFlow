@@ -3,35 +3,9 @@
 @tailwind utilities;
 
 /* هوية MASAR: أبيض وفضي للوضع الفاتح، وأسود وفضي للوضع الداكن */
-:root {
-  color-scheme: light;
-  --base: 247 248 250;
-  --card: 255 255 255;
-  --main: 27 29 33;
-  --muted: 103 108 117;
-  --line: 218 221 226;
-  --accent: 112 119 129;
-  --accent2: 151 158 168;
-  --accent3: 205 210 218;
-  --onaccent: 18 20 24;
-  --ok: 49 122 82;
-  --bad: 185 65 65;
-}
 
-.dark {
-  color-scheme: dark;
-  --base: 6 7 9;
-  --card: 17 18 21;
-  --main: 238 240 243;
-  --muted: 157 161 168;
-  --line: 62 65 71;
-  --accent: 166 170 178;
-  --accent2: 204 208 215;
-  --accent3: 232 235 240;
-  --onaccent: 9 10 12;
-  --ok: 160 190 174;
-  --bad: 207 139 139;
-}
+
+
 
 html,
 body,
@@ -58,13 +32,9 @@ body {
     @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-95 disabled:pointer-events-none disabled:opacity-40;
   }
 
-  .btn-primary {
-    @apply bg-gradient-to-l from-accent to-accent2 text-onaccent shadow-lg shadow-accent/25 hover:brightness-110;
-  }
 
-  .btn-ghost {
-    @apply border border-line bg-card/60 text-main hover:border-accent;
-  }
+
+
 
   .btn-danger {
     @apply border border-bad/40 text-bad hover:bg-bad/10;
@@ -91,12 +61,7 @@ body {
 }
 
 /* لمسات موحدة للبطاقات والتنقل */
-.card {
-  border-color: rgb(var(--line) / 0.82);
-  background-image: linear-gradient(145deg, rgb(var(--card) / 0.97), rgb(var(--card) / 0.82));
-  box-shadow: 0 10px 30px rgb(var(--accent2) / 0.065), inset 0 1px 0 rgb(255 255 255 / 0.12);
-  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
-}
+
 
 button:focus-visible,
 a:focus-visible,
@@ -131,10 +96,7 @@ aside nav a[aria-current='page']::before {
 }
 
 @media (max-width: 640px) {
-  .card {
-    border-radius: 1.15rem;
-    box-shadow: 0 7px 22px rgb(var(--accent2) / 0.055);
-  }
+
 
   main {
     scroll-padding-bottom: 6rem;
@@ -252,12 +214,8 @@ a:has(> svg):hover > svg {
 :root {
   --surface-glass: 255 255 255;
 }
-.dark {
-  --surface-glass: 20 20 26;
-}
-body {
-  letter-spacing: -0.012em;
-}
+
+
 #root {
   isolation: isolate;
 }
@@ -318,17 +276,12 @@ body {
   from { opacity: 0; transform: translateY(5px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.card {
-  border-radius: 1.35rem;
-  box-shadow: 0 8px 26px rgb(0 0 0 / 0.035), 0 2px 8px rgb(var(--accent2) / 0.045);
-}
+
 .btn {
   min-height: 2.7rem;
   letter-spacing: -0.01em;
 }
-.btn-primary {
-  box-shadow: 0 8px 22px rgb(var(--accent2) / 0.2);
-}
+
 input, select, textarea {
   min-height: 2.7rem;
 }
@@ -350,12 +303,8 @@ input, select, textarea {
   .app-main {
     padding-top: 1.15rem;
   }
-  .dashboard-hero {
-    border-radius: 1.45rem;
-  }
-  .card {
-    border-radius: 1.2rem;
-  }
+
+
 }
 @media (prefers-reduced-motion: reduce) {
   .app-main { animation: none; }
@@ -433,16 +382,8 @@ input, select, textarea {
   line-height: 1.25;
   box-shadow: none;
 }
-.btn-primary {
-  border: 1px solid rgb(var(--accent2) / 0.42);
-  background: linear-gradient(135deg, rgb(var(--accent2)), rgb(var(--accent3)));
-  color: rgb(var(--onaccent));
-  box-shadow: 0 5px 14px rgb(var(--accent) / 0.16);
-}
-.btn-primary:hover {
-  filter: brightness(1.045);
-  box-shadow: 0 8px 18px rgb(var(--accent) / 0.2);
-}
+
+
 .btn-ghost {
   border: 1px solid rgb(var(--line) / 0.9);
   background: rgb(var(--card) / 0.72);
@@ -538,42 +479,11 @@ button:disabled {
 
 
 /* ── MASAR × ATHEER: black and royal-gold design system ── */
-:root {
-  --base: 247 244 236;
-  --card: 255 253 248;
-  --main: 25 22 16;
-  --muted: 112 104 88;
-  --line: 222 212 190;
-  --accent: 157 116 49;
-  --accent2: 201 164 76;
-  --accent3: 232 223 201;
-  --onaccent: 8 8 8;
-}
-.dark {
-  --base: 8 8 8;
-  --card: 20 19 16;
-  --main: 238 230 211;
-  --muted: 174 164 142;
-  --line: 69 60 43;
-  --accent: 201 164 76;
-  --accent2: 232 200 126;
-  --accent3: 245 225 174;
-  --onaccent: 8 8 8;
-}
-body {
-  background-image:
-    radial-gradient(58rem 32rem at 100% -12%, rgb(201 164 76 / 0.095), transparent 58%),
-    radial-gradient(48rem 30rem at -8% 100%, rgb(34 55 83 / 0.07), transparent 62%);
-}
-.dark body {
-  background-image:
-    radial-gradient(58rem 32rem at 100% -12%, rgb(201 164 76 / 0.105), transparent 58%),
-    radial-gradient(48rem 30rem at -8% 100%, rgb(39 61 91 / 0.2), transparent 62%);
-}
-.app-sidebar {
-  background: linear-gradient(180deg, rgb(var(--card) / .96), rgb(var(--base) / .92));
-  border-inline-end-color: rgb(var(--accent2) / .22);
-}
+
+
+
+
+
 .app-mobile-header, .app-mobile-nav {
   background: rgb(var(--card) / .94);
   border-color: rgb(var(--accent2) / .2);
@@ -619,7 +529,7 @@ body {
 .masar-brand-parent b { color: rgb(var(--accent)); font-size: .5rem; letter-spacing: .11em; }
 @media (max-width: 420px) {
   .masar-brand { gap: .55rem; }
-  .masar-brand-mark { width: 2.55rem; height: 2.55rem; }
+
   .masar-brand-mark img { width: 2.2rem; height: 2.2rem; }
   .masar-brand-name { font-size: .92rem; }
   .masar-brand-description { font-size: .56rem; }
@@ -655,13 +565,7 @@ body {
 .atheer-ecosystem .bg-sky-100\/10 { background-color: rgb(201 164 76 / .12) !important; }
 .atheer-ecosystem .text-violet-100,
 .atheer-ecosystem .text-violet-200 { color: #e8dfc9 !important; }
-.dashboard-hero {
-  border-color: rgb(var(--accent2) / .28);
-  background:
-    radial-gradient(ellipse at 8% 8%, rgb(var(--accent2) / .15), transparent 48%),
-    radial-gradient(ellipse at 94% 90%, rgb(42 65 91 / .09), transparent 42%),
-    linear-gradient(135deg, rgb(var(--card) / .99), rgb(var(--card) / .88));
-}
+
 .dashboard-orb { border-color: rgb(var(--accent2) / .18); }
 .dashboard-stat-icon {
   border-color: rgb(var(--accent2) / .3);
@@ -677,13 +581,8 @@ body {
   color: rgb(var(--accent3)) !important;
   background: linear-gradient(145deg, rgb(var(--accent3) / .16), rgb(var(--accent) / .07));
 }
-.btn-primary {
-  border-color: rgb(var(--accent2) / .62);
-  background: linear-gradient(125deg, #b58b4c, #e0c38a);
-  color: #171b23;
-  box-shadow: 0 7px 18px rgb(151 111 48 / .2);
-}
-.btn-primary:hover { background: linear-gradient(125deg, #c39a5a, #ecd5a4); }
+
+
 .btn-ghost:hover, .input:focus {
   border-color: rgb(var(--accent2) / .65);
 }
@@ -701,48 +600,19 @@ aside nav a[aria-current='page'] {
   background: linear-gradient(145deg, #b58b4c, #e0c38a);
 }
 .card { box-shadow: 0 9px 28px rgb(16 25 39 / .045), inset 0 1px 0 rgb(255 255 255 / .18); }
-.dark .card { box-shadow: 0 10px 30px rgb(0 0 0 / .16), inset 0 1px 0 rgb(255 255 255 / .035); }
+
 @media (max-width: 767px) {
-  .masar-brand-mark { width: 2.55rem; height: 2.55rem; border-radius: .9rem; }
+
   .masar-brand-name { font-size: 1rem; }
 }
 
 
 /* ── MASAR premium interface refinement ── */
-:root {
-  --base: 247 244 236;
-  --card: 255 253 248;
-  --main: 25 22 16;
-  --muted: 112 104 88;
-  --line: 222 212 190;
-  --accent: 157 116 49;
-  --accent2: 201 164 76;
-  --accent3: 232 223 201;
-}
-.dark {
-  --base: 8 8 8;
-  --card: 20 19 16;
-  --main: 238 230 211;
-  --muted: 174 164 142;
-  --line: 69 60 43;
-  --accent: 201 164 76;
-  --accent2: 232 200 126;
-  --accent3: 245 225 174;
-}
-body {
-  background-image:
-    radial-gradient(58rem 34rem at 100% -12%, rgb(194 153 78 / .11), transparent 58%),
-    radial-gradient(48rem 30rem at 0% 100%, rgb(112 87 38 / .045), transparent 60%);
-}
-.dark body {
-  background-image:
-    radial-gradient(58rem 34rem at 100% -12%, rgb(199 158 83 / .12), transparent 58%),
-    radial-gradient(48rem 30rem at 0% 100%, rgb(112 87 38 / .12), transparent 60%);
-}
-.app-sidebar {
-  background: linear-gradient(180deg, rgb(var(--card) / .98), rgb(var(--base) / .94));
-  border-inline-end-color: rgb(var(--accent2) / .22);
-}
+
+
+
+
+
 .app-sidebar nav a {
   min-height: 3rem;
   border-radius: 1rem;
@@ -761,21 +631,8 @@ body {
   box-shadow: 0 7px 20px rgb(9 16 27 / .22), inset 0 1px 0 rgb(255 255 255 / .2);
 }
 .masar-brand-name { letter-spacing: .16em; }
-.dashboard-hero {
-  border-color: rgb(var(--accent2) / .34);
-  background:
-    radial-gradient(ellipse at 8% 8%, rgb(var(--accent2) / .2), transparent 48%),
-    radial-gradient(ellipse at 94% 90%, rgb(112 87 38 / .07), transparent 42%),
-    linear-gradient(135deg, rgb(var(--card) / .99), rgb(var(--card) / .88));
-  box-shadow: 0 22px 54px rgb(0 0 0 / .07), inset 0 1px 0 rgb(255 255 255 / .55);
-}
-.dark .dashboard-hero {
-  background:
-    radial-gradient(ellipse at 8% 8%, rgb(var(--accent2) / .18), transparent 48%),
-    radial-gradient(ellipse at 94% 90%, rgb(112 87 38 / .18), transparent 42%),
-    linear-gradient(135deg, #080808, #121a28);
-  box-shadow: 0 24px 58px rgb(0 0 0 / .22), inset 0 1px 0 rgb(255 255 255 / .06);
-}
+
+
 .dashboard-stat {
   border-color: rgb(var(--line) / .88);
   border-radius: 1.35rem;
@@ -786,20 +643,10 @@ body {
   background: linear-gradient(145deg, rgb(var(--accent3) / .23), rgb(var(--accent) / .08));
   color: rgb(var(--accent));
 }
-.card {
-  border-radius: 1.35rem;
-  box-shadow: 0 10px 30px rgb(14 25 40 / .045), inset 0 1px 0 rgb(255 255 255 / .16);
-}
-.dark .card {
-  box-shadow: 0 12px 32px rgb(0 0 0 / .18), inset 0 1px 0 rgb(255 255 255 / .035);
-}
-.btn-primary {
-  border: 1px solid rgb(var(--accent2) / .65);
-  background: linear-gradient(125deg, #a97c3e, #e0c38a);
-  color: #171d27;
-  box-shadow: 0 8px 20px rgb(151 111 48 / .2);
-}
-.btn-primary:hover { background: linear-gradient(125deg, #bd9252, #edd6a4); }
+
+
+
+
 .feature-icon {
   --feature-rgb: 194 153 78 !important;
   border-color: rgb(var(--accent2) / .3);
@@ -820,52 +667,21 @@ body {
 
 
 /* ── MASAR النهضة 1.0: الهوية الزرقاء المعتمدة ── */
-:root {
-  --base: 242 247 252;
-  --card: 255 255 255;
-  --main: 18 38 61;
-  --muted: 91 115 141;
-  --line: 207 222 237;
-  --accent: 31 91 153;
-  --accent2: 39 157 190;
-  --accent3: 190 224 241;
-  --onaccent: 255 255 255;
-}
-.dark {
-  --base: 7 17 31;
-  --card: 13 29 49;
-  --main: 235 244 252;
-  --muted: 153 178 202;
-  --line: 43 69 97;
-  --accent: 57 139 205;
-  --accent2: 69 190 205;
-  --accent3: 112 198 218;
-  --onaccent: 7 17 31;
-}
-body {
-  background-image:
-    radial-gradient(58rem 34rem at 100% -12%, rgb(39 157 190 / .12), transparent 58%),
-    radial-gradient(48rem 30rem at 0% 100%, rgb(31 91 153 / .08), transparent 60%);
-}
+
+
+
 .dark body {
   background-image:
     radial-gradient(58rem 34rem at 100% -12%, rgb(39 157 190 / .16), transparent 58%),
     radial-gradient(48rem 30rem at 0% 100%, rgb(31 91 153 / .2), transparent 60%);
 }
-.app-sidebar {
-  background: linear-gradient(180deg, rgb(var(--card) / .97), rgb(var(--base) / .94));
-  border-inline-end-color: rgb(var(--accent2) / .24);
-}
+
 .app-mobile-header, .app-mobile-nav {
   background: rgb(var(--card) / .94);
   border-color: rgb(var(--accent2) / .22);
   backdrop-filter: blur(22px);
 }
-.masar-brand-mark {
-  border-color: rgb(var(--accent2) / .55);
-  background: linear-gradient(145deg, #0b2340, #174b78 58%, #147f9b);
-  box-shadow: 0 7px 20px rgb(11 35 64 / .24), inset 0 1px 0 rgb(255 255 255 / .2);
-}
+
 .masar-brand-parent { color: #b58a43; }
 .masar-brand-parent span { color: #c9a44c; }
 .masar-brand-hero {
@@ -886,19 +702,8 @@ body {
     radial-gradient(ellipse at 100% 100%, rgb(201 164 76 / .1), transparent 46%),
     linear-gradient(135deg, #07172b, #102e4e 60%, #123d59);
 }
-.dashboard-hero {
-  border-color: rgb(var(--accent2) / .3);
-  background:
-    radial-gradient(ellipse at 8% 8%, rgb(var(--accent2) / .17), transparent 48%),
-    radial-gradient(ellipse at 94% 90%, rgb(201 164 76 / .07), transparent 42%),
-    linear-gradient(135deg, rgb(var(--card) / .99), rgb(var(--card) / .88));
-}
-.dark .dashboard-hero {
-  background:
-    radial-gradient(ellipse at 8% 8%, rgb(var(--accent2) / .18), transparent 48%),
-    radial-gradient(ellipse at 94% 90%, rgb(201 164 76 / .1), transparent 42%),
-    linear-gradient(135deg, #07172b, #102b48);
-}
+
+
 .dashboard-orb { border-color: rgb(var(--accent2) / .2); }
 .dashboard-stat-icon {
   border-color: rgb(var(--accent2) / .3);
@@ -918,7 +723,7 @@ body {
   color: #ffffff;
   box-shadow: 0 8px 20px rgb(31 91 153 / .2);
 }
-.btn-primary:hover { background: linear-gradient(125deg, #286eae, #35aecb); }
+
 .btn-ghost:hover, .input:focus { border-color: rgb(var(--accent2) / .65); }
 aside nav a[aria-current='page'] {
   border-color: rgb(var(--accent2) / .34);
@@ -933,12 +738,8 @@ aside nav a[aria-current='page'] {
   background: linear-gradient(145deg, #1f5b99, #279dbe);
   color: #fff;
 }
-.card {
-  box-shadow: 0 10px 30px rgb(14 42 68 / .045), inset 0 1px 0 rgb(255 255 255 / .2);
-}
-.dark .card {
-  box-shadow: 0 12px 32px rgb(0 0 0 / .2), inset 0 1px 0 rgb(255 255 255 / .035);
-}
+
+
 
 
 /* DALIL AI — focused blue identity inside MASAR */
@@ -981,12 +782,7 @@ aside nav a[aria-current='page'] {
 }
 
 /* ── MASAR unified design system: final canonical tokens ── */
-:root {
-  color-scheme: light; --base: 242 247 252; --card: 255 255 255; --main: 18 38 61;
-  --muted: 91 115 141; --line: 207 222 237; --accent: 31 91 153; --accent2: 39 157 190;
-  --accent3: 190 224 241; --onaccent: 255 255 255; --ok: 22 160 133; --bad: 190 64 72;
-  --surface-glass: 255 255 255;
-}
+
 .dark {
   color-scheme: dark; --base: 8 21 37; --card: 16 36 60; --main: 235 241 248;
   --muted: 148 163 184; --line: 43 66 91; --accent: 45 112 177; --accent2: 39 157 190;
@@ -997,15 +793,13 @@ body {
   background-color: rgb(var(--base)); color: rgb(var(--main));
   background-image: radial-gradient(58rem 34rem at 100% -12%, rgb(var(--accent2) / .10), transparent 58%), radial-gradient(48rem 30rem at 0% 100%, rgb(var(--accent) / .075), transparent 60%);
 }
-.dark body {
-  background-image: radial-gradient(58rem 34rem at 100% -12%, rgb(var(--accent2) / .15), transparent 58%), radial-gradient(48rem 30rem at 0% 100%, rgb(var(--accent) / .19), transparent 60%);
-}
-.card { border-color: rgb(var(--line) / .88); border-radius: 1.15rem; background-color: rgb(var(--card) / .94); box-shadow: 0 9px 26px rgb(8 31 55 / .055), inset 0 1px 0 rgb(255 255 255 / .16); }
+
+
 .dark .card { background-color: rgb(var(--card) / .94); box-shadow: 0 12px 30px rgb(0 0 0 / .18), inset 0 1px 0 rgb(255 255 255 / .035); }
 .btn { min-height: 2.875rem; border-radius: .85rem; padding-inline: 1rem; font-weight: 700; line-height: 1.25; box-shadow: none; }
-.btn-primary { border: 1px solid rgb(var(--accent) / .22); background: linear-gradient(125deg, #1f5b99, #279dbe); color: #fff; box-shadow: 0 6px 16px rgb(31 91 153 / .18); }
+
 .btn-primary:hover { background: linear-gradient(125deg, #286eae, #35aecb); box-shadow: 0 8px 20px rgb(31 91 153 / .23); }
-.btn-ghost { border: 1px solid rgb(var(--line) / .95); background: rgb(var(--card) / .78); color: rgb(var(--main)); }
+
 .btn-ghost:hover { border-color: rgb(var(--accent2) / .65); background: rgb(var(--accent2) / .07); }
 .btn-danger { border-color: rgb(var(--bad) / .35); color: rgb(var(--bad)); background: rgb(var(--bad) / .055); }
 .input, input, select, textarea { min-height: 2.875rem; }
@@ -1022,8 +816,8 @@ body {
 aside nav a[aria-current='page'] { border-color: rgb(var(--accent2) / .3); background: linear-gradient(100deg, rgb(var(--accent2) / .14), rgb(var(--accent3) / .06)); color: rgb(var(--accent)); }
 .app-mobile-nav a[aria-current='page'] { color: rgb(var(--accent)); }
 .app-mobile-nav a[aria-current='page']::before { background: linear-gradient(90deg, rgb(var(--accent)), rgb(var(--accent2))); }
-.masar-brand-mark { border-color: rgb(var(--accent2) / .5); background: linear-gradient(145deg, #0b2340, #174b78 58%, #147f9b); }
-.dashboard-hero { border-color: rgb(var(--accent2) / .28); background: radial-gradient(ellipse at 8% 8%, rgb(var(--accent2) / .16), transparent 48%), linear-gradient(135deg, rgb(var(--card) / .99), rgb(var(--card) / .88)); }
+
+
 .dark .dashboard-hero { background: radial-gradient(ellipse at 8% 8%, rgb(var(--accent2) / .16), transparent 48%), linear-gradient(135deg, #081525, #102b48); }
 .dashboard-stat-icon { border-color: rgb(var(--accent2) / .3); background: linear-gradient(145deg, rgb(var(--accent3) / .2), rgb(var(--accent) / .07)); color: rgb(var(--accent)); }
 .dalil-launcher-trigger-icon { background: linear-gradient(145deg, #1f5b99, #279dbe); color: #fff; }
