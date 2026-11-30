@@ -44,12 +44,12 @@ export default function Bac() {
   const attempts = useApp((s) => s.attempts);
   const setBranch = useApp((s) => s.setBranch);
 
-  const [view, setView] = useState<Branch>(settings.branch ?? 'literary');
-  const [grade, setGrade] = useState<Grade>(settings.grade ?? 12);
+  const [view, setView] = useState<Branch | null>(settings.branch);
+  const [grade, setGrade] = useState<Grade | null>(settings.grade);
 
-  const list = useMemo(() => branchSubjects(subjects, view), [subjects, view]);
-  const missing = useMemo(() => missingBranchSubjects(subjects, view), [subjects, view]);
-  const isCurrent = settings.branch === view;
+  const list = useMemo(() => view ? branchSubjects(subjects, view) : [], [subjects, view]);
+  const missing = useMemo(() => view ? missingBranchSubjects(subjects, view) : [], [subjects, view]);
+  const isCurrent = settings.branch === view && settings.grade === grade;
   const branchSubjectIds = new Set(list.map((subject) => subject.id));
   const branchLessons = lessons.filter((lesson) => branchSubjectIds.has(lesson.subjectId));
   const completedLessons = branchLessons.filter((lesson) => lesson.done).length;
@@ -94,9 +94,10 @@ export default function Bac() {
             <select
               id="bac-grade"
               className="input"
-              value={grade}
-              onChange={(e) => setGrade(Number(e.target.value) as Grade)}
+              value={grade ?? ''}
+              onChange={(e) => setGrade(e.target.value === '' ? null : Number(e.target.value) as Grade)}
             >
+              <option value="">اختر الصف</option>
               {GRADES.map((g) => (
                 <option key={g.id} value={g.id}>
                   {g.label}
@@ -107,13 +108,13 @@ export default function Bac() {
           <button
             type="button"
             className="btn btn-primary"
-            disabled={isCurrent && grade === settings.grade && missing.length === 0}
-            onClick={() => void setBranch(view, grade)}
+            disabled={!view || !grade || (isCurrent && missing.length === 0)}
+            onClick={() => { if (view && grade) void setBranch(view, grade); }}
           >
-            {isCurrent ? 'حفظ الصف' : `اعتمد ${BRANCHES[view].label}`}
+            {!view || !grade ? 'اختر الفرع والصف' : isCurrent ? 'حفظ الصف' : `اعتمد ${BRANCHES[view].label}`}
           </button>
         </div>
-        {missing.length > 0 && (
+        {view && missing.length > 0 && (
           <p className="text-xs text-muted">
             ستُضاف المواد التالية عند الاعتماد: {missing.join('، ')}
           </p>
@@ -163,8 +164,10 @@ export default function Bac() {
       </section>
 
       <section className="card space-y-3">
-        <h2 className="font-bold">مواد {BRANCHES[view].label}</h2>
-        <ul className="space-y-2">
+        <h2 className="font-bold">{view ? `مواد ${BRANCHES[view].label}` : 'مواد الفرع'}</h2>
+        {!view ? (
+          <p className="text-sm leading-7 text-muted">اختر الفرع والصف أعلاه لعرض المواد المناسبة وإحصاءات الجاهزية.</p>
+        ) : <ul className="space-y-2">
           {BRANCHES[view].subjects.map((name) => {
             const s = list.find((x) => x.name === name);
             if (!s)
@@ -201,7 +204,7 @@ export default function Bac() {
               </li>
             );
           })}
-        </ul>
+        </ul>}
       </section>
 
       <section className="grid grid-cols-1 gap-3 sm:grid-cols-2">
