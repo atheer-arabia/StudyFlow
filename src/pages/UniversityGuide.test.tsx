@@ -22,6 +22,13 @@ describe('UniversityGuide', () => {
     expect(screen.getByText('أدخل رقمًا بين 0 و2200.')).toBeInTheDocument();
   });
 
+  it('shows manually verified 2026 literary thresholds including Idlib law', () => {
+    render(<UniversityGuide />);
+    expect(screen.getByText('8 سجلات مدققة')).toBeInTheDocument();
+    expect(screen.getByText('إدلب')).toBeInTheDocument();
+    expect(screen.getByText('60%')).toBeInTheDocument();
+  });
+
   it('filters institutions by name', () => {
     render(<UniversityGuide />);
     fireEvent.change(screen.getByRole('textbox', { name: 'البحث في الجامعات والمعاهد' }), { target: { value: 'جامعة إدلب' } });
