@@ -40,9 +40,10 @@ describe('backup', () => {
     await db.books.clear();
     await db.bookFiles.clear();
     let restoredFiles: { bookId: number; blob: Blob }[] = [];
-    const bulkPut = vi.spyOn(db.bookFiles, 'bulkPut').mockImplementation(async (items) => {
+    const originalBulkPut = db.bookFiles.bulkPut.bind(db.bookFiles);
+    const bulkPut = vi.spyOn(db.bookFiles, 'bulkPut').mockImplementation((items) => {
       restoredFiles = items as { bookId: number; blob: Blob }[];
-      return items.length;
+      return originalBulkPut(items);
     });
     await useApp.getState().importBackupText(json);
     bulkPut.mockRestore();
