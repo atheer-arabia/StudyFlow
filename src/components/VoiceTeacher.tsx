@@ -289,13 +289,13 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
           {error && <div role="alert" className="mb-3 rounded-xl border border-red-300/20 bg-red-400/10 px-3 py-2.5 text-center text-xs leading-6 text-red-100">{error}</div>}
           {active && phase === 'error' && !micMuted && <button type="button" onClick={() => startListeningRef.current()} className="mb-3 flex w-full items-center justify-center gap-2 rounded-xl border border-sky-200/25 bg-sky-300/10 px-4 py-2.5 text-sm font-bold text-sky-100"><Mic size={16} /> إعادة الاستماع</button>}
           {active && phase === 'speaking' && !speakerMuted && <button type="button" onClick={interrupt} className="mb-3 flex w-full items-center justify-center gap-2 rounded-xl border border-cyan-200/25 bg-cyan-300/10 px-4 py-2.5 text-sm font-bold text-cyan-100"><Mic size={16} /> قاطع دليل وتحدث</button>}
-          <div className="flex items-center justify-center gap-5">
+          <div className="flex items-center justify-center gap-4">
             <button type="button" onClick={toggleMic} disabled={!active} aria-label={micMuted ? 'تشغيل الميكروفون' : 'كتم الميكروفون'} className={'flex min-w-[66px] flex-col items-center gap-1.5 text-[10px] disabled:opacity-35 ' + (micMuted ? 'text-rose-200' : 'text-sky-100/65')}><span className={'grid h-12 w-12 place-items-center rounded-full border ' + (micMuted ? 'border-rose-200/30 bg-rose-400/15' : 'border-white/10 bg-white/[0.06]')}>{micMuted ? <MicOff size={19} /> : <Mic size={19} />}</span>{micMuted ? 'الميكروفون مكتوم' : 'الميكروفون'}</button>
             <button
               type="button"
               onClick={() => active ? stopCall() : void startCall()}
               aria-label={active ? 'إنهاء المكالمة' : 'بدء المكالمة'}
-              className={'flex h-[60px] min-w-[138px] items-center justify-center gap-2 rounded-full border px-5 text-sm font-extrabold text-white shadow-[0_12px_34px_rgba(0,0,0,.34)] transition duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-200/40 ' + (active
+              className={'flex h-[56px] min-w-[120px] items-center justify-center gap-1.5 rounded-full border px-3 text-xs font-extrabold text-white shadow-[0_12px_34px_rgba(0,0,0,.34)] transition duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-200/40 ' + (active
                 ? 'border-rose-200/40 bg-gradient-to-b from-rose-500 to-rose-700 shadow-[0_10px_30px_rgba(244,63,94,.3)]'
                 : 'border-sky-200/35 bg-gradient-to-b from-sky-500 to-blue-700 shadow-[0_10px_30px_rgba(14,165,233,.28)]')}
             >
