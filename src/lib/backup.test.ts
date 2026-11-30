@@ -38,13 +38,8 @@ describe('backup', () => {
     await useApp.getState().importBackupText(json);
 
     const restored = await db.bookFiles.get(bookId);
-    const restoredText = await new Promise<string>((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(String(reader.result));
-      reader.onerror = () => reject(new Error('تعذّرت قراءة ملف الاختبار'));
-      if (restored) reader.readAsText(restored.blob);
-      else reject(new Error('ملف PDF غير موجود بعد الاستعادة'));
-    });
+    expect(restored).toBeTruthy();
+    const restoredText = new TextDecoder().decode(await restored!.blob.arrayBuffer());
     expect(restoredText).toBe('%PDF-test');
     expect((await db.books.get(bookId))?.fileName).toBe('sample.pdf');
   });
