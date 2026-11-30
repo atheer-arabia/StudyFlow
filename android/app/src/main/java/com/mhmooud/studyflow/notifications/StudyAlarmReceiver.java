@@ -23,9 +23,15 @@ public class StudyAlarmReceiver extends BroadcastReceiver {
         String id = intent.getStringExtra("alarmId");
         String label = intent.getStringExtra("label");
         String time = intent.getStringExtra("time");
-        if (id == null || time == null) return;
+        if (id == null) return;
 
-        showNotification(context, id, label == null ? "وقت الدراسة" : label);
+        if (intent.getBooleanExtra("oneShot", false)) {
+            showNotification(context, id, intent.getStringExtra("title") == null ? "انتهى المؤقت" : intent.getStringExtra("title"),
+                label == null ? "انتهت جلسة المؤقّت." : label);
+            return;
+        }
+        if (time == null) return;
+        showNotification(context, id, "حان وقت الدراسة", label == null ? "وقت الدراسة" : label);
         scheduleAlarm(context, id, time, label == null ? "وقت الدراسة" : label);
     }
 
@@ -85,7 +91,7 @@ public class StudyAlarmReceiver extends BroadcastReceiver {
         }
     }
 
-    private static void showNotification(Context context, String id, String label) {
+    private static void showNotification(Context context, String id, String title, String label) {
         NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         if (manager == null) return;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -107,7 +113,7 @@ public class StudyAlarmReceiver extends BroadcastReceiver {
             ? new Notification.Builder(context, CHANNEL_ID)
             : new Notification.Builder(context);
         builder.setSmallIcon(R.drawable.ic_launcher_legacy)
-            .setContentTitle("حان وقت الدراسة")
+            .setContentTitle(title)
             .setContentText(label)
             .setContentIntent(content)
             .setAutoCancel(true)
