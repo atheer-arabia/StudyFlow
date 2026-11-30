@@ -39,7 +39,14 @@ export default function Alarms() {
     let active = true;
     const refresh = () => {
       void NativeStudyAlarms.checkExactAlarmPermission()
-        .then(({ granted }) => { if (active) setExactAlarmPermission(granted); })
+        .then(({ granted }) => {
+          if (!active) return;
+          setExactAlarmPermission(granted);
+          if (granted) {
+            const enabled = alarms.filter((alarm) => alarm.enabled && isValidTime(alarm.time));
+            void NativeStudyAlarms.scheduleDailyAlarms({ alarms: enabled }).catch(() => {});
+          }
+        })
         .catch(() => { if (active) setExactAlarmPermission(null); });
     };
     refresh();
@@ -50,7 +57,7 @@ export default function Alarms() {
       window.removeEventListener('focus', refresh);
       document.removeEventListener('visibilitychange', refresh);
     };
-  }, []);
+  }, [alarms]);
 
   const save = (next: Alarm[]) => void updateSettings({ alarms: next });
 
