@@ -152,15 +152,19 @@ export default function EducationalScanner() {
   };
 
 
-  const sendToTutor = () => {
+  const sendToTutor = (intent: 'solve' | 'similar' | 'quiz' = 'solve') => {
     const source = text.trim();
     if (!source) return;
     const chat = useChat.getState();
     chat.setAttachment({ name: fileName || 'نص ممسوح ضوئياً', text: source, truncated: false });
     chat.setStyle('problem_solver');
     try {
-      localStorage.setItem('masar-assistant-prefill',
-        'حلّل المسألة أو السؤال التالي. حدّد المطلوب والمعطيات، ثم اشرح الحل خطوة بخطوة واذكر القانون وسبب استخدامه. لا تخمّن أي معلومة غير واضحة في النص المستخرج.\\n\\n' + source);
+      const instructions = {
+        solve: 'حلّل المسألة أو السؤال التالي. حدّد المطلوب والمعطيات، ثم اشرح الحل خطوة بخطوة واذكر القانون وسبب استخدامه. لا تخمّن أي معلومة غير واضحة في النص المستخرج.',
+        similar: 'أنشئ ثلاث مسائل تدريبية جديدة تقيس المهارة نفسها الموجودة في النص، بتدرج من السهل إلى الأصعب. لا تعرض الحل مباشرة؛ انتظر محاولتي ثم صحّحها خطوة بخطوة.',
+        quiz: 'اختبر فهمي لهذا المحتوى. اطرح سؤالاً واحداً في كل مرة، وانتظر إجابتي، ثم صحّحها واشرح سبب صحة الإجابة أو خطئها قبل الانتقال للسؤال التالي.',
+      };
+      localStorage.setItem('masar-assistant-prefill', instructions[intent] + '\\n\\nالمحتوى المستخرج:\\n' + source);
       window.location.hash = '#/assistant?from=scanner';
     } catch {
       setError('تعذّر تمرير النص تلقائياً. انسخه ثم افتح دليل والصقه في المحادثة.');
@@ -255,7 +259,9 @@ export default function EducationalScanner() {
           <textarea className="input min-h-64 w-full resize-y leading-7" value={text} onChange={(event) => setText(event.target.value)} placeholder="سيظهر النص المستخرج هنا…" />
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn btn-primary flex-1" onClick={() => void copyText()} disabled={!text.trim()}><Clipboard size={16} /> نسخ النص</button>
-            <button type="button" className="btn btn-secondary flex-1" onClick={sendToTutor} disabled={!text.trim()}>حلّل المسألة مع دليل</button>
+            <button type="button" className="btn btn-secondary flex-1" onClick={() => sendToTutor('solve')} disabled={!text.trim()}>حلّها مع دليل</button>
+            <button type="button" className="btn btn-secondary flex-1" onClick={() => sendToTutor('similar')} disabled={!text.trim()}>مسائل مشابهة</button>
+            <button type="button" className="btn btn-secondary flex-1" onClick={() => sendToTutor('quiz')} disabled={!text.trim()}>اختبر فهمي</button>
             <button type="button" className="btn btn-secondary flex-1" onClick={() => void createCardsFromScan()} disabled={!text.trim() || actionBusy}>{actionBusy ? 'جارٍ إنشاء البطاقات…' : 'حوّل النص إلى بطاقات'}</button>
             <button type="button" className="btn btn-secondary flex-1" onClick={() => { try { localStorage.setItem('masar-listen-prefill', text); window.location.hash = '#/listen-lessons'; } catch { setError('تعذّر تمرير النص تلقائيًا. انسخه والصقه في صفحة الاستماع.'); } }} disabled={!text.trim()}>الاستماع إلى النص</button>
           </div>
