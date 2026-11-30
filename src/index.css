@@ -53,12 +53,7 @@ body {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
-}
+
 
 /* لمسات موحدة للبطاقات والتنقل */
 
@@ -306,9 +301,7 @@ input, select, textarea {
 
 
 }
-@media (prefers-reduced-motion: reduce) {
-  .app-main { animation: none; }
-}
+
 
 /* MASAR feature icon identities — color-coded, consistent and theme-aware */
 .feature-icon {
@@ -343,9 +336,7 @@ input, select, textarea {
 .feature-icon-purple { --feature-rgb: 168 85 247; }
 .feature-icon-rose { --feature-rgb: 225 29 72; }
 .feature-icon-slate { --feature-rgb: 100 116 139; }
-@media (prefers-reduced-motion: reduce) {
-  .feature-icon, .group:hover .feature-icon { transition: none; transform: none; }
-}
+
 
 
 /* Monochrome luxury override: remove violet/blue accents from every feature tile. */
@@ -473,9 +464,7 @@ button:disabled {
 @media (max-width: 767px) {
   .btn { min-height: 2.65rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .dalil-launcher-menu { animation: none; }
-}
+
 
 
 /* ── MASAR blue identity and brand components ── */
@@ -661,9 +650,7 @@ aside nav a[aria-current='page'] {
   .dashboard-hero { border-radius: 1.55rem; }
   .dashboard-stat { padding: .9rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .app-main, .dashboard-stat, .card { animation: none; transition: none; }
-}
+
 
 
 /* ── MASAR 1.0: unified blue identity ── */
@@ -841,11 +828,23 @@ aside nav a[aria-current='page'] { border-color: rgb(var(--accent2) / .3); backg
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid rgb(var(--accent2)); outline-offset: 3px; }
 button, a[role="button"] { touch-action: manipulation; }
 @media (max-width: 640px) { .btn { min-height: 2.875rem; } .card { border-radius: 1rem; } }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-}
+
 
 .app-mobile-header button, .app-sidebar button {
   min-width: 2.75rem;
   min-height: 2.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .app-main, .dashboard-stat, .card, .feature-icon, .group:hover .feature-icon, .dalil-launcher-menu {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
 }
