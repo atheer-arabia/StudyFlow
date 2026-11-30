@@ -17,6 +17,13 @@ const GROUPS: { title: string; description: string; items: Item[] }[] = [
     ],
   },
   {
+    title: 'أدوات الدراسة الذكية',
+    description: 'حوّل صفحات الكتب إلى نصوص قابلة للتحرير والبحث.',
+    items: [
+      { href: '#/scanner', label: 'الماسح التعليمي الذكي', Icon: FileText, tone: 'blue' },
+    ],
+  },
+  {
     title: 'طلاب الجامعة',
     description: 'مساحة مستقلة للمقررات والمحاضرات والتكليفات والامتحانات والمسار المهني.',
     items: [
