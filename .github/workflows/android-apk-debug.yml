@@ -2,7 +2,7 @@ name: Build ATHEER MASAR Android Debug APK
 
 on:
   push:
-    branches: ["atheer-masar-brand-preview", "feat/syrian-university-guide", "feat/masar-dalil-call-redesign", "feat/masar-full-redesign-preview"]
+    branches: ["atheer-masar-brand-preview", "feat/syrian-university-guide", "feat/masar-dalil-call-redesign", "feat/masar-full-redesign-preview", "fix/masar-release-readiness"]
     paths:
       - "src/**"
       - "public/**"
@@ -18,8 +18,8 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: atheer-masar-android-debug-${{ github.ref }}
-  cancel-in-progress: false
+  group: atheer-masar-android-debug-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -92,14 +92,21 @@ jobs:
           APK="android/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
           BADGING="$($ANDROID_HOME/build-tools/35.0.0/aapt dump badging "$APK")"
-          echo "$BADGING" | grep -F "package: name='com.atheer.masar' versionCode='4' versionName='1.0.2'"
+          echo "$BADGING" | grep -F "package: name='com.atheer.masar' versionCode='5' versionName='1.0'"
 
-      - name: Upload debug APK
+      - name: Prepare named APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          cp android/app/build/outputs/apk/debug/app-debug.apk "release/تحديث 1.0.apk"
+
+      - name: Upload named APK
         uses: actions/upload-artifact@v4
         with:
-          name: MASAR-AL-NAHDA-Android-1.0
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: مسار البداية - تحديث 1.0
+          path: release/تحديث 1.0.apk
           if-no-files-found: error
           retention-days: 14
 
-# Trigger-only metadata touch; no build behavior changed.
+# Manual release-candidate build trigger for the current preview branch.

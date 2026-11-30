@@ -130,6 +130,7 @@ interface Attachment {
 }
 
 const usage = new Map<string, { day: string; count: number }>();
+const localConsumedConsents = new Map<string, number>();
 
 let redisClient: ReturnType<typeof createClient> | null = null;
 
@@ -150,6 +151,126 @@ function json(body: unknown, status = 200): Response {
 
 function clientIp(request: Request): string {
   return request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+}
+
+function toBase64Url(bytes: Uint8Array): string {
+  let binary = '';
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+}
+
+function fromBase64Url(value: string): Uint8Array | null {
+  try {
+    const base64 = value.replace(/-/g, '+').replace(/_/g, '/');
+    const binary = atob(base64 + '='.repeat((4 - base64.length % 4) % 4));
+    return Uint8Array.from(binary, (char) => char.charCodeAt(0));
+  } catch {
+    return null;
+  }
+}
+
+async function sha256Hex(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+function consentSigningSecret(): string | undefined {
+  const env = environment();
+  return clean(env.CHAT_CONSENT_SECRET) ?? clean(env.OPENAI_API_KEY);
+}
+
+/** إصدار موافقة قصيرة العمر وموقّعة من الخادم؛ لا يمكن للعميل اختلاقها بمجرد إرسال boolean. */
+export async function issueExtraUsageConsent(ip: string): Promise<string | null> {
+  const secret = consentSigningSecret();
+  if (!secret) return null;
+  try {
+    const payload = toBase64Url(new TextEncoder().encode(JSON.stringify({
+      version: 1,
+      expiresAt: Date.now() + 120_000,
+      nonce: crypto.randomUUID(),
+      ipHash: await sha256Hex(ip),
+    })));
+    const key = await crypto.subtle.importKey(
+      'raw',
+      new TextEncoder().encode(secret),
+      { name: 'HMAC', hash: 'SHA-256' },
+      false,
+      ['sign'],
+    );
+    const signature = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(payload)));
+    return payload + '.' + toBase64Url(signature);
+  } catch {
+    return null;
+  }
+}
+
+/** التحقق من الموافقة واستهلاكها مرة واحدة عبر Redis المشترك في الإنتاج. */
+export async function consumeExtraUsageConsent(token: string, ip: string): Promise<boolean | null> {
+  if (token.length > 1200) return false;
+  const [payloadPart, signaturePart, extra] = token.split('.');
+  if (!payloadPart || !signaturePart || extra !== undefined) return false;
+  const secret = consentSigningSecret();
+  if (!secret) return false;
+  const signature = fromBase64Url(signaturePart);
+  const payloadBytes = fromBase64Url(payloadPart);
+  if (!signature || !payloadBytes) return false;
+
+  try {
+    const key = await crypto.subtle.importKey(
+      'raw',
+      new TextEncoder().encode(secret),
+      { name: 'HMAC', hash: 'SHA-256' },
+      false,
+      ['verify'],
+    );
+    const valid = await crypto.subtle.verify('HMAC', key, signature, new TextEncoder().encode(payloadPart));
+    if (!valid) return false;
+    const payload = JSON.parse(new TextDecoder().decode(payloadBytes)) as {
+      version?: unknown; expiresAt?: unknown; nonce?: unknown; ipHash?: unknown;
+    };
+    if (payload.version !== 1 || typeof payload.expiresAt !== 'number' || payload.expiresAt < Date.now()
+      || typeof payload.nonce !== 'string' || !/^[0-9a-f-]{36}$/i.test(payload.nonce)
+      || typeof payload.ipHash !== 'string' || payload.ipHash !== await sha256Hex(ip)) return false;
+
+    const env = environment();
+    const keyName = `studyflow:chat:consent:${payload.nonce}`;
+    const upstashUrl = clean(env.UPSTASH_REDIS_REST_URL);
+    const upstashToken = clean(env.UPSTASH_REDIS_REST_TOKEN);
+    if (upstashUrl || upstashToken) {
+      if (!upstashUrl || !upstashToken) return null;
+      const response = await fetch(upstashUrl, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${upstashToken}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(['SET', keyName, '1', 'NX', 'EX', '180']),
+        signal: AbortSignal.timeout(2500),
+      });
+      if (!response.ok) return null;
+      const result = await response.json().catch(() => null) as { result?: unknown } | null;
+      return result?.result === 'OK';
+    }
+
+    if (clean(env.REDIS_URL)) {
+      try {
+        if (!redisClient) {
+          redisClient = createClient({ url: clean(env.REDIS_URL)! });
+          redisClient.on('error', () => undefined);
+        }
+        if (!redisClient.isOpen) await redisClient.connect();
+        return await redisClient.set(keyName, '1', { NX: true, EX: 180 }) === 'OK';
+      } catch {
+        return null;
+      }
+    }
+
+    if ((env.VERCEL === '1' || env.NODE_ENV === 'production') && env.VERCEL_ENV !== 'preview') return null;
+    const now = Date.now();
+    for (const [nonce, expiresAt] of localConsumedConsents) if (expiresAt <= now) localConsumedConsents.delete(nonce);
+    if (localConsumedConsents.has(payload.nonce)) return false;
+    localConsumedConsents.set(payload.nonce, now + 180_000);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function sanitize(body: unknown): Msg[] | null {
@@ -623,12 +744,24 @@ async function handlePost(request: Request): Promise<Response> {
   const videoAsk = typeof body === 'object' && body !== null && (body as { videoAsk?: unknown }).videoAsk === true;
   if (videoAsk && !attachment) return json({ error: 'أرفق نص ترجمة الفيديو أولاً.' }, 400);
 
+  const consentToken = typeof body === 'object' && body !== null
+    && typeof (body as { extraUsageConsentToken?: unknown }).extraUsageConsentToken === 'string'
+    ? (body as { extraUsageConsentToken: string }).extraUsageConsentToken
+    : '';
+  let extraUsageConsent = false;
+
   const limited = await overLimit(clientIp(request));
   if (limited === null) {
     return json({ error: 'تعذّر التحقق من حدّ الاستخدام حالياً. حاول لاحقاً.' }, 503);
   }
   if (limited) {
     return json({ error: `وصلت إلى الحد اليومي (${DAILY_LIMIT} رسالة). جرّب غداً.` }, 429);
+  }
+  if (consentToken) {
+    const consumed = await consumeExtraUsageConsent(consentToken, clientIp(request));
+    if (consumed === null) return json({ error: 'تعذّر التحقق من موافقة الاستخدام الإضافي حالياً. حاول لاحقاً.' }, 503);
+    if (!consumed) return json({ error: 'انتهت صلاحية الموافقة أو استُخدمت سابقاً. أعد المحاولة وراجع طلب الموافقة.' }, 403);
+    extraUsageConsent = true;
   }
 
   const contextInput = typeof body === 'object' && body !== null ? body as { subject?: unknown; style?: unknown } : {};
@@ -646,8 +779,6 @@ async function handlePost(request: Request): Promise<Response> {
     ? '\n\nيمكنك استخدام أداة البحث على الويب عند الحاجة إلى معلومة حديثة أو تحقق من مصدر. لا تبحث عن كل سؤال؛ قرر بحسب الحاجة. عند استخدام البحث، اذكر المصادر بروابط واضحة، وافصل بين ما وجدته في المصادر وما هو شرحك، ولا تخترع نتائج أو روابط.'
     : '');
 
-  const extraUsageConsent = typeof body === 'object' && body !== null &&
-    (body as { extraUsageConsent?: unknown }).extraUsageConsent === true;
   const started = Date.now();
   let upstream: Response | null = null;
 
@@ -788,8 +919,11 @@ async function handlePost(request: Request): Promise<Response> {
 
   if (upstream?.status === 429) {
     if (!webSearch && !extraUsageConsent && clean(environment().OPENAI_API_KEY)) {
+      const consentToken = await issueExtraUsageConsent(clientIp(request));
+      if (!consentToken) return json({ error: 'تعذّر إنشاء موافقة آمنة للاستخدام الإضافي حالياً.' }, 503);
       return json({
         code: 'extra_usage_consent_required',
+        consentToken,
         error: 'وصل دليل إلى حدّ الاستخدام المجاني المؤقت. هل توافق على المتابعة باستخدام رصيد إضافي قد تترتب عليه تكلفة؟ لن يتم ذلك دون موافقتك.',
       }, 402);
     }

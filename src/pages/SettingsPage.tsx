@@ -80,7 +80,7 @@ export default function SettingsPage() {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
-    if (!window.confirm('سيتم استبدال بيانات الدراسة. إذا تضمنت النسخة ملفات كتب PDF فستُستعاد أيضاً، وإلا فستبقى ملفات الكتب الحالية كما هي. متابعة؟')) return;
+    if (!window.confirm('سيتم استبدال بيانات الدراسة. إذا تضمنت النسخة بيانات مكتبة الكتب فستُستعاد، وتُستعاد ملفات PDF المرفقة. عند عدم إرفاق PDF، سيُحتفظ فقط بالملفات المحلية المطابقة للكتب المستعادة. النسخ القديمة قد لا تتضمن بيانات الكتب. متابعة؟')) return;
     try {
       await importBackupText(await file.text());
       setBackupMsg({ kind: 'ok', text: 'تمت استعادة النسخة' });
@@ -258,7 +258,7 @@ export default function SettingsPage() {
           </button>
           <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={doImport} />
         </div>
-        <p className="text-xs leading-5 text-muted">تدعم النسخ الجديدة استعادة بيانات الدراسة، ويمكنها تضمين ملفات PDF عند تفعيل الخيار أعلاه. النسخ القديمة تظل مدعومة.</p>
+        <p className="text-xs leading-5 text-muted">تتضمن النسخ الجديدة بيانات مكتبة الكتب دائماً (العناوين والمواد)، بينما ملفات PDF اختيارية. عند الاستعادة دون ملفات PDF، لن يتوفر ملف الكتاب على جهاز جديد حتى تعيد إضافته. النسخ القديمة تظل مدعومة.</p>
         {backupMsg && (
           <p role="status" className={`text-sm ${backupMsg.kind === 'ok' ? 'text-ok' : 'text-bad'}`}>
             {backupMsg.text}

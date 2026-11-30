@@ -12,8 +12,8 @@ export default function Calculator() {
   const setMark = useApp((s) => s.setMark);
   const updateSettings = useApp((s) => s.updateSettings);
 
-  const branch = settings.branch ?? 'literary';
-  const list = useMemo(() => branchSubjects(subjects, branch), [subjects, branch]);
+  const branch = settings.branch;
+  const list = useMemo(() => branch ? branchSubjects(subjects, branch) : [], [subjects, branch]);
   const marks: Mark[] = useMemo(
     () =>
       list.map((s) => storedMarks.find((m) => m.subjectId === s.id) ?? { subjectId: s.id, mark: null, max: DEFAULT_MAX }),
@@ -23,6 +23,18 @@ export default function Calculator() {
   const totals = computeTotals(marks);
   const plan = planForTarget(marks, settings.targetPct);
   const pctAll = totals.maxAll > 0 ? (totals.earned / totals.maxAll) * 100 : 0;
+
+  if (!branch) {
+    return (
+      <div className="mx-auto max-w-2xl space-y-4">
+        <PageTitle title="حاسبة العلامات" subtitle="اختر فرع البكالوريا أولاً لحساب المجموع الصحيح." />
+        <section className="card space-y-3">
+          <p className="text-sm leading-7 text-muted">لا نفترض فرعك أو موادك. افتح قسم البكالوريا وحدد الفرع والصف، ثم عد إلى الحاسبة لإدخال علاماتك.</p>
+          <a href="#/bac" className="btn btn-primary inline-flex items-center justify-center">اختيار الفرع والصف</a>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-2xl space-y-4">

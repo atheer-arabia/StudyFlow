@@ -36,7 +36,7 @@ export default function TimerPage() {
   const now = useNow(timer.running);
   const remaining = timer.running && timer.endAt !== null ? Math.max(0, timer.endAt - now) : timer.remainingMs;
   const total = modeMs(timer.mode, settings);
-  const pct = total > 0 ? 1 - remaining / total : 0;
+  const pct = total > 0 ? Math.min(1, Math.max(0, 1 - remaining / total)) : 0;
   const todayMin = minutesByDay(sessions)[toDateKey()] ?? 0;
   const clock = formatClock(remaining);
 

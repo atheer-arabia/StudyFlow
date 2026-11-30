@@ -9,6 +9,7 @@ import { toDateKey } from '../lib/utils';
 
 type NativeNotificationPermission = { granted: boolean };
 const NativeNotificationPermission = registerPlugin<{ checkNotificationsPermission(): Promise<NativeNotificationPermission>; requestNotificationsPermission(): Promise<NativeNotificationPermission>; }>('NotificationPermission');
+const NativeStudyAlarms = registerPlugin<{ scheduleDailyAlarms(options: { alarms: Alarm[] }): Promise<{ scheduled: number }>; cancelAllAlarms(): Promise<void>; checkExactAlarmPermission(): Promise<{ granted: boolean }>; requestExactAlarmPermission(): Promise<{ granted: boolean }>; scheduleTimerCompletion(options: { endAt: number; title: string; body: string }): Promise<void>; cancelTimerCompletion(): Promise<void>; showTestNotification(options: { title: string; body: string }): Promise<void>; }>('StudyAlarmScheduler');
 
 const SNOOZE_MS = 5 * 60_000;
 const MAX_ALARMS = 8;
@@ -19,14 +20,44 @@ export default function Alarms() {
   const updateSettings = useApp((s) => s.updateSettings);
   const [time, setTime] = useState('07:00');
   const [label, setLabel] = useState('');
+  const [exactAlarmPermission, setExactAlarmPermission] = useState<boolean | null>(null);
   const [perm, setPerm] = useState<NotificationPermission | 'none'>(() =>
     typeof Notification === 'undefined' ? 'none' : Notification.permission,
   );
+  const soundEnabled = useApp((s) => s.settings.sound);
+  const voiceGender = useApp((s) => s.settings.voiceGender) ?? 'any';
+  const voiceStyle = useApp((s) => s.settings.voiceStyle) ?? 'soft';
+  const voiceRate = useApp((s) => s.settings.voiceRate) ?? 1;
 
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
     void NativeNotificationPermission.checkNotificationsPermission().then(({ granted }) => setPerm(granted ? 'granted' : 'default')).catch(() => setPerm('none'));
   }, []);
+
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    let active = true;
+    const refresh = () => {
+      void NativeStudyAlarms.checkExactAlarmPermission()
+        .then(({ granted }) => {
+          if (!active) return;
+          setExactAlarmPermission(granted);
+          if (granted) {
+            const enabled = alarms.filter((alarm) => alarm.enabled && isValidTime(alarm.time));
+            void NativeStudyAlarms.scheduleDailyAlarms({ alarms: enabled }).catch(() => {});
+          }
+        })
+        .catch(() => { if (active) setExactAlarmPermission(null); });
+    };
+    refresh();
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      active = false;
+      window.removeEventListener('focus', refresh);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, [alarms]);
 
   const save = (next: Alarm[]) => void updateSettings({ alarms: next });
 
@@ -55,7 +86,7 @@ export default function Alarms() {
         <Bell size={18} className="text-accent" /> منبّه الدراسة
       </h2>
       <p className="text-xs text-muted">
-        يصدر المنبّه صوتًا يوميًا في الوقت المحدد، باستخدام نغمة التنبيه المختارة. يصدر المنبّه صوتًا عند تشغيل التطبيق. السماح بالإشعارات يفعّل إذن النظام؛ أما التنبيه بعد إغلاق التطبيق فيحتاج إلى جدولة محلية أصلية.
+        على Android تُجدول المنبّهات كنظام يومي وتستمر بعد إغلاق التطبيق وإعادة تشغيل الهاتف، مع إشعار وصوت النظام. على المتصفح يجب أن يبقى التطبيق مفتوحًا حتى يعمل الفحص. قد تتأخر الدقة عدة دقائق إذا لم تسمح إعدادات Android بالتنبيهات الدقيقة.
       </p>
 
       <form onSubmit={add} className="flex flex-wrap items-end gap-2">
@@ -82,6 +113,21 @@ export default function Alarms() {
           <Plus size={16} /> إضافة المنبّه
         </button>
       </form>
+      <button
+        type="button"
+        className="btn btn-ghost w-full"
+        onClick={() => {
+          primeAudio();
+          if (soundEnabled) speak('هذا اختبار لمنبّه مسار. الصوت يعمل بشكل صحيح.', {}, { gender: voiceGender, style: voiceStyle, rate: voiceRate });
+          if (Capacitor.isNativePlatform()) {
+            void NativeStudyAlarms.showTestNotification({ title: 'اختبار منبّه مسار', body: 'تم إرسال إشعار تجريبي من التطبيق.' }).catch(() => {});
+          } else {
+            void notify('اختبار منبّه مسار', 'تم إرسال إشعار تجريبي من التطبيق.');
+          }
+        }}
+      >
+        <BellRing size={16} /> اختبار المنبّه والصوت
+      </button>
 
       {alarms.length > 0 && (
         <ul className="space-y-2">
@@ -117,6 +163,18 @@ export default function Alarms() {
         </button>
       )}
       {perm === 'granted' && <p className="text-xs text-muted">إذن الإشعارات مفعّل على هذا الجهاز.</p>}
+      {Capacitor.isNativePlatform() && exactAlarmPermission === false && (
+        <div className="space-y-2 rounded-xl border border-line p-3">
+          <p className="text-xs text-muted">لزيادة دقة وقت الرنين، اسمح لمسار باستخدام المنبّهات الدقيقة من إعدادات Android. من دون ذلك سيستخدم النظام جدولة قد تتأخر.</p>
+          <button
+            type="button"
+            className="btn btn-ghost w-full text-xs"
+            onClick={() => void NativeStudyAlarms.requestExactAlarmPermission()}
+          >
+            تفعيل دقة المنبّه في Android
+          </button>
+        </div>
+      )}
       {perm === 'denied' && <p className="text-xs text-muted">الإشعارات محظورة. يمكنك تفعيلها من إعدادات التطبيق في الجهاز.</p>}
     </div>
   );
@@ -130,21 +188,57 @@ export function AlarmRinger() {
   const voiceRate = useApp((s) => s.settings.voiceRate) ?? 1;
   const soundEnabled = useApp((s) => s.settings.sound);
   const updateSettings = useApp((s) => s.updateSettings);
+  const timerRunning = useApp((s) => s.timer.running);
+  const timerEndAt = useApp((s) => s.timer.endAt);
+  const timerMode = useApp((s) => s.timer.mode);
   const [ringing, setRinging] = useState<Alarm | null>(null);
   const alarmsRef = useRef(alarms);
   alarmsRef.current = alarms;
   const snoozeTimer = useRef<number | null>(null);
+  const ringingRef = useRef<Alarm | null>(null);
+
+  // جدولة نهاية المؤقّت في Android حتى يصل إشعار النظام إذا كان التطبيق مغلقاً.
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    if (timerRunning && timerEndAt !== null && timerEndAt > Date.now()) {
+      const focus = timerMode === 'focus';
+      void NativeStudyAlarms.scheduleTimerCompletion({
+        endAt: timerEndAt,
+        title: focus ? 'انتهت جلسة التركيز' : 'انتهت الاستراحة',
+        body: focus ? 'أحسنت. حان وقت الاستراحة.' : 'انتهت الاستراحة. يمكنك بدء جلسة تركيز جديدة.',
+      }).catch(() => {});
+    } else {
+      void NativeStudyAlarms.cancelTimerCompletion().catch(() => {});
+    }
+  }, [timerRunning, timerEndAt, timerMode]);
+
+  // جدولة المنبّهات داخل Android حتى تستمر بعد إغلاق الواجهة أو إعادة تشغيل الجهاز.
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    const active = (alarms ?? []).filter((alarm) => alarm.enabled && isValidTime(alarm.time));
+    void NativeStudyAlarms.scheduleDailyAlarms({ alarms: active }).catch(() => {
+      // يبقى فحص الواجهة فعالاً عند تعذر الجدولة الأصلية.
+    });
+  }, [alarms]);
+
+  useEffect(() => {
+    ringingRef.current = ringing;
+  }, [ringing]);
 
   // فحص كل 5 ثوانٍ
   useEffect(() => {
     const id = window.setInterval(() => {
+      if (ringingRef.current) return;
       const list = alarmsRef.current ?? [];
       const today = toDateKey();
       const due = dueAlarms(list, new Date(), today);
       if (due.length === 0) return;
-      void updateSettings({ alarms: list.map((a) => (due.some((d) => d.id === a.id) ? { ...a, lastFired: today } : a)) });
-      setRinging(due[0]);
-      void notify('حان وقت الدراسة', due[0].label);
+      const next = due[0];
+      // نعالج منبهاً واحداً في كل مرة حتى لا تُسقط المنبهات المتزامنة بعضها.
+      ringingRef.current = next;
+      void updateSettings({ alarms: list.map((a) => (a.id === next.id ? { ...a, lastFired: today } : a)) });
+      setRinging(next);
+      void notify('حان وقت الدراسة', next.label);
     }, 5000);
     return () => window.clearInterval(id);
   }, [updateSettings]);
@@ -174,6 +268,7 @@ export function AlarmRinger() {
 
   const snooze = () => {
     const a = ringing;
+    ringingRef.current = null;
     setRinging(null);
     if (snoozeTimer.current) window.clearTimeout(snoozeTimer.current);
     snoozeTimer.current = window.setTimeout(() => setRinging(a), SNOOZE_MS);
@@ -191,7 +286,7 @@ export function AlarmRinger() {
           <button type="button" className="btn btn-ghost" onClick={snooze}>
             تأجيل 5 دقائق
           </button>
-          <button type="button" className="btn btn-primary" onClick={() => setRinging(null)}>
+          <button type="button" className="btn btn-primary" onClick={() => { ringingRef.current = null; setRinging(null); }}>
             إيقاف المنبّه
           </button>
         </div>

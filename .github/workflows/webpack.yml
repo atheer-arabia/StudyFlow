@@ -15,8 +15,10 @@ on:
       - feat/masar-medical-hub
       - feat/syrian-university-guide
       - feat/masar-dalil-call-redesign
+      - fix/masar-release-readiness
   pull_request:
     branches:
+      - feat/masar-full-redesign-preview
       - main
       - atheer-masar-brand-preview
       - fix/masar-dalil-reliability

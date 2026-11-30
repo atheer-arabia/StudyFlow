@@ -51,6 +51,8 @@ interface ChatState {
   loading: boolean;
   error: string | null;
   extraUsagePending: boolean;
+  /** موافقة قصيرة العمر موقّعة من الخادم، لا تُخزّن بعد إغلاق الطلب. */
+  extraUsageToken: string | null;
   continueWithExtraUsage: () => Promise<void>;
   cancelExtraUsage: () => void;
   send: (text: string) => Promise<void>;
@@ -61,6 +63,9 @@ interface ChatState {
 }
 
 /** تُحفظ المحادثة محلياً في IndexedDB ولا تُرسل إلى خدمة المزامنة السحابية. */
+// Invalidates responses from requests that belong to a cleared or superseded chat.
+let chatRequestGeneration = 0;
+
 export const useChat = create<ChatState>((set, get) => ({
   messages: [],
   attachment: null,
@@ -69,6 +74,7 @@ export const useChat = create<ChatState>((set, get) => ({
   loading: false,
   error: null,
   extraUsagePending: false,
+  extraUsageToken: null,
 
   setAttachment: (attachment) => set({ attachment }),
 
@@ -93,10 +99,12 @@ export const useChat = create<ChatState>((set, get) => ({
   send: async (text) => {
     const content = text.trim();
     if (!content || get().loading) return;
+    const requestGeneration = ++chatRequestGeneration;
     const messages = [...get().messages, { role: 'user' as const, content }];
-    set({ messages, loading: true, error: null, extraUsagePending: false });
+    set({ messages, loading: true, error: null, extraUsagePending: false, extraUsageToken: null });
     // Save the unanswered prompt locally before any network request; retry survives app closure.
     await db.chatLogs.put({ key: 'main', messages: messages.slice(-40), at: Date.now() }).catch(() => undefined);
+    if (requestGeneration !== chatRequestGeneration) return;
     try {
       const res = await postChat({
         messages: messages.slice(-12),
@@ -106,9 +114,15 @@ export const useChat = create<ChatState>((set, get) => ({
         ...(get().useProfile ? { profile: learnerProfile() } : {}),
         ...(get().attachment ? { attachment: { name: get().attachment!.name, text: get().attachment!.text, ...(get().attachment!.imageDataUrl ? { imageDataUrl: get().attachment!.imageDataUrl } : {}) } } : {}),
       });
-      const data = (await res.json().catch(() => ({}))) as { reply?: string; error?: string; code?: string };
+      if (requestGeneration !== chatRequestGeneration) return;
+      const data = (await res.json().catch(() => ({}))) as { reply?: string; error?: string; code?: string; consentToken?: string };
+      if (requestGeneration !== chatRequestGeneration) return;
       if (res.status === 402 && data.code === 'extra_usage_consent_required') {
-        set({ loading: false, extraUsagePending: true, error: null });
+        if (typeof data.consentToken !== 'string' || !data.consentToken) {
+          set({ loading: false, extraUsagePending: false, extraUsageToken: null, error: 'تعذّر إنشاء موافقة آمنة للاستخدام الإضافي. أعد المحاولة لاحقاً.' });
+          return;
+        }
+        set({ loading: false, extraUsagePending: true, extraUsageToken: data.consentToken, error: null });
         return;
       }
       if (!res.ok || !data.reply) {
@@ -116,9 +130,10 @@ export const useChat = create<ChatState>((set, get) => ({
         return;
       }
       const done = [...get().messages, { role: 'assistant' as const, content: data.reply }];
-      set({ loading: false, messages: done, extraUsagePending: false });
+      set({ loading: false, messages: done, extraUsagePending: false, extraUsageToken: null });
       void db.chatLogs.put({ key: 'main', messages: done.slice(-40), at: Date.now() }).catch(() => undefined);
     } catch (cause) {
+      if (requestGeneration !== chatRequestGeneration) return;
       const timedOut = cause instanceof Error && (cause.name === 'TimeoutError' || cause.name === 'AbortError');
       set({ loading: false, error: timedOut
         ? 'تأخر الرد أكثر من المعتاد. سؤالك محفوظ؛ اضغط «إعادة المحاولة» دون إعادة كتابته.'
@@ -130,51 +145,65 @@ export const useChat = create<ChatState>((set, get) => ({
     const { messages, loading } = get();
     const last = messages[messages.length - 1];
     if (loading || !last || last.role !== 'user') return;
-    set({ messages: messages.slice(0, -1), error: null, extraUsagePending: false });
+    set({ messages: messages.slice(0, -1), error: null, extraUsagePending: false, extraUsageToken: null });
     void get().send(last.content);
   },
 
   continueWithExtraUsage: async () => {
     const current = get();
-    if (!current.extraUsagePending || current.loading || current.messages.length === 0) return;
-    set({ loading: true, error: null, extraUsagePending: false });
+    if (!current.extraUsagePending || !current.extraUsageToken || current.loading || current.messages.length === 0) return;
+    const requestGeneration = ++chatRequestGeneration;
+    set({ loading: true, error: null, extraUsagePending: false, extraUsageToken: null });
     try {
       const res = await postChat({
         messages: current.messages.slice(-12),
-        extraUsageConsent: true,
+        extraUsageConsentToken: current.extraUsageToken,
         ...(current.webSearchEnabled ? { webSearch: true } : {}),
         ...(current.subject ? { subject: current.subject } : {}),
         ...(current.style !== 'normal' ? { style: current.style } : {}),
         ...(current.useProfile ? { profile: learnerProfile() } : {}),
         ...(current.attachment ? { attachment: { name: current.attachment.name, text: current.attachment.text, ...(current.attachment.imageDataUrl ? { imageDataUrl: current.attachment.imageDataUrl } : {}) } } : {}),
       });
+      if (requestGeneration !== chatRequestGeneration) return;
       const data = (await res.json().catch(() => ({}))) as { reply?: string; error?: string };
+      if (requestGeneration !== chatRequestGeneration) return;
       if (!res.ok || !data.reply) {
-        set({ loading: false, error: data.error ?? 'تعذّر تفعيل الاستخدام الإضافي حالياً.' });
+        set({ loading: false, error: data.error ?? 'تعذّر تفعيل الاستخدام الإضافي حالياً.', extraUsageToken: null });
         return;
       }
       const done = [...get().messages, { role: 'assistant' as const, content: data.reply }];
       set({ loading: false, messages: done, extraUsagePending: false });
       void db.chatLogs.put({ key: 'main', messages: done.slice(-40), at: Date.now() }).catch(() => undefined);
     } catch {
-      set({ loading: false, error: 'تعذّر الاتصال بخدمة دليل. تحقّق من الاتصال أو أعد المحاولة.' });
+      if (requestGeneration !== chatRequestGeneration) return;
+      set({ loading: false, error: 'تعذّر الاتصال بخدمة دليل. تحقّق من الاتصال أو أعد المحاولة.', extraUsageToken: null });
     }
   },
 
-  cancelExtraUsage: () => set({
-    extraUsagePending: false,
-    error: 'اخترت الانتظار حتى يتجدد حد الاستخدام المجاني.',
-  }),
+  cancelExtraUsage: () => {
+    const current = get();
+    if (!current.extraUsagePending) return;
+    const messages = [
+      ...current.messages,
+      { role: 'assistant' as const, content: 'تم إلغاء هذا الطلب بناءً على اختيارك؛ لم يُستخدم الرصيد الإضافي. يمكنك إعادة طرح السؤال بعد تجدد الاستخدام المجاني.' },
+    ];
+    set({ messages, extraUsagePending: false, extraUsageToken: null, error: null });
+    void db.chatLogs.put({ key: 'main', messages: messages.slice(-40), at: Date.now() }).catch(() => undefined);
+  },
 
   clear: () => {
-    set({ messages: [], attachment: null, error: null, loading: false, extraUsagePending: false });
+    chatRequestGeneration += 1;
+    set({ messages: [], attachment: null, error: null, loading: false, extraUsagePending: false, extraUsageToken: null });
     void db.chatLogs.delete('main').catch(() => undefined);
   },
 
   load: async () => {
     if (get().messages.length > 0) return;
+    const requestGeneration = chatRequestGeneration;
     const log = await db.chatLogs.get('main').catch(() => undefined);
-    if (log && get().messages.length === 0) set({ messages: log.messages });
+    if (requestGeneration === chatRequestGeneration && log && get().messages.length === 0) {
+      set({ messages: log.messages });
+    }
   },
 }));
 

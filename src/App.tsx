@@ -280,7 +280,7 @@ export default function App() {
     );
   }
 
-  if (!settings.profileConfirmed || !settings.branch || !settings.grade) return <FirstRunSetup />;
+  if (!settings.profileConfirmed) return <FirstRunSetup />;
 
   const Page = PAGES[route];
 
@@ -411,12 +411,25 @@ export default function App() {
 
 function FirstRunSetup() {
   const setBranch = useApp((s) => s.setBranch);
+  const updateSettings = useApp((s) => s.updateSettings);
   const currentBranch = useApp((s) => s.settings.branch);
   const currentGrade = useApp((s) => s.settings.grade);
   const [branch, setBranchChoice] = useState<Branch | null>(currentBranch);
   const [grade, setGradeChoice] = useState<Grade | null>(currentGrade);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const continueWithoutBaccalaureate = async () => {
+    if (saving) return;
+    setSaving(true);
+    setError(null);
+    try {
+      await updateSettings({ profileConfirmed: true });
+    } catch {
+      setError('تعذّر حفظ إعداداتك. حاول مرة أخرى.');
+      setSaving(false);
+    }
+  };
 
   const save = async () => {
     if (!branch || !grade || saving) return;
@@ -453,7 +466,13 @@ function FirstRunSetup() {
         </div>
         {error && <p role="alert" className="text-sm text-bad">{error}</p>}
         <button type="button" className="btn btn-primary w-full" disabled={!branch || !grade || saving} onClick={() => void save()}>{saving ? 'جارٍ حفظ إعداداتك…' : 'ابدأ استخدام مسار'}</button>
-        <p className="text-center text-xs text-muted">يمكنك تغيير هذه الإعدادات لاحقاً من قسم البكالوريا.</p>
+        <div className="space-y-2 border-t border-line pt-4">
+          <p className="text-center text-xs text-muted">لست طالب بكالوريا؟ يمكنك استخدام أدوات مسار العامة أو مساحة الجامعة دون تحديد فرع أو صف.</p>
+          <button type="button" className="btn btn-ghost w-full" disabled={saving} onClick={() => void continueWithoutBaccalaureate()}>
+            متابعة دون اختيار فرع بكالوريا
+          </button>
+        </div>
+        <p className="text-center text-xs text-muted">يمكنك تحديد الفرع والصف لاحقاً من قسم البكالوريا.</p>
       </section>
     </div>
   );
