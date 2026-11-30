@@ -78,16 +78,20 @@ export default function ListenLessons() {
         const pdfjs = await import('pdfjs-dist');
         pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).toString();
         const pdf = await pdfjs.getDocument({ data: await file.blob.arrayBuffer() }).promise;
-        const pageCount = Math.min(pdf.numPages, MAX_PAGES);
-        pages = [];
-        for (let pageNo = 1; pageNo <= pageCount; pageNo++) {
-          const page = await pdf.getPage(pageNo);
-          const content = await page.getTextContent();
-          const pageText = content.items.map(item => ('str' in item ? item.str : '')).join(' ').replace(/\s+/g, ' ').trim();
-          pages.push(pageText);
+        try {
+          const pageCount = Math.min(pdf.numPages, MAX_PAGES);
+          pages = [];
+          for (let pageNo = 1; pageNo <= pageCount; pageNo++) {
+            const page = await pdf.getPage(pageNo);
+            const content = await page.getTextContent();
+            const pageText = content.items.map(item => ('str' in item ? item.str : '')).join(' ').replace(/\s+/g, ' ').trim();
+            pages.push(pageText);
+          }
+          await db.bookTexts.put({ key: cacheKey, name: selectedBook.title, pages, at: Date.now() });
+          if (pdf.numPages > MAX_PAGES) setMessage(`تم استخراج أول ${MAX_PAGES} صفحة من أصل ${pdf.numPages} صفحة.`);
+        } finally {
+          await pdf.destroy();
         }
-        await db.bookTexts.put({ key: cacheKey, name: selectedBook.title, pages, at: Date.now() });
-        if (pdf.numPages > MAX_PAGES) setMessage(`تم استخراج أول ${MAX_PAGES} صفحة من أصل ${pdf.numPages} صفحة.`);
       }
       const fullText = pages.map((page, i) => page ? `الصفحة ${i+1}. ${page}` : '').filter(Boolean).join('\n');
       const nextChunks = splitForPlayback(fullText);
