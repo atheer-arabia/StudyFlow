@@ -93,15 +93,22 @@ const GROUPS: { title: string; description: string; items: Item[] }[] = [
   },
 ];
 
+function normalizeFeatureSearch(value: string): string {
+  return value.normalize('NFKC').toLocaleLowerCase('ar').replace(/[\\u064B-\\u065F\\u0670\\u0640]/g, '').trim();
+}
+
 export default function More() {
   const [query, setQuery] = useState('');
   const filteredGroups = useMemo(() => {
-    const term = query.trim().toLocaleLowerCase('ar');
+    const term = normalizeFeatureSearch(query);
     if (!term) return GROUPS;
-    return GROUPS.map((group) => ({
-      ...group,
-      items: group.items.filter((item) => (item.label + ' ' + group.description).toLocaleLowerCase('ar').includes(term)),
-    })).filter((group) => group.items.length > 0 || group.title.toLocaleLowerCase('ar').includes(term));
+    return GROUPS.map((group) => {
+      const groupMatches = normalizeFeatureSearch(group.title).includes(term);
+      return {
+        ...group,
+        items: groupMatches ? group.items : group.items.filter((item) => normalizeFeatureSearch(item.label + ' ' + group.description).includes(term)),
+      };
+    }).filter((group) => group.items.length > 0);
   }, [query]);
 
   return (
