@@ -1,7 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
 import {
   Award, BarChart3, BookOpen, Bot, Calculator, CalendarClock, CalendarCheck, GraduationCap, AudioLines,
-  FileBarChart, FileText, GitBranch, Layers, ListChecks, Repeat, Info,
+  FileBarChart, FileText, GitBranch, Layers, ListChecks, Repeat, Info, Target,
   Settings as SettingsIcon, Timer as TimerIcon, CircleHelp, Youtube,
 } from 'lucide-react';
 import { PageTitle } from '../components/ui';
@@ -17,6 +17,7 @@ const GROUPS: { title: string; description: string; items: Item[] }[] = [
       { href: '#/assistant', label: 'دليل — المعلّم الذكي', Icon: Bot, tone: 'violet' },
       { href: '#/cards', label: 'مولّد البطاقات التعليمية', Icon: Layers, tone: 'indigo' },
       { href: '#/quiz', label: 'اختبر فهمي', Icon: ListChecks, tone: 'emerald' },
+      { href: '#/mastery', label: 'خريطة إتقان الدروس', Icon: Target, tone: 'teal' },
     ],
   },
 
