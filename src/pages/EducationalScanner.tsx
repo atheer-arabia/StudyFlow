@@ -59,46 +59,53 @@ export default function EducationalScanner() {
 
   const readPdf = async (file: File) => {
     const pdfjs = await import('pdfjs-dist');
+    const { createWorker } = await import('tesseract.js');
     pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).toString();
-    const document = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
-    const pageCount = Math.min(document.numPages, MAX_PDF_PAGES);
+    const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
+    const pageCount = Math.min(pdf.numPages, MAX_PDF_PAGES);
     const extracted: string[] = [];
-    for (let pageNumber = 1; pageNumber <= pageCount; pageNumber++) {
-      setStage(`قراءة الصفحة ${pageNumber} من ${pageCount}`);
-      setProgress(Math.round(((pageNumber - 1) / pageCount) * 100));
-      const page = await document.getPage(pageNumber);
-      const content = await page.getTextContent();
-      const digitalText = content.items
-        .map((item) => ('str' in item ? item.str : ''))
-        .join(' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-      if (digitalText.length >= 35) {
-        extracted.push(`— الصفحة ${pageNumber} —\n${digitalText}`);
-        continue;
+    let worker: Awaited<ReturnType<typeof createWorker>> | null = null;
+    let currentPage = 1;
+    try {
+      for (let pageNumber = 1; pageNumber <= pageCount; pageNumber++) {
+        currentPage = pageNumber;
+        setStage('قراءة الصفحة ' + pageNumber + ' من ' + pageCount);
+        setProgress(Math.round(((pageNumber - 1) / pageCount) * 100));
+        const page = await pdf.getPage(pageNumber);
+        const content = await page.getTextContent();
+        const digitalText = content.items.map((item) => ('str' in item ? item.str : '')).join(' ').replace(/\\s+/g, ' ').trim();
+        if (digitalText.length >= 35) {
+          extracted.push('— الصفحة ' + pageNumber + ' —\\n' + digitalText);
+          continue;
+        }
+        const viewport = page.getViewport({ scale: 1.8 });
+        const canvas = window.document.createElement('canvas');
+        const context = canvas.getContext('2d');
+        if (!context) throw new Error('تعذّر تجهيز الصفحة للتعرف الضوئي.');
+        canvas.width = Math.ceil(viewport.width);
+        canvas.height = Math.ceil(viewport.height);
+        await page.render({ canvasContext: context, viewport }).promise;
+        const blob = await new Promise<Blob>((resolve, reject) => {
+          canvas.toBlob((value) => value ? resolve(value) : reject(new Error('تعذّر تحويل الصفحة إلى صورة.')), 'image/png');
+        });
+        canvas.width = 0;
+        canvas.height = 0;
+        worker ??= await createWorker('ara+eng', 1, {
+          logger: (message: OcrLogger) => {
+            const ratio = typeof message.progress === 'number' ? message.progress : 0;
+            setProgress(Math.round(((currentPage - 1 + ratio) / pageCount) * 100));
+            setStage('الصفحة ' + currentPage + ': ' + (message.status ?? 'جارٍ التعرف على النص'));
+          },
+        });
+        const result = await worker.recognize(blob);
+        extracted.push('— الصفحة ' + pageNumber + ' —\\n' + result.data.text.trim());
       }
-      const viewport = page.getViewport({ scale: 1.8 });
-      const canvas = window.document.createElement('canvas');
-      const context = canvas.getContext('2d');
-      if (!context) throw new Error('تعذّر تجهيز الصفحة للتعرف الضوئي.');
-      canvas.width = Math.ceil(viewport.width);
-      canvas.height = Math.ceil(viewport.height);
-      await page.render({ canvasContext: context, viewport }).promise;
-      const blob = await new Promise<Blob>((resolve, reject) => {
-        canvas.toBlob((value) => value ? resolve(value) : reject(new Error('تعذّر تحويل الصفحة إلى صورة.')), 'image/png');
-      });
-      const pageText = await runOcr(blob, (value, label) => {
-        setProgress(Math.round(((pageNumber - 1 + value / 100) / pageCount) * 100));
-        setStage(`الصفحة ${pageNumber}: ${label}`);
-      });
-      extracted.push(`— الصفحة ${pageNumber} —\n${pageText}`);
+      if (pdf.numPages > MAX_PDF_PAGES) extracted.push('\\n[تمت معالجة أول ' + MAX_PDF_PAGES + ' صفحات فقط من أصل ' + pdf.numPages + ' صفحة.]');
+      return extracted.filter(Boolean).join('\\n\\n');
+    } finally {
+      try { await worker?.terminate(); } finally { await pdf.destroy(); }
     }
-    if (document.numPages > MAX_PDF_PAGES) {
-      extracted.push(`\n[تمت معالجة أول ${MAX_PDF_PAGES} صفحات فقط من أصل ${document.numPages} صفحة.]`);
-    }
-    return extracted.filter(Boolean).join('\n\n');
   };
-
   const processFile = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     event.target.value = '';
@@ -156,7 +163,8 @@ export default function EducationalScanner() {
     const source = text.trim();
     if (!source) return;
     const chat = useChat.getState();
-    chat.setAttachment({ name: fileName || 'نص ممسوح ضوئياً', text: source, truncated: false });
+    const tutorSource = source.slice(0, 8000);
+    chat.setAttachment({ name: fileName || 'نص ممسوح ضوئياً', text: tutorSource, truncated: source.length > tutorSource.length });
     chat.setStyle('problem_solver');
     try {
       const instructions = {
@@ -164,7 +172,7 @@ export default function EducationalScanner() {
         similar: 'أنشئ ثلاث مسائل تدريبية جديدة تقيس المهارة نفسها الموجودة في النص، بتدرج من السهل إلى الأصعب. لا تعرض الحل مباشرة؛ انتظر محاولتي ثم صحّحها خطوة بخطوة.',
         quiz: 'اختبر فهمي لهذا المحتوى. اطرح سؤالاً واحداً في كل مرة، وانتظر إجابتي، ثم صحّحها واشرح سبب صحة الإجابة أو خطئها قبل الانتقال للسؤال التالي.',
       };
-      localStorage.setItem('masar-assistant-prefill', instructions[intent] + '\\n\\nالمحتوى المستخرج:\\n' + source);
+      localStorage.setItem('masar-assistant-prefill', instructions[intent]);
       window.location.hash = '#/assistant?from=scanner';
     } catch {
       setError('تعذّر تمرير النص تلقائياً. انسخه ثم افتح دليل والصقه في المحادثة.');
@@ -185,7 +193,7 @@ export default function EducationalScanner() {
         count: 8,
         ...(subject ? { subject: subject.name } : {}),
         mode: 'cards',
-        source: { name: fileName || 'نص ممسوح ضوئياً', text: source },
+        source: { name: fileName || 'نص ممسوح ضوئياً', text: source.slice(0, 8000) },
       });
       const cleaned = raw.replace(/^\\uFEFF/, '').replace(/^\\s*`{3}(?:json)?\\s*/i, '').replace(/\\s*`{3}\\s*$/, '').trim();
       const parsed: unknown = JSON.parse(cleaned);
@@ -202,7 +210,7 @@ export default function EducationalScanner() {
         const category = allowed.includes(item.category as CardCategory) ? item.category as CardCategory : 'definition';
         await addCard({ subjectId: subject?.id ?? null, category, front: item.front.trim(), back: item.back.trim() });
       }
-      setActionNotice(`أُضيفت ${valid.length} بطاقات إلى مراجعاتك. افتح البطاقات التعليمية لبدء المراجعة.`);
+      setActionNotice('أُضيفت ' + valid.length + ' بطاقات إلى مراجعاتك.' + (source.length > 8000 ? ' استُخدم أول 8000 حرف من النص.' : '') + ' افتح البطاقات التعليمية لبدء المراجعة.');
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'تعذّر إنشاء البطاقات من النص.');
     } finally {
