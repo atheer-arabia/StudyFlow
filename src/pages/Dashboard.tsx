@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Bot, CalendarClock, Check, Circle, Flame, Gauge, ListChecks, Repeat, ShieldCheck, Target } from 'lucide-react';
 import { useApp } from '../store';
-import { Empty, PageTitle, ProgressRing } from '../components/ui';
+import { PageTitle, ProgressRing } from '../components/ui';
 import { computeStreak, minutesByDay } from '../lib/stats';
 import { backupReminderDue, dailyPhrase, motivationMessage, SLOGAN } from '../lib/motivation';
 import { currentMistakes, dailyResult } from '../lib/practice';
