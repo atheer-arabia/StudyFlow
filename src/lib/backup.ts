@@ -28,13 +28,15 @@ export interface BackupFile {
   bookFiles?: BackupBookFile[];
 }
 
-function blobToDataUrl(blob: Blob): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => typeof reader.result === 'string' ? resolve(reader.result) : reject(new Error('تعذّر قراءة ملف PDF'));
-    reader.onerror = () => reject(new Error('تعذّر قراءة ملف PDF'));
-    reader.readAsDataURL(blob);
-  });
+async function blobToDataUrl(blob: Blob): Promise<string> {
+  // استخدم ArrayBuffer لتفادي اختلاف Blob realms بين WebView وIndexedDB ومحاكيات الاختبار.
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  let binary = '';
+  const chunkSize = 0x8000;
+  for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(offset, offset + chunkSize));
+  }
+  return `data:${blob.type || 'application/pdf'};base64,${btoa(binary)}`;
 }
 
 function dataUrlToBlob(dataUrl: string): Blob {
