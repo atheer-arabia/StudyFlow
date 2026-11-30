@@ -25,6 +25,23 @@ describe('backup', () => {
     expect(useApp.getState().subjects.length).toBeGreaterThan(0);
   });
 
+  it('optionally restores PDF book files when they are included', async () => {
+    const bookId = await db.books.add({
+      subjectId: null, title: 'كتاب تجريبي', unit: '', lesson: '',
+      fileName: 'sample.pdf', size: 10, addedAt: 1,
+    });
+    await db.bookFiles.put({ bookId, blob: new Blob(['%PDF-test'], { type: 'application/pdf' }) });
+
+    const json = await exportBackup(true);
+    await db.books.clear();
+    await db.bookFiles.clear();
+    await useApp.getState().importBackupText(json);
+
+    const restored = await db.bookFiles.get(bookId);
+    expect(await restored?.blob.text()).toBe('%PDF-test');
+    expect((await db.books.get(bookId))?.fileName).toBe('sample.pdf');
+  });
+
   it('keeps MASAR MEDICAL records out of backups and preserves them on restore', async () => {
     await db.medicalCards.add({
       cardKey: 'medical-card-private', college: 'Medicine', year: '1', subject: 'Anatomy',
