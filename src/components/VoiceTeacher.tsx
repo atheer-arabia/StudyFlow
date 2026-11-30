@@ -63,16 +63,26 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
     setTranscript('');
     setError(null);
     setPhase('listening');
+    let recognitionFailed = false;
     stopListenRef.current = listen({
       onText: text => { transcriptRef.current = text; setTranscript(text); },
       onEnd: () => {
         stopListenRef.current = null;
-        if (!activeRef.current || micMutedRef.current) return;
+        if (!activeRef.current || micMutedRef.current || recognitionFailed) return;
         const heard = transcriptRef.current.trim();
         if (heard) void handleHeardRef.current(heard);
-        else { setPhase('idle'); setError('لم ألتقط كلاماً واضحاً. حاول مجدداً وتأكد من إذن الميكروفون.'); }
+        else {
+          setPhase('error');
+          setError('لم ألتقط كلاماً واضحاً. اضغط «إعادة الاستماع» وحاول مجدداً.');
+        }
       },
-      onError: message => { if (activeRef.current) setError(message); },
+      onError: message => {
+        recognitionFailed = true;
+        if (activeRef.current) {
+          setError(message);
+          setPhase('error');
+        }
+      },
     });
   };
   startListeningRef.current = startListening;
@@ -277,6 +287,7 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
 
         <footer className="shrink-0 border-t border-white/10 pb-2 pt-3">
           {error && <div role="alert" className="mb-3 rounded-xl border border-red-300/20 bg-red-400/10 px-3 py-2.5 text-center text-xs leading-6 text-red-100">{error}</div>}
+          {active && phase === 'error' && !micMuted && <button type="button" onClick={() => startListeningRef.current()} className="mb-3 flex w-full items-center justify-center gap-2 rounded-xl border border-sky-200/25 bg-sky-300/10 px-4 py-2.5 text-sm font-bold text-sky-100"><Mic size={16} /> إعادة الاستماع</button>}
           {active && phase === 'speaking' && !speakerMuted && <button type="button" onClick={interrupt} className="mb-3 flex w-full items-center justify-center gap-2 rounded-xl border border-cyan-200/25 bg-cyan-300/10 px-4 py-2.5 text-sm font-bold text-cyan-100"><Mic size={16} /> قاطع دليل وتحدث</button>}
           <div className="flex items-center justify-center gap-7">
             <button type="button" onClick={toggleMic} disabled={!active} aria-label={micMuted ? 'تشغيل الميكروفون' : 'كتم الميكروفون'} className={'flex min-w-[66px] flex-col items-center gap-1.5 text-[10px] disabled:opacity-35 ' + (micMuted ? 'text-rose-200' : 'text-sky-100/65')}><span className={'grid h-12 w-12 place-items-center rounded-full border ' + (micMuted ? 'border-rose-200/30 bg-rose-400/15' : 'border-white/10 bg-white/[0.06]')}>{micMuted ? <MicOff size={19} /> : <Mic size={19} />}</span>{micMuted ? 'الميكروفون مكتوم' : 'الميكروفون'}</button>
