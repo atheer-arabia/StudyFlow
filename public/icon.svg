@@ -1,34 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="MASAR">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#071329"/>
-      <stop offset="1" stop-color="#102B4A"/>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07172b"/>
+      <stop offset="1" stop-color="#123d59"/>
     </linearGradient>
-    <linearGradient id="page" x1="0" y1="0" x2="0.9" y2="1">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset="1" stop-color="#B9D8E8"/>
+    <linearGradient id="book" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4fbff"/>
+      <stop offset="1" stop-color="#a8d9eb"/>
     </linearGradient>
-    <linearGradient id="road" x1="0" y1="1" x2="0.8" y2="0">
-      <stop offset="0" stop-color="#087F8C"/>
-      <stop offset="0.55" stop-color="#12D6C3"/>
-      <stop offset="1" stop-color="#B9FFF7"/>
+    <linearGradient id="path" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#1f5b99"/>
+      <stop offset="1" stop-color="#45c5d5"/>
     </linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FFF1A8"/>
-      <stop offset="1" stop-color="#D99A27"/>
-    </linearGradient>
-    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
-      <feGaussianBlur stdDeviation="7" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
   </defs>
-  <rect width="256" height="256" rx="58" fill="url(#bg)"/>
-  <circle cx="128" cy="117" r="94" fill="none" stroke="url(#gold)" stroke-width="4" opacity=".7"/>
-  <path d="M128 21 L137 39 L156 48 L137 57 L128 76 L119 57 L100 48 L119 39 Z" fill="url(#gold)" filter="url(#glow)"/>
-  <path d="M24 174 Q72 151 126 185 Q181 151 232 174 L232 208 Q179 190 128 224 Q77 190 24 208 Z" fill="#0A9C9D" opacity=".95"/>
-  <path d="M27 165 Q77 143 128 178 Q179 143 229 165 L229 193 Q178 177 128 211 Q78 177 27 193 Z" fill="url(#page)"/>
-  <path d="M128 178 Q128 196 128 211" fill="none" stroke="#8AAFC4" stroke-width="3" opacity=".9"/>
-  <path d="M128 185 C105 163 74 151 42 157 L42 181 C75 178 103 190 128 211 C153 190 181 178 214 181 L214 157 C182 151 151 163 128 185Z" fill="#EAF7FC" opacity=".9"/>
-  <path d="M128 190 C111 165 88 151 70 143 C49 134 58 113 87 103 C111 95 130 82 128 66 L107 66 L128 39 L149 66 L137 66 C142 96 119 112 98 123 C87 129 93 137 111 145 C129 153 145 165 153 184 Z" fill="url(#road)" filter="url(#glow)"/>
-  <path d="M128 39 L107 66 L119 64 L128 78 L137 64 L149 66 Z" fill="#D8FFFC"/>
+  <rect width="256" height="256" rx="58" fill="url(#background)"/>
+  <path d="M36 82c32-12 62-7 92 13v111c-30-20-60-25-92-13V82Z" fill="url(#book)"/>
+  <path d="M220 82c-32-12-62-7-92 13v111c30-20 60-25 92-13V82Z" fill="#d7edf6"/>
+  <path d="M128 95v111" fill="none" stroke="#6d9db6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M128 190c-8-28-20-47-37-63-12-11-9-25 8-34 18-10 32-24 29-43 22 22 22 46 2 67-11 12-12 21-3 32 11 14 18 28 19 41h-18Z" fill="url(#path)"/>
+  <path d="m128 43-13 20h9l4 9 4-9h9l-13-20Z" fill="#bceff2"/>
+  <path d="M54 101c20-5 39-1 57 10M54 119c18-4 34-1 49 7M202 101c-20-5-39-1-57 10M202 119c-18-4-34-1-49 7" fill="none" stroke="#7faec4" stroke-width="4" stroke-linecap="round" opacity=".55"/>
 </svg>
