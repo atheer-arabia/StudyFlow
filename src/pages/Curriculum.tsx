@@ -7,7 +7,7 @@ import { BRANCHES } from '../lib/bac';
 export default function Curriculum() {
   const lessons = useApp((s) => s.lessons);
   const subjects = useApp((s) => s.subjects);
-  const branch = useApp((s) => s.settings.branch);
+  const branch = useApp((s) => s.settings.branch) ?? 'literary';
   const addLessons = useApp((s) => s.addLessons);
   const toggleLesson = useApp((s) => s.toggleLesson);
   const removeLesson = useApp((s) => s.removeLesson);
