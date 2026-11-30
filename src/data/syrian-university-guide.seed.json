@@ -45,6 +45,17 @@
       "date": "2026-11-11",
       "reliability": "official-news-agency",
       "note": "Vacancy application window was 11–16 November 2026; this is not a current open registration window as of 2026-11-30."
+    },
+    {
+      "id": "mohe-admission-2026-2027-literary-rules",
+      "title": "إعلان رقم 3: شروط التقدم لمفاضلة الفرع الأدبي للشهادة الثانوية السورية لعام 2026",
+      "publisher": "وزارة التعليم العالي والبحث العلمي السورية (official Telegram announcement; official ministry PDF URL; mirrored copy visually inspected)",
+      "url": "https://mohe.gov.sy/img/uploads1/news_pdf_20260930160044_651_0.pdf",
+      "mirrorUrl": "https://uni.sy/uploads/pdf/2027/uni.sy-ad3.pdf",
+      "ministryAnnouncement": "https://t.me/s/SyMOHEASR/13291",
+      "date": "2026-09-30",
+      "reliability": "official-announcement-with-secondary-pdf-host",
+      "note": "14-page announcement. Page 2 states the 2026 literary total is calculated out of 2200 after removing the lower foreign-language mark, then converted to a percentage; the higher-scoring foreign language is used for differentiation. Syrian شرعية certificates have a separate averaging rule. The ministry-hosted PDF timed out during retrieval; the mirror copy was visually inspected."
     }
   ],
   "records": [
