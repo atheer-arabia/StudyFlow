@@ -65,7 +65,7 @@ function chooseVoice(gender: VoiceGender = 'any'): SpeechSynthesisVoice | undefi
   const voices = availableArabicVoices();
   if (!voices.length) return undefined;
   const genderHint = gender === 'female' ? /female|woman|zira|laila|hoda|ar.?female|أنثى|ليلى|هند/i
-    : gender === 'male' ? /male|man|david|hamdan|ar.?male|ذكر|عمر/i : null;
+    : gender === 'male' ? /\bmale\b|\bman\b|david|hamdan|ar.?male|ذكر|عمر/i : null;
   const candidates = genderHint ? voices.filter(v => genderHint.test(v.name)) : voices;
   const pool = candidates.length ? candidates : voices;
   // Prefer installed neural/premium voices where the platform exposes that metadata.
