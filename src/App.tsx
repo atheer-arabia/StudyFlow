@@ -50,6 +50,7 @@ const MindMap = lazy(() => import('./pages/MindMap'));
 const Help = lazy(() => import('./pages/Help'));
 const Today = lazy(() => import('./pages/Today'));
 const University = lazy(() => import('./pages/University'));
+const UniversityGuide = lazy(() => import('./pages/UniversityGuide'));
 const Medical = lazy(() => import('./pages/Medical'));
 const PronunciationCoach = lazy(() => import('./pages/PronunciationCoach'));
 
@@ -69,6 +70,7 @@ const PAGE_HINTS: Partial<Record<Route, string>> = {
   youtube: 'أدخل رابط فيديو، ثم أضف نص الترجمة لتسأل دليل عن محتواه.',
   today: 'هذه لوحة مختصرة تجمع مهامك ومراجعاتك ووقت تركيزك لهذا اليوم.',
   university: 'مساحة مخصصة لتنظيم مقرراتك ومحاضراتك وتكليفاتك وامتحاناتك الجامعية.',
+  'university-guide': 'ابحث عن الجامعات والمعاهد السورية وراجع مصادر بياناتها وحالة التحقق منها.',
   medical: 'قسم طبي متخصص لطلاب الطب البشري وطب الأسنان والصيدلة والتمريض.',
   pronunciation: 'تدرّب على مخارج الحروف العربية، واستمع إلى النماذج وكرّر بصوتك.'
 };
@@ -76,6 +78,7 @@ const PAGE_HINTS: Partial<Record<Route, string>> = {
 const SEARCH_PAGES: { route: Route; label: string; keywords: string }[] = [
   { route: 'home', label: 'الرئيسية', keywords: 'ملخص تقدم اليوم' },
   { route: 'university', label: 'مساحة طلاب الجامعة', keywords: 'جامعة مقررات محاضرات تكليفات أبحاث معدل تدريب تخرج' },
+  { route: 'university-guide', label: 'المرشد الجامعي السوري', keywords: 'دليل الجامعات السورية حكومية خاصة معاهد مفاضلة تخصصات قبول' },
   { route: 'medical', label: 'MASAR MEDICAL', keywords: 'طب بشري أسنان صيدلة تمريض مصطلحات طبية محاضرات سريري' },
   { route: 'pronunciation', label: 'مدرّب مخارج الحروف', keywords: 'النطق مخارج الحروف تدريب صوت قراءة فصحى' }, 
   { route: 'today', label: 'يومي الدراسي', keywords: 'مهام اليوم مراجعات مستحقة وقت التركيز' },
@@ -143,6 +146,7 @@ const PAGES: Record<Route, ComponentType<any>> = {
   help: Help,
   today: Today,
   university: University,
+  'university-guide': UniversityGuide,
   medical: Medical,
   pronunciation: PronunciationCoach,
 };
