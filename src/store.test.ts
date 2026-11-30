@@ -197,12 +197,14 @@ describe('store', () => {
     expect(q?.session).toBe('الأولى');
   });
 
-  it('migrates old settings by filling the new fields with defaults', async () => {
+  it('migrates old settings without assuming a study branch or grade', async () => {
     await db.settings.put({ key: 'app', theme: 'light', dailyGoalMin: 90, focusMin: 30, shortMin: 5, longMin: 15, sound: false } as never);
     await useApp.getState().init();
     const s = useApp.getState().settings;
     expect(s.theme).toBe('light');
-    expect(s.branch).toBe('scientific');
+    expect(s.branch).toBeNull();
+    expect(s.grade).toBeNull();
+    expect(s.profileConfirmed).toBe(false);
     expect(s.reviewIntervals).toEqual([1, 3, 7, 14, 30]);
   });
 
