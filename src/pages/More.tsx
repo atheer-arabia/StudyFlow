@@ -10,6 +10,17 @@ type Item = { href: string; label: string; Icon: LucideIcon; tone: string };
 
 const GROUPS: { title: string; description: string; items: Item[] }[] = [
   {
+    title: 'منظومة التعلّم الذكي',
+    description: 'ابدأ من صورة أو سؤال، تعلّم مع دليل، ثم حوّل ما فهمته إلى بطاقات واختبارات للمراجعة.',
+    items: [
+      { href: '#/scanner', label: 'حل المسائل والتعرّف على الدروس بالتصوير', Icon: FileText, tone: 'blue' },
+      { href: '#/assistant', label: 'دليل — المعلّم الذكي', Icon: Bot, tone: 'violet' },
+      { href: '#/cards', label: 'مولّد البطاقات التعليمية', Icon: Layers, tone: 'indigo' },
+      { href: '#/quiz', label: 'اختبر فهمي', Icon: ListChecks, tone: 'emerald' },
+    ],
+  },
+
+  {
     title: 'الإرشاد الجامعي',
     description: 'اكتشف الجامعات والمعاهد السورية وابحث عن دليل القبول والتخصصات.',
     items: [
@@ -20,7 +31,6 @@ const GROUPS: { title: string; description: string; items: Item[] }[] = [
     title: 'أدوات الدراسة الذكية',
     description: 'حوّل صفحات الكتب إلى نصوص قابلة للتحرير، واستمع إلى الدروس بصوت عربي.',
     items: [
-      { href: '#/scanner', label: 'الماسح التعليمي الذكي', Icon: FileText, tone: 'blue' },
       { href: '#/listen-lessons', label: 'الاستماع إلى الدروس', Icon: AudioLines, tone: 'teal' },
     ],
   },
@@ -41,7 +51,6 @@ const GROUPS: { title: string; description: string; items: Item[] }[] = [
       { href: '#/library', label: 'مكتبة الكتب', Icon: BookOpen, tone: 'blue' },
       { href: '#/mindmap', label: 'الخرائط الذهنية التفاعلية', Icon: GitBranch, tone: 'violet' },
       { href: '#/review', label: 'المراجعة الذكية', Icon: Repeat, tone: 'teal' },
-      { href: '#/cards', label: 'البطاقات التعليمية', Icon: Layers, tone: 'indigo' },
       { href: '#/pronunciation', label: 'مدرّب مخارج الحروف', Icon: AudioLines, tone: 'teal' },
     ],
   },
@@ -75,7 +84,6 @@ const GROUPS: { title: string; description: string; items: Item[] }[] = [
     title: 'المساعدة والتطبيق',
     description: 'المساعد الذكي والإعدادات ومعلومات التطبيق.',
     items: [
-      { href: '#/assistant', label: 'دليل', Icon: Bot, tone: 'violet' },
       { href: '#/settings', label: 'الإعدادات', Icon: SettingsIcon, tone: 'slate' },
       { href: '#/help', label: 'شرح أزرار التطبيق', Icon: CircleHelp, tone: 'cyan' },
       { href: '#/about', label: 'عن المنصة (MASAR)', Icon: Info, tone: 'blue' },
