@@ -127,6 +127,7 @@ export function AlarmRinger() {
   const alarms = useApp((s) => s.settings.alarms);
   const voiceGender = useApp((s) => s.settings.voiceGender) ?? 'any';
   const voiceStyle = useApp((s) => s.settings.voiceStyle) ?? 'soft';
+  const voiceRate = useApp((s) => s.settings.voiceRate) ?? 1;
   const soundEnabled = useApp((s) => s.settings.sound);
   const updateSettings = useApp((s) => s.updateSettings);
   const [ringing, setRinging] = useState<Alarm | null>(null);
@@ -151,7 +152,7 @@ export function AlarmRinger() {
   // يتكرر صوت المنبّه حتى إيقافه، ويتوقف تلقائيًا بعد دقيقة
   useEffect(() => {
     if (!ringing) return;
-    const announce = () => { if (soundEnabled) speak(`حان وقت الدراسة. ${ringing.label}.`, {}, { gender: voiceGender, style: voiceStyle }); };
+    const announce = () => { if (soundEnabled) speak(`حان وقت الدراسة. ${ringing.label}.`, {}, { gender: voiceGender, style: voiceStyle, rate: voiceRate }); };
     announce();
     const every = window.setInterval(announce, 6500);
     const stop = window.setTimeout(() => setRinging(null), 60_000);
@@ -160,7 +161,7 @@ export function AlarmRinger() {
       window.clearTimeout(stop);
       stopSpeaking();
     };
-  }, [ringing, voiceGender, voiceStyle, soundEnabled]);
+  }, [ringing, voiceGender, voiceStyle, voiceRate, soundEnabled]);
 
   useEffect(
     () => () => {
