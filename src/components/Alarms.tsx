@@ -9,7 +9,7 @@ import { toDateKey } from '../lib/utils';
 
 type NativeNotificationPermission = { granted: boolean };
 const NativeNotificationPermission = registerPlugin<{ checkNotificationsPermission(): Promise<NativeNotificationPermission>; requestNotificationsPermission(): Promise<NativeNotificationPermission>; }>('NotificationPermission');
-const NativeStudyAlarms = registerPlugin<{ scheduleDailyAlarms(options: { alarms: Alarm[] }): Promise<{ scheduled: number }>; cancelAllAlarms(): Promise<void>; }>('StudyAlarmScheduler');
+const NativeStudyAlarms = registerPlugin<{ scheduleDailyAlarms(options: { alarms: Alarm[] }): Promise<{ scheduled: number }>; cancelAllAlarms(): Promise<void>; checkExactAlarmPermission(): Promise<{ granted: boolean }>; requestExactAlarmPermission(): Promise<{ granted: boolean }>; }>('StudyAlarmScheduler');
 
 const SNOOZE_MS = 5 * 60_000;
 const MAX_ALARMS = 8;
@@ -20,6 +20,7 @@ export default function Alarms() {
   const updateSettings = useApp((s) => s.updateSettings);
   const [time, setTime] = useState('07:00');
   const [label, setLabel] = useState('');
+  const [exactAlarmPermission, setExactAlarmPermission] = useState<boolean | null>(null);
   const [perm, setPerm] = useState<NotificationPermission | 'none'>(() =>
     typeof Notification === 'undefined' ? 'none' : Notification.permission,
   );
@@ -31,6 +32,24 @@ export default function Alarms() {
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
     void NativeNotificationPermission.checkNotificationsPermission().then(({ granted }) => setPerm(granted ? 'granted' : 'default')).catch(() => setPerm('none'));
+  }, []);
+
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    let active = true;
+    const refresh = () => {
+      void NativeStudyAlarms.checkExactAlarmPermission()
+        .then(({ granted }) => { if (active) setExactAlarmPermission(granted); })
+        .catch(() => { if (active) setExactAlarmPermission(null); });
+    };
+    refresh();
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      active = false;
+      window.removeEventListener('focus', refresh);
+      document.removeEventListener('visibilitychange', refresh);
+    };
   }, []);
 
   const save = (next: Alarm[]) => void updateSettings({ alarms: next });
@@ -60,7 +79,7 @@ export default function Alarms() {
         <Bell size={18} className="text-accent" /> منبّه الدراسة
       </h2>
       <p className="text-xs text-muted">
-        يصدر المنبّه صوتًا يوميًا في الوقت المحدد، باستخدام نغمة التنبيه المختارة. يصدر المنبّه صوتًا عند تشغيل التطبيق. السماح بالإشعارات يفعّل إذن النظام؛ أما التنبيه بعد إغلاق التطبيق فيحتاج إلى جدولة محلية أصلية.
+        على Android تُجدول المنبّهات كنظام يومي وتستمر بعد إغلاق التطبيق وإعادة تشغيل الهاتف، مع إشعار وصوت النظام. على المتصفح يجب أن يبقى التطبيق مفتوحًا حتى يعمل الفحص. قد تتأخر الدقة عدة دقائق إذا لم تسمح إعدادات Android بالتنبيهات الدقيقة.
       </p>
 
       <form onSubmit={add} className="flex flex-wrap items-end gap-2">
@@ -133,6 +152,18 @@ export default function Alarms() {
         </button>
       )}
       {perm === 'granted' && <p className="text-xs text-muted">إذن الإشعارات مفعّل على هذا الجهاز.</p>}
+      {Capacitor.isNativePlatform() && exactAlarmPermission === false && (
+        <div className="space-y-2 rounded-xl border border-line p-3">
+          <p className="text-xs text-muted">لزيادة دقة وقت الرنين، اسمح لمسار باستخدام المنبّهات الدقيقة من إعدادات Android. من دون ذلك سيستخدم النظام جدولة قد تتأخر.</p>
+          <button
+            type="button"
+            className="btn btn-ghost w-full text-xs"
+            onClick={() => void NativeStudyAlarms.requestExactAlarmPermission()}
+          >
+            تفعيل دقة المنبّه في Android
+          </button>
+        </div>
+      )}
       {perm === 'denied' && <p className="text-xs text-muted">الإشعارات محظورة. يمكنك تفعيلها من إعدادات التطبيق في الجهاز.</p>}
     </div>
   );
