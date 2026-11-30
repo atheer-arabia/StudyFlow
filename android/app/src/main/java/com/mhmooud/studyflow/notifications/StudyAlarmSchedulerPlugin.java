@@ -20,6 +20,17 @@ public class StudyAlarmSchedulerPlugin extends Plugin {
         JSONArray valid = new JSONArray();
         int scheduled = 0;
         Context context = getContext();
+        String previous = context.getSharedPreferences("masar_study_alarms", Context.MODE_PRIVATE)
+            .getString("alarms", "[]");
+        try {
+            JSONArray oldAlarms = new JSONArray(previous);
+            for (int i = 0; i < oldAlarms.length(); i++) {
+                JSONObject oldAlarm = oldAlarms.optJSONObject(i);
+                if (oldAlarm != null) StudyAlarmReceiver.cancelAlarm(context, oldAlarm.optString("id", ""));
+            }
+        } catch (Exception ignored) {
+            // Continue with the new validated alarm list.
+        }
 
         for (int i = 0; i < alarms.length(); i++) {
             JSONObject alarm = alarms.optJSONObject(i);
