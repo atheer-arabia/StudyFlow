@@ -25,6 +25,7 @@ on:
       - feat/dalil-voice-barge-in
       - feat/dalil-local-auto-barge-in
       - feat/masar-university-hub
+      - feat/masar-medical-hub
 
 permissions:
   contents: read
