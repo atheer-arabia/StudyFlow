@@ -4,7 +4,6 @@
     <linearGradient id="blue" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#1261b0"/><stop offset=".55" stop-color="#18a9df"/><stop offset="1" stop-color="#76efff"/></linearGradient>
     <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1b3"/><stop offset=".5" stop-color="#e7b84e"/><stop offset="1" stop-color="#a96c18"/></linearGradient>
     <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4fbff"/><stop offset="1" stop-color="#9bcde7"/></linearGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
   <rect width="256" height="256" rx="58" fill="url(#bg)"/>
   <path d="M24 46Q128-3 232 46M22 211Q128 255 234 211" fill="none" stroke="#d6a642" stroke-opacity=".45" stroke-width="2"/>
@@ -21,6 +20,6 @@
   <path d="M93 75V95Q128 112 163 95V75" fill="none" stroke="#dba942" stroke-width="5" stroke-linecap="round"/>
   <path d="M179 68V93" stroke="#f4d37e" stroke-width="3"/>
   <circle cx="179" cy="97" r="5" fill="#f4d37e"/>
-  <path d="M198 105L203 119L217 124L203 129L198 143L193 129L179 124L193 119Z" fill="#fff0ad" filter="url(#glow)"/>
+  <path d="M198 105L203 119L217 124L203 129L198 143L193 129L179 124L193 119Z" fill="#fff0ad"/>
   <path d="M57 225H199" stroke="#d7a94c" stroke-opacity=".65" stroke-width="2" stroke-linecap="round"/>
 </svg>
