@@ -85,7 +85,7 @@ async function chooseNativeVoice(gender: VoiceGender): Promise<number | undefine
       .filter(({ voice }) => voice.lang?.toLowerCase().startsWith('ar'));
     const hint = gender === 'female'
       ? /female|woman|zira|laila|hoda|ar.?female|أنثى|ليلى|هند/i
-      : /male|man|david|hamdan|ar.?male|ذكر|عمر/i;
+      : /\\bmale\\b|\\bman\\b|david|hamdan|ar.?male|ذكر|عمر/i;
     return arabic.find(({ voice }) => hint.test(`${voice.name} ${voice.voiceURI}`))?.index;
   } catch {
     // Some Android TTS engines do not expose their installed voice catalogue.
