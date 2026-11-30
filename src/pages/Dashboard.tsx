@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { Bot, CalendarClock, Check, Circle, Flame, Gauge, ListChecks, Repeat, ShieldCheck, Target } from 'lucide-react';
 import { useApp } from '../store';
-import { TaskRow } from '../components/TaskRow';
 import { Empty, PageTitle, ProgressRing } from '../components/ui';
 import { computeStreak, minutesByDay } from '../lib/stats';
 import { backupReminderDue, dailyPhrase, motivationMessage, SLOGAN } from '../lib/motivation';
@@ -76,11 +75,6 @@ export default function Dashboard() {
         </span>
       </div>
 
-      <a href="#/today" className="card flex items-center justify-between gap-3 border-accent/30 bg-accent/5 transition hover:border-accent">
-        <div><p className="font-bold">لوحة يومي الدراسي</p><p className="mt-1 text-xs text-muted">مهامك ومراجعاتك ووقت تركيزك في شاشة واحدة.</p></div>
-        <span className="btn btn-primary shrink-0 !px-3 !py-2 text-xs">افتح يومي ←</span>
-      </a>
-
       <section className="dashboard-hero relative overflow-hidden rounded-3xl border border-accent/25 p-5 shadow-xl shadow-accent2/10 sm:p-7" aria-label="ملخص تقدمك اليوم">
         <div className="dashboard-orb dashboard-orb-one" aria-hidden="true" />
         <div className="dashboard-orb dashboard-orb-two" aria-hidden="true" />
@@ -110,22 +104,18 @@ export default function Dashboard() {
         </div>
       </section>
 
-      <section className="card">
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-bold">مهام اليوم</h2>
-          <a href="#/plan" className="text-sm text-accent">
-            فتح الخطة
-          </a>
+      <section className="card space-y-3">
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <h2 className="font-bold">ملخص مهام اليوم</h2>
+            <p className="mt-1 text-sm text-muted">{todayTasks.length === 0 ? 'لم تضف مهاماً لهذا اليوم بعد.' : `أنجزت ${doneCount} من ${todayTasks.length} مهام، والمتبقي ${todayTasks.length - doneCount}.`}</p>
+          </div>
+          <span className="text-2xl font-black tabular-nums text-accent">{doneCount}/{todayTasks.length}</span>
         </div>
-        {todayTasks.length === 0 ? (
-          <Empty>لا مهام لليوم. أضف مهمة من صفحة الخطة.</Empty>
-        ) : (
-          <ul className="space-y-2">
-            {todayTasks.map((t) => (
-              <TaskRow key={t.id} task={t} />
-            ))}
-          </ul>
-        )}
+        <div className="flex flex-wrap gap-2">
+          <a href="#/today" className="btn btn-primary">افتح لوحة يومي</a>
+          <a href="#/plan" className="btn btn-ghost">إدارة الخطة</a>
+        </div>
       </section>
 
       <details className="card group">
