@@ -280,7 +280,7 @@ export default function App() {
     );
   }
 
-  if (!settings.branch || !settings.grade) return <FirstRunSetup />;
+  if (!settings.profileConfirmed || !settings.branch || !settings.grade) return <FirstRunSetup />;
 
   const Page = PAGES[route];
 
