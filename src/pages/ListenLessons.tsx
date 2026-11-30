@@ -146,6 +146,7 @@ export default function ListenLessons() {
 
   const changeRate = (value: string) => {
     const next = Number(value) as 1 | 1.25 | 1.5;
+    rateRef.current = next;
     setRate(next);
     if (playing) playFrom(indexRef.current);
   };
@@ -184,7 +185,7 @@ export default function ListenLessons() {
           </div>
           <div className="grid grid-cols-4 gap-2">
             <button type="button" className="btn btn-secondary" aria-label="المقطع السابق" onClick={() => playFrom(Math.max(0,index-1))}><SkipBack size={17}/></button>
-            <button type="button" className="btn btn-primary col-span-2" onClick={() => playing ? stop() : playFrom(index)}>{playing ? <><Pause size={17}/> إيقاف مؤقت</> : <><Play size={17}/> استماع</>}</button>
+            <button type="button" className="btn btn-primary col-span-2" onClick={() => playing ? stop() : playFrom(index)}>{playing ? <><Pause size={17}/> إيقاف</> : <><Play size={17}/> متابعة</>}</button>
             <button type="button" className="btn btn-secondary" aria-label="المقطع التالي" onClick={() => playFrom(Math.min(chunks.length-1,index+1))}><SkipForward size={17}/></button>
           </div>
           <button type="button" className="btn btn-ghost w-full" onClick={stop}><Square size={15}/> إيقاف القراءة</button>
