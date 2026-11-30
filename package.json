@@ -28,7 +28,8 @@
     "redis": "^5.8.3",
     "tsx": "^4.20.6",
     "@capacitor/browser": "^6.0.4",
-    "@vayora/native-audio-capture": "file:./native-audio-capture"
+    "@vayora/native-audio-capture": "file:./native-audio-capture",
+    "tesseract.js": "^6.0.1"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.0",
