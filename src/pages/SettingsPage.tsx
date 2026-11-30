@@ -94,7 +94,7 @@ export default function SettingsPage() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-4">
-      <PageTitle title="الإعدادات" subtitle="تُحفظ جميع بياناتك على هذا الجهاز فقط" />
+      <PageTitle title="الإعدادات" subtitle="تحكّم بتجربة الدراسة والصوت والبيانات والخصوصية." />
 
       <section className="card space-y-4">
         <h2 className="font-bold">المؤقت والهدف</h2>
@@ -215,6 +215,16 @@ export default function SettingsPage() {
             ))}
           </div>
         </form>
+      </section>
+
+      <section className="card space-y-3">
+        <h2 className="font-bold">الخصوصية ومعالجة البيانات</h2>
+        <p className="text-sm leading-7 text-muted">
+          تُحفظ بيانات الدراسة الأساسية وملفات الكتب محلياً على جهازك، ولا توجد حالياً مزامنة سحابية أو حسابات مستخدمين. لكن عند إرسال سؤال أو ملف أو صورة إلى دليل، تُرسل المواد التي اخترت مشاركتها إلى خادم الخدمة ومزوّد الذكاء الاصطناعي لمعالجة الطلب وإنتاج الرد؛ لذلك لا يصح اعتبار محادثات دليل محلية بالكامل.
+        </p>
+        <p className="text-xs leading-6 text-muted">
+          لا ترفع كلمات مرور أو معلومات شخصية حساسة أو بيانات مرضى حقيقية. حذف بيانات التطبيق من الجهاز لا يعني حذف أي نسخة قد تكون خضعت لمعالجة لدى مزوّد الخدمة؛ راجع سياسة الخصوصية المعتمدة للخدمة قبل مشاركة محتوى حساس.
+        </p>
       </section>
 
       <section className="card space-y-3">
