@@ -9,6 +9,7 @@ beforeEach(async () => {
   useChat.setState({
     messages: [],
     extraUsagePending: false,
+    extraUsageToken: null,
     loading: false,
     error: null,
     attachment: null,
@@ -80,6 +81,42 @@ describe('chat extra-usage consent', () => {
 
     expect(useChat.getState().messages).toEqual([]);
     getSpy.mockRestore();
+  });
+
+  it('sends only the server-issued token after explicit extra-usage consent', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ reply: 'تم الرد' }), {
+      status: 200,
+      headers: { 'content-type': 'application/json' },
+    }));
+    vi.stubGlobal('fetch', fetchMock);
+    useChat.setState({
+      messages: [{ role: 'user', content: 'أكمل الشرح' }],
+      extraUsagePending: true,
+      extraUsageToken: 'signed-server-token',
+      useProfile: false,
+    });
+
+    await useChat.getState().continueWithExtraUsage();
+
+    const body = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body));
+    expect(body.extraUsageConsentToken).toBe('signed-server-token');
+    expect(body.extraUsageConsent).toBeUndefined();
+    expect(useChat.getState().extraUsageToken).toBeNull();
+  });
+
+  it('does not start extra usage without a server-issued consent token', async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    useChat.setState({
+      messages: [{ role: 'user', content: 'أكمل الشرح' }],
+      extraUsagePending: true,
+      extraUsageToken: null,
+    });
+
+    await useChat.getState().continueWithExtraUsage();
+
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(useChat.getState().loading).toBe(false);
   });
 
   it('does nothing when there is no pending consent request', () => {
