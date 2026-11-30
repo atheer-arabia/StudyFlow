@@ -53,6 +53,7 @@ export default function UniversityGuide() {
     public: seed.records.filter((item) => item.institutionType === 'public_university').length,
     private: seed.records.filter((item) => item.institutionType === 'private_university').length,
     institutes: seed.records.filter((item) => item.institutionType === 'higher_institute').length,
+    technical: seed.records.filter((item) => item.institutionType === 'technical_institute').length,
     colleges: seed.records.filter((item) => item.institutionType === 'specialized_college').length,
   }), []);
 
@@ -71,10 +72,11 @@ export default function UniversityGuide() {
             <p className="mt-2 text-sm leading-7 text-muted">ابحث عن مؤسسة تعليم عالٍ حسب الاسم أو المحافظة، ثم انتقل لاحقاً إلى الاختصاصات وشروط القبول والمفاضلات الموثقة.</p>
           </div>
         </div>
-        <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-5">
           <div className="rounded-2xl border border-line/70 bg-card/70 p-3 text-center"><strong className="block text-2xl">{counts.public}</strong><span className="text-[11px] text-muted">حكومية</span></div>
           <div className="rounded-2xl border border-line/70 bg-card/70 p-3 text-center"><strong className="block text-2xl">{counts.private}</strong><span className="text-[11px] text-muted">خاصة</span></div>
           <div className="rounded-2xl border border-line/70 bg-card/70 p-3 text-center"><strong className="block text-2xl">{counts.institutes}</strong><span className="text-[11px] text-muted">معاهد عليا</span></div>
+          <div className="rounded-2xl border border-line/70 bg-card/70 p-3 text-center"><strong className="block text-2xl">{counts.technical}</strong><span className="text-[11px] text-muted">معاهد تقانية</span></div>
           <div className="rounded-2xl border border-line/70 bg-card/70 p-3 text-center"><strong className="block text-2xl">{counts.colleges}</strong><span className="text-[11px] text-muted">كليات متخصصة</span></div>
         </div>
       </section>
