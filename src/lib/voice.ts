@@ -65,7 +65,7 @@ function chooseVoice(gender: VoiceGender = 'any'): SpeechSynthesisVoice | undefi
   const voices = availableArabicVoices();
   if (!voices.length) return undefined;
   const genderHint = gender === 'female' ? /female|woman|zira|laila|hoda|ar.?female|أنثى|ليلى|هند/i
-    : gender === 'male' ? /male|man|david|hamdan|ar.?male|ذكر|عمر/i : null;
+    : gender === 'male' ? /\bmale\b|\bman\b|david|hamdan|ar.?male|ذكر|عمر/i : null;
   const candidates = genderHint ? voices.filter(v => genderHint.test(v.name)) : voices;
   const pool = candidates.length ? candidates : voices;
   // Prefer installed neural/premium voices where the platform exposes that metadata.
@@ -76,6 +76,21 @@ function chooseVoice(gender: VoiceGender = 'any'): SpeechSynthesisVoice | undefi
       (/ar-SA|ar-AE|ar-EG/i.test(v.lang) ? 1 : 0);
     return score(b) - score(a);
   })[0];
+}
+async function chooseNativeVoice(gender: VoiceGender): Promise<number | undefined> {
+  if (gender === 'any') return undefined;
+  try {
+    const { voices } = await TextToSpeech.getSupportedVoices();
+    const arabic = voices.map((voice, index) => ({ voice, index }))
+      .filter(({ voice }) => voice.lang?.toLowerCase().startsWith('ar'));
+    const hint = gender === 'female'
+      ? /female|woman|zira|laila|hoda|ar.?female|أنثى|ليلى|هند/i
+      : /\bmale\b|\bman\b|david|hamdan|ar.?male|ذكر|عمر/i;
+    return arabic.find(({ voice }) => hint.test(`${voice.name} ${voice.voiceURI}`))?.index;
+  } catch {
+    // Some Android TTS engines do not expose their installed voice catalogue.
+    return undefined;
+  }
 }
 function sentenceChunks(text: string): string[] {
   // Preserve the complete answer while splitting at natural Arabic phrase boundaries.
@@ -119,18 +134,22 @@ export function speak(text: string, cb: { onEnd?: () => void; onError?: (msg: st
   if (!chunks.length) { cb.onEnd?.(); return; }
   const style = options.style ?? 'soft';
   const id = ++playbackId;
-  const baseRate = style === 'energetic' ? 1.02 : style === 'strong' ? 0.96 : 0.92;
+  // Keep Arabic speech clear and conversational: the previous soft preset was
+  // noticeably slow on common Android TTS engines.
+  const baseRate = style === 'energetic' ? 1.04 : style === 'strong' ? 1 : 0.98;
   const rate = Math.min(1.5, Math.max(0.75, baseRate * (options.rate ?? 1)));
-  const pitch = style === 'energetic' ? 1.04 : style === 'strong' ? 0.98 : 1.02;
+  // When the installed engine does not expose gender-labelled voices, pitch provides a subtle fallback distinction; it is not a substitute for a genuinely different voice model.
+  const pitch = options.gender === 'female' ? (style === 'energetic' ? 1.1 : 1.05) : options.gender === 'male' ? (style === 'energetic' ? 0.98 : 0.93) : (style === 'energetic' ? 1.02 : 0.98);
 
   const speakWithDeviceVoice = () => {
     if (id !== playbackId) return;
     if (isNative()) {
       void (async () => {
         try {
+          const nativeVoice = await chooseNativeVoice(options.gender ?? 'any');
           for (let i = 0; i < chunks.length; i++) {
             if (id !== playbackId) return;
-            await TextToSpeech.speak({ text: cleanForSpeech(chunks[i]), lang: 'ar-SA', rate, pitch, volume: style === 'soft' ? 0.9 : 1 });
+            await TextToSpeech.speak({ text: cleanForSpeech(chunks[i]), lang: 'ar-SA', rate, pitch, volume: 1, ...(nativeVoice !== undefined ? { voice: nativeVoice } : {}) });
             if (id !== playbackId) return;
             if (i < chunks.length - 1) await new Promise(resolve => setTimeout(resolve, pauseAfter(chunks[i])));
           }
@@ -156,7 +175,7 @@ export function speak(text: string, cb: { onEnd?: () => void; onError?: (msg: st
       if (voice) utterance.voice = voice;
       utterance.rate = rate;
       utterance.pitch = pitch;
-      utterance.volume = style === 'soft' ? 0.9 : 1;
+      utterance.volume = 1;
       utterance.onend = () => {
         if (id !== playbackId) return;
         if (index < chunks.length) window.setTimeout(next, pauseAfter(chunk));

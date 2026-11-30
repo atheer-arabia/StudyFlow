@@ -1,4 +1,4 @@
-import { speak } from './voice';
+import { speak, type VoiceOptions } from './voice';
 
 let ctx: AudioContext | null = null;
 
@@ -22,8 +22,8 @@ export function primeAudio(): void {
 }
 
 /** تنبيه منطوق بدلاً من النغمات الإلكترونية. */
-export function beep(): void {
-  speak('تنبيه.');
+export function beep(options?: VoiceOptions): void {
+  speak('تنبيه.', {}, options);
 }
 
 export type SoundKind = 'classic' | 'bell' | 'chime' | 'marimba' | 'digital' | 'zen' | 'harp';
@@ -74,6 +74,6 @@ export function soundLabel(kind: SoundKind | undefined): string {
 }
 
 /** يعلن التنبيه بصوت بشري بدلاً من النغمة الاصطناعية القديمة. */
-export function playSound(_kind: SoundKind | undefined): void {
-  speak('حان وقت الدراسة.');
+export function playSound(_kind: SoundKind | undefined, options?: VoiceOptions): void {
+  speak('حان وقت الدراسة.', {}, options);
 }

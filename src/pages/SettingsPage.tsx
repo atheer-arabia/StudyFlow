@@ -114,14 +114,14 @@ export default function SettingsPage() {
           />
         </label>
         <div className="space-y-3 rounded-xl border border-line/70 bg-base/40 p-3">
-            <p className="text-sm font-semibold">الصوت البشري للتنبيهات وقراءة المساعد</p>
+            <p className="text-sm font-semibold">أصوات مسار ودليل</p>
             <div className="grid grid-cols-2 gap-2">
               <label className="space-y-1 text-xs text-muted">
                 <span>نوع الصوت</span>
                 <select className="input" value={settings.voiceGender ?? 'any'} onChange={(e) => void update({ voiceGender: e.target.value as VoiceGender })}>
-                  <option value="any">تلقائي</option>
-                  <option value="female">أنثى</option>
-                  <option value="male">ذكر</option>
+                  <option value="any">تلقائي حسب الجهاز</option>
+                  <option value="female">نسائي هادئ وفخم</option>
+                  <option value="male">رجالي هادئ وفخم</option>
                 </select>
               </label>
               <label className="space-y-1 text-xs text-muted">
@@ -144,7 +144,7 @@ export default function SettingsPage() {
             <button type="button" className="btn btn-ghost w-full" onClick={() => speak('مرحباً! هذا اختبار للصوت البشري في منصة مسار.', {}, { gender: settings.voiceGender ?? 'any', style: settings.voiceStyle ?? 'soft', rate: settings.voiceRate ?? 1 })}>
               <Volume2 size={16} /> تجربة الصوت المختار
             </button>
-            <p className="text-[11px] leading-relaxed text-muted">تختلف الأصوات المتاحة حسب الجهاز والمتصفح. قد لا يتوفر صوت عربي ذكر أو أنثى على كل جهاز؛ عندها يُستخدم أقرب صوت عربي متاح.</p>
+            <p className="text-[11px] leading-relaxed text-muted">يختار مسار صوتاً عربياً من الأصوات المثبتة على جهازك عند توفر بيانات تحدد نوعه. إذا لم يوفّر محرّك الجهاز صوتاً مناسباً، فقد يستخدم الصوت العربي الافتراضي؛ لذلك قد تختلف النتيجة بين الأجهزة.</p>
         </div>
         <div className="flex items-center justify-between gap-3 text-sm">
           <span>المظهر</span>
