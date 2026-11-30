@@ -44,8 +44,8 @@ export default function Bac() {
   const attempts = useApp((s) => s.attempts);
   const setBranch = useApp((s) => s.setBranch);
 
-  const [view, setView] = useState<Branch>(settings.branch);
-  const [grade, setGrade] = useState<Grade>(settings.grade);
+  const [view, setView] = useState<Branch>(settings.branch ?? 'literary');
+  const [grade, setGrade] = useState<Grade>(settings.grade ?? 12);
 
   const list = useMemo(() => branchSubjects(subjects, view), [subjects, view]);
   const missing = useMemo(() => missingBranchSubjects(subjects, view), [subjects, view]);
