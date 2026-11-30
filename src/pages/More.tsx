@@ -24,6 +24,13 @@ const GROUPS: { title: string; description: string; items: Item[] }[] = [
     ],
   },
   {
+    title: 'أدوات الدراسة الذكية',
+    description: 'استمع إلى الدروس والكتب بصوت عربي أثناء المراجعة.',
+    items: [
+      { href: '#/listen-lessons', label: 'الاستماع إلى الدروس', Icon: AudioLines, tone: 'teal' },
+    ],
+  },
+  {
     title: 'طلاب الجامعة',
     description: 'مساحة مستقلة للمقررات والمحاضرات والتكليفات والامتحانات والمسار المهني.',
     items: [
