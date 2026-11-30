@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AudioLines, BookOpen, CheckCircle2, Mic, MicOff, RotateCcw, Volume2 } from 'lucide-react';
 import { PageTitle } from '../components/ui';
+import { useApp } from '../store';
 import { canListen, canSpeak, listen, prepareVoice, speak, stopSpeaking } from '../lib/voice';
 
 type LetterLesson = {
@@ -59,6 +60,9 @@ function normalizeArabic(value: string): string {
 }
 
 export default function PronunciationCoach() {
+  const voiceGender = useApp(s => s.settings.voiceGender) ?? 'any';
+  const voiceStyle = useApp(s => s.settings.voiceStyle) ?? 'soft';
+  const voiceRate = useApp(s => s.settings.voiceRate) ?? 1;
   const [selectedGroup, setSelectedGroup] = useState('الكل');
   const [selectedLetter, setSelectedLetter] = useState('ع');
   const [listening, setListening] = useState(false);
@@ -87,7 +91,7 @@ export default function PronunciationCoach() {
     setFeedback('');
     speak(lesson.practice, {
       onError: message => setError(message),
-    }, { rate: 1, style: 'soft' });
+    }, { gender: voiceGender, rate: voiceRate, style: voiceStyle });
   };
 
   const startPractice = async () => {
