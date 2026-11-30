@@ -1,3 +1,4 @@
+import { useMemo, useState } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import {
   Award, BarChart3, BookOpen, Bot, Calculator, CalendarClock, CalendarCheck, GraduationCap, AudioLines,
@@ -93,10 +94,25 @@ const GROUPS: { title: string; description: string; items: Item[] }[] = [
 ];
 
 export default function More() {
+  const [query, setQuery] = useState('');
+  const filteredGroups = useMemo(() => {
+    const term = query.trim().toLocaleLowerCase('ar');
+    if (!term) return GROUPS;
+    return GROUPS.map((group) => ({
+      ...group,
+      items: group.items.filter((item) => (item.label + ' ' + group.description).toLocaleLowerCase('ar').includes(term)),
+    })).filter((group) => group.items.length > 0 || group.title.toLocaleLowerCase('ar').includes(term));
+  }, [query]);
+
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <PageTitle title="كل الميزات" subtitle="جميع أدوات MASAR متاحة هنا، مرتبة حسب الاستخدام." />
-      {GROUPS.map((group) => (
+      <label className="card flex items-center gap-3 !p-3" aria-label="ابحث في الميزات">
+        <span className="text-muted" aria-hidden="true">⌕</span>
+        <input className="min-w-0 flex-1 border-0 bg-transparent text-sm outline-none focus:ring-0" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ابحث عن أداة أو ميزة..." />
+        {query && <button type="button" className="btn btn-ghost !min-h-9 !px-3 !py-1 text-xs" onClick={() => setQuery("")}>مسح</button>}
+      </label>
+      {filteredGroups.length === 0 ? <div className="card py-10 text-center text-sm text-muted">لا توجد ميزة مطابقة لعبارة البحث.</div> : filteredGroups.map((group) => (
         <section key={group.title} className="space-y-3">
           <div>
             <h2 className="font-bold">{group.title}</h2>
