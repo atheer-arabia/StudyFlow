@@ -119,9 +119,11 @@ export function speak(text: string, cb: { onEnd?: () => void; onError?: (msg: st
   if (!chunks.length) { cb.onEnd?.(); return; }
   const style = options.style ?? 'soft';
   const id = ++playbackId;
-  const baseRate = style === 'energetic' ? 1.02 : style === 'strong' ? 0.96 : 0.92;
+  // Keep Arabic speech clear and conversational: the previous soft preset was
+  // noticeably slow on common Android TTS engines.
+  const baseRate = style === 'energetic' ? 1.04 : style === 'strong' ? 1 : 0.98;
   const rate = Math.min(1.5, Math.max(0.75, baseRate * (options.rate ?? 1)));
-  const pitch = style === 'energetic' ? 1.04 : style === 'strong' ? 0.98 : 1.02;
+  const pitch = style === 'energetic' ? 1.02 : 0.98;
 
   const speakWithDeviceVoice = () => {
     if (id !== playbackId) return;
@@ -130,7 +132,7 @@ export function speak(text: string, cb: { onEnd?: () => void; onError?: (msg: st
         try {
           for (let i = 0; i < chunks.length; i++) {
             if (id !== playbackId) return;
-            await TextToSpeech.speak({ text: cleanForSpeech(chunks[i]), lang: 'ar-SA', rate, pitch, volume: style === 'soft' ? 0.9 : 1 });
+            await TextToSpeech.speak({ text: cleanForSpeech(chunks[i]), lang: 'ar-SA', rate, pitch, volume: 1 });
             if (id !== playbackId) return;
             if (i < chunks.length - 1) await new Promise(resolve => setTimeout(resolve, pauseAfter(chunks[i])));
           }
@@ -156,7 +158,7 @@ export function speak(text: string, cb: { onEnd?: () => void; onError?: (msg: st
       if (voice) utterance.voice = voice;
       utterance.rate = rate;
       utterance.pitch = pitch;
-      utterance.volume = style === 'soft' ? 0.9 : 1;
+      utterance.volume = 1;
       utterance.onend = () => {
         if (id !== playbackId) return;
         if (index < chunks.length) window.setTimeout(next, pauseAfter(chunk));
