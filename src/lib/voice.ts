@@ -77,7 +77,7 @@ function chooseVoice(gender: VoiceGender = 'any'): SpeechSynthesisVoice | undefi
     return score(b) - score(a);
   })[0];
 }
-async function chooseNativeVoice(gender: VoiceGender): Promise<number | undefined> {
+async async function chooseNativeVoice(gender: VoiceGender): Promise<number | undefined> {
   if (gender === 'any') return undefined;
   try {
     const { voices } = await TextToSpeech.getSupportedVoices();
