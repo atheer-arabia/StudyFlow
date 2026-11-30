@@ -9,7 +9,7 @@ import { toDateKey } from '../lib/utils';
 
 type NativeNotificationPermission = { granted: boolean };
 const NativeNotificationPermission = registerPlugin<{ checkNotificationsPermission(): Promise<NativeNotificationPermission>; requestNotificationsPermission(): Promise<NativeNotificationPermission>; }>('NotificationPermission');
-const NativeStudyAlarms = registerPlugin<{ scheduleDailyAlarms(options: { alarms: Alarm[] }): Promise<{ scheduled: number }>; cancelAllAlarms(): Promise<void>; checkExactAlarmPermission(): Promise<{ granted: boolean }>; requestExactAlarmPermission(): Promise<{ granted: boolean }>; }>('StudyAlarmScheduler');
+const NativeStudyAlarms = registerPlugin<{ scheduleDailyAlarms(options: { alarms: Alarm[] }): Promise<{ scheduled: number }>; cancelAllAlarms(): Promise<void>; checkExactAlarmPermission(): Promise<{ granted: boolean }>; requestExactAlarmPermission(): Promise<{ granted: boolean }>; scheduleTimerCompletion(options: { endAt: number; title: string; body: string }): Promise<void>; cancelTimerCompletion(): Promise<void>; }>('StudyAlarmScheduler');
 
 const SNOOZE_MS = 5 * 60_000;
 const MAX_ALARMS = 8;
@@ -177,11 +177,29 @@ export function AlarmRinger() {
   const voiceRate = useApp((s) => s.settings.voiceRate) ?? 1;
   const soundEnabled = useApp((s) => s.settings.sound);
   const updateSettings = useApp((s) => s.updateSettings);
+  const timerRunning = useApp((s) => s.timer.running);
+  const timerEndAt = useApp((s) => s.timer.endAt);
+  const timerMode = useApp((s) => s.timer.mode);
   const [ringing, setRinging] = useState<Alarm | null>(null);
   const alarmsRef = useRef(alarms);
   alarmsRef.current = alarms;
   const snoozeTimer = useRef<number | null>(null);
   const ringingRef = useRef<Alarm | null>(null);
+
+  // جدولة نهاية المؤقّت في Android حتى يصل إشعار النظام إذا كان التطبيق مغلقاً.
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    if (timerRunning && timerEndAt !== null && timerEndAt > Date.now()) {
+      const focus = timerMode === 'focus';
+      void NativeStudyAlarms.scheduleTimerCompletion({
+        endAt: timerEndAt,
+        title: focus ? 'انتهت جلسة التركيز' : 'انتهت الاستراحة',
+        body: focus ? 'أحسنت. حان وقت الاستراحة.' : 'انتهت الاستراحة. يمكنك بدء جلسة تركيز جديدة.',
+      }).catch(() => {});
+    } else {
+      void NativeStudyAlarms.cancelTimerCompletion().catch(() => {});
+    }
+  }, [timerRunning, timerEndAt, timerMode]);
 
   // جدولة المنبّهات داخل Android حتى تستمر بعد إغلاق الواجهة أو إعادة تشغيل الجهاز.
   useEffect(() => {
