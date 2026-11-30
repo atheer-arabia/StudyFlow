@@ -51,6 +51,8 @@ interface ChatState {
   loading: boolean;
   error: string | null;
   extraUsagePending: boolean;
+  /** موافقة قصيرة العمر موقّعة من الخادم، لا تُخزّن بعد إغلاق الطلب. */
+  extraUsageToken: string | null;
   continueWithExtraUsage: () => Promise<void>;
   cancelExtraUsage: () => void;
   send: (text: string) => Promise<void>;
@@ -72,6 +74,7 @@ export const useChat = create<ChatState>((set, get) => ({
   loading: false,
   error: null,
   extraUsagePending: false,
+  extraUsageToken: null,
 
   setAttachment: (attachment) => set({ attachment }),
 
@@ -98,7 +101,7 @@ export const useChat = create<ChatState>((set, get) => ({
     if (!content || get().loading) return;
     const requestGeneration = ++chatRequestGeneration;
     const messages = [...get().messages, { role: 'user' as const, content }];
-    set({ messages, loading: true, error: null, extraUsagePending: false });
+    set({ messages, loading: true, error: null, extraUsagePending: false, extraUsageToken: null });
     // Save the unanswered prompt locally before any network request; retry survives app closure.
     await db.chatLogs.put({ key: 'main', messages: messages.slice(-40), at: Date.now() }).catch(() => undefined);
     if (requestGeneration !== chatRequestGeneration) return;
@@ -112,10 +115,14 @@ export const useChat = create<ChatState>((set, get) => ({
         ...(get().attachment ? { attachment: { name: get().attachment!.name, text: get().attachment!.text, ...(get().attachment!.imageDataUrl ? { imageDataUrl: get().attachment!.imageDataUrl } : {}) } } : {}),
       });
       if (requestGeneration !== chatRequestGeneration) return;
-      const data = (await res.json().catch(() => ({}))) as { reply?: string; error?: string; code?: string };
+      const data = (await res.json().catch(() => ({}))) as { reply?: string; error?: string; code?: string; consentToken?: string };
       if (requestGeneration !== chatRequestGeneration) return;
       if (res.status === 402 && data.code === 'extra_usage_consent_required') {
-        set({ loading: false, extraUsagePending: true, error: null });
+        if (typeof data.consentToken !== 'string' || !data.consentToken) {
+          set({ loading: false, extraUsagePending: false, extraUsageToken: null, error: 'تعذّر إنشاء موافقة آمنة للاستخدام الإضافي. أعد المحاولة لاحقاً.' });
+          return;
+        }
+        set({ loading: false, extraUsagePending: true, extraUsageToken: data.consentToken, error: null });
         return;
       }
       if (!res.ok || !data.reply) {
@@ -123,7 +130,7 @@ export const useChat = create<ChatState>((set, get) => ({
         return;
       }
       const done = [...get().messages, { role: 'assistant' as const, content: data.reply }];
-      set({ loading: false, messages: done, extraUsagePending: false });
+      set({ loading: false, messages: done, extraUsagePending: false, extraUsageToken: null });
       void db.chatLogs.put({ key: 'main', messages: done.slice(-40), at: Date.now() }).catch(() => undefined);
     } catch (cause) {
       if (requestGeneration !== chatRequestGeneration) return;
@@ -144,13 +151,13 @@ export const useChat = create<ChatState>((set, get) => ({
 
   continueWithExtraUsage: async () => {
     const current = get();
-    if (!current.extraUsagePending || current.loading || current.messages.length === 0) return;
+    if (!current.extraUsagePending || !current.extraUsageToken || current.loading || current.messages.length === 0) return;
     const requestGeneration = ++chatRequestGeneration;
-    set({ loading: true, error: null, extraUsagePending: false });
+    set({ loading: true, error: null, extraUsagePending: false, extraUsageToken: null });
     try {
       const res = await postChat({
         messages: current.messages.slice(-12),
-        extraUsageConsent: true,
+        extraUsageConsentToken: current.extraUsageToken,
         ...(current.webSearchEnabled ? { webSearch: true } : {}),
         ...(current.subject ? { subject: current.subject } : {}),
         ...(current.style !== 'normal' ? { style: current.style } : {}),
@@ -161,7 +168,7 @@ export const useChat = create<ChatState>((set, get) => ({
       const data = (await res.json().catch(() => ({}))) as { reply?: string; error?: string };
       if (requestGeneration !== chatRequestGeneration) return;
       if (!res.ok || !data.reply) {
-        set({ loading: false, error: data.error ?? 'تعذّر تفعيل الاستخدام الإضافي حالياً.' });
+        set({ loading: false, error: data.error ?? 'تعذّر تفعيل الاستخدام الإضافي حالياً.', extraUsageToken: null });
         return;
       }
       const done = [...get().messages, { role: 'assistant' as const, content: data.reply }];
@@ -169,7 +176,7 @@ export const useChat = create<ChatState>((set, get) => ({
       void db.chatLogs.put({ key: 'main', messages: done.slice(-40), at: Date.now() }).catch(() => undefined);
     } catch {
       if (requestGeneration !== chatRequestGeneration) return;
-      set({ loading: false, error: 'تعذّر الاتصال بخدمة دليل. تحقّق من الاتصال أو أعد المحاولة.' });
+      set({ loading: false, error: 'تعذّر الاتصال بخدمة دليل. تحقّق من الاتصال أو أعد المحاولة.', extraUsageToken: null });
     }
   },
 
@@ -180,13 +187,13 @@ export const useChat = create<ChatState>((set, get) => ({
       ...current.messages,
       { role: 'assistant' as const, content: 'تم إلغاء هذا الطلب بناءً على اختيارك؛ لم يُستخدم الرصيد الإضافي. يمكنك إعادة طرح السؤال بعد تجدد الاستخدام المجاني.' },
     ];
-    set({ messages, extraUsagePending: false, error: null });
+    set({ messages, extraUsagePending: false, extraUsageToken: null, error: null });
     void db.chatLogs.put({ key: 'main', messages: messages.slice(-40), at: Date.now() }).catch(() => undefined);
   },
 
   clear: () => {
     chatRequestGeneration += 1;
-    set({ messages: [], attachment: null, error: null, loading: false, extraUsagePending: false });
+    set({ messages: [], attachment: null, error: null, loading: false, extraUsagePending: false, extraUsageToken: null });
     void db.chatLogs.delete('main').catch(() => undefined);
   },
 
