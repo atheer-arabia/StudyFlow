@@ -23,6 +23,7 @@ export const DEFAULT_SETTINGS: Settings = {
   voiceStyle: 'soft',
   branch: null,
   grade: null,
+  profileConfirmed: false,
   reviewIntervals: [1, 3, 7, 14, 30],
   targetPct: 90,
 };
