@@ -39,7 +39,7 @@ export default function PdfReader({ file, title, onClose }: { file: Blob; title:
         pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
         const bytes = new Uint8Array(await file.arrayBuffer());
         const task = pdfjs.getDocument({ data: bytes, useSystemFonts: true, isEvalSupported: false });
-        const pdf = await task.promise as PdfDocument;
+        const pdf = await task.promise as unknown as PdfDocument;
         if (cancelled) {
           await pdf.destroy();
           return;
