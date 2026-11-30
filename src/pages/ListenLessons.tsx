@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, Pause, Play, SkipBack, SkipForward, Square, Volume2 } from 'lucide-react';
+import { BookOpen, Play, SkipBack, SkipForward, Square, Volume2 } from 'lucide-react';
 import { PageTitle } from '../components/ui';
 import { db } from '../db';
 import { speak, stopSpeaking } from '../lib/voice';
@@ -123,6 +123,7 @@ export default function ListenLessons() {
       setPlaying(false);
       return;
     }
+    stopSpeaking();
     activeRef.current = true;
     indexRef.current = target;
     setIndex(target);
@@ -174,7 +175,7 @@ export default function ListenLessons() {
 
       {chunks.length > 0 && (
         <section className="card space-y-4">
-          <div className="flex items-center justify-between gap-3"><div><h2 className="font-bold">{selectedBook?.title}</h2><p className="text-xs text-muted">المقطع {index + 1} من {chunks.length}</p></div><Volume2 className="text-accent" size={22} /></div>
+          <div className="flex items-center justify-between gap-3"><div><h2 className="font-bold">{selectedBook?.title ?? 'النص المجهز'}</h2><p className="text-xs text-muted">المقطع {index + 1} من {chunks.length}</p></div><Volume2 className="text-accent" size={22} /></div>
           <div className="h-2 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full bg-accent transition-all" style={{width:`${((index+1)/chunks.length)*100}%`}} /></div>
           <p className="rounded-xl border border-line bg-base/40 p-4 text-sm leading-8">{chunks[index]}</p>
           <div className="flex items-center gap-2">
@@ -185,10 +186,9 @@ export default function ListenLessons() {
           </div>
           <div className="grid grid-cols-4 gap-2">
             <button type="button" className="btn btn-secondary" aria-label="المقطع السابق" onClick={() => playFrom(Math.max(0,index-1))}><SkipBack size={17}/></button>
-            <button type="button" className="btn btn-primary col-span-2" onClick={() => playing ? stop() : playFrom(index)}>{playing ? <><Pause size={17}/> إيقاف</> : <><Play size={17}/> متابعة</>}</button>
+            <button type="button" className="btn btn-primary col-span-2" onClick={() => playing ? stop() : playFrom(index)}>{playing ? <><Square size={15}/> إيقاف المقطع</> : <><Play size={17}/> تشغيل المقطع</>}</button>
             <button type="button" className="btn btn-secondary" aria-label="المقطع التالي" onClick={() => playFrom(Math.min(chunks.length-1,index+1))}><SkipForward size={17}/></button>
           </div>
-          <button type="button" className="btn btn-ghost w-full" onClick={stop}><Square size={15}/> إيقاف القراءة</button>
         </section>
       )}
       {message && <p className="text-sm text-ok" role="status">{message}</p>}
