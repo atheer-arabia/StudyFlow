@@ -180,7 +180,7 @@ function consentSigningSecret(): string | undefined {
 }
 
 /** إصدار موافقة قصيرة العمر وموقّعة من الخادم؛ لا يمكن للعميل اختلاقها بمجرد إرسال boolean. */
-async function issueExtraUsageConsent(ip: string): Promise<string | null> {
+export async function issueExtraUsageConsent(ip: string): Promise<string | null> {
   const secret = consentSigningSecret();
   if (!secret) return null;
   try {
@@ -205,7 +205,7 @@ async function issueExtraUsageConsent(ip: string): Promise<string | null> {
 }
 
 /** التحقق من الموافقة واستهلاكها مرة واحدة عبر Redis المشترك في الإنتاج. */
-async function consumeExtraUsageConsent(token: string, ip: string): Promise<boolean | null> {
+export async function consumeExtraUsageConsent(token: string, ip: string): Promise<boolean | null> {
   if (token.length > 1200) return false;
   const [payloadPart, signaturePart, extra] = token.split('.');
   if (!payloadPart || !signaturePart || extra !== undefined) return false;
