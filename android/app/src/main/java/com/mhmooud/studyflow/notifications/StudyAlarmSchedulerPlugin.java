@@ -1,6 +1,11 @@
 package com.mhmooud.studyflow.notifications;
 
 import android.content.Context;
+import android.app.AlarmManager;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
+import android.provider.Settings;
 
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
@@ -14,6 +19,35 @@ import org.json.JSONObject;
 
 @CapacitorPlugin(name = "StudyAlarmScheduler")
 public class StudyAlarmSchedulerPlugin extends Plugin {
+    @PluginMethod
+    public void checkExactAlarmPermission(PluginCall call) {
+        boolean granted = true;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            AlarmManager manager = (AlarmManager) getContext().getSystemService(Context.ALARM_SERVICE);
+            granted = manager != null && manager.canScheduleExactAlarms();
+        }
+        JSObject result = new JSObject();
+        result.put("granted", granted);
+        call.resolve(result);
+    }
+
+    @PluginMethod
+    public void requestExactAlarmPermission(PluginCall call) {
+        boolean granted = true;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            AlarmManager manager = (AlarmManager) getContext().getSystemService(Context.ALARM_SERVICE);
+            granted = manager != null && manager.canScheduleExactAlarms();
+            if (!granted) {
+                Intent intent = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                    Uri.parse("package:" + getContext().getPackageName()));
+                getActivity().startActivity(intent);
+            }
+        }
+        JSObject result = new JSObject();
+        result.put("granted", granted);
+        call.resolve(result);
+    }
+
     @PluginMethod
     public void scheduleDailyAlarms(PluginCall call) {
         JSArray alarms = call.getArray("alarms", new JSArray());
