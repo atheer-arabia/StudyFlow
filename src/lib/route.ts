@@ -9,6 +9,7 @@ export const ROUTES = [
   'assistant',
   'youtube',
   'stats',
+  'mastery',
   'settings',
   'bac',
   'library',
