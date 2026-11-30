@@ -23,6 +23,14 @@ public class StudyAlarmSchedulerPlugin extends Plugin {
     private static final String TIMER_ALARM_ID = "__masar_timer_completion__";
 
     @PluginMethod
+    public void showTestNotification(PluginCall call) {
+        String title = call.getData().optString("title", "اختبار منبّه مسار");
+        String body = call.getData().optString("body", "تم إرسال إشعار تجريبي.");
+        StudyAlarmReceiver.showTestNotification(getContext(), title, body);
+        call.resolve();
+    }
+
+    @PluginMethod
     public void scheduleTimerCompletion(PluginCall call) {
         long endAt = call.getData().optLong("endAt", 0L);
         if (endAt <= System.currentTimeMillis()) {
