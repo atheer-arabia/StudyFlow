@@ -1,7 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
 import {
   Award, BarChart3, BookOpen, Bot, Calculator, CalendarClock, CalendarCheck, GraduationCap, AudioLines,
-  FileBarChart, GitBranch, Layers, ListChecks, Repeat, Info,
+  FileBarChart, FileText, GitBranch, Layers, ListChecks, Repeat, Info,
   Settings as SettingsIcon, Timer as TimerIcon, CircleHelp, Youtube,
 } from 'lucide-react';
 import { PageTitle } from '../components/ui';
@@ -18,15 +18,9 @@ const GROUPS: { title: string; description: string; items: Item[] }[] = [
   },
   {
     title: 'أدوات الدراسة الذكية',
-    description: 'حوّل صفحات الكتب إلى نصوص قابلة للتحرير والبحث.',
+    description: 'حوّل صفحات الكتب إلى نصوص قابلة للتحرير، واستمع إلى الدروس بصوت عربي.',
     items: [
       { href: '#/scanner', label: 'الماسح التعليمي الذكي', Icon: FileText, tone: 'blue' },
-    ],
-  },
-  {
-    title: 'أدوات الدراسة الذكية',
-    description: 'استمع إلى الدروس والكتب بصوت عربي أثناء المراجعة.',
-    items: [
       { href: '#/listen-lessons', label: 'الاستماع إلى الدروس', Icon: AudioLines, tone: 'teal' },
     ],
   },
@@ -42,6 +36,7 @@ const GROUPS: { title: string; description: string; items: Item[] }[] = [
     title: 'التعلم وتنظيم الدراسة',
     description: 'خطط دراستك، تابع المنهاج، وراجع دروسك.',
     items: [
+      { href: '#/plan', label: 'المخطط الدراسي التلقائي', Icon: CalendarClock, tone: 'cyan' },
       { href: '#/curriculum', label: 'خطة إنهاء المنهاج', Icon: CalendarCheck, tone: 'cyan' },
       { href: '#/library', label: 'مكتبة الكتب', Icon: BookOpen, tone: 'blue' },
       { href: '#/mindmap', label: 'الخرائط الذهنية التفاعلية', Icon: GitBranch, tone: 'violet' },
