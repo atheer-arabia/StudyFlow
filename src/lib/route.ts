@@ -25,6 +25,7 @@ export const ROUTES = [
   'help',
   'today',
   'university',
+  'university-guide',
   'medical',
   'pronunciation',
 ] as const;
