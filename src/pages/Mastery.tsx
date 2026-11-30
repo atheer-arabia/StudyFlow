@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { ArrowRight, BookOpenCheck, Brain, CalendarClock, CircleHelp, Sparkles, Target } from 'lucide-react';
 import { useApp } from '../store';
 import { Empty, PageTitle } from '../components/ui';
@@ -91,6 +91,6 @@ export default function Mastery() {
   );
 }
 
-function Metric({ label, value, icon }: { label: string; value: string | number; icon: React.ReactNode }) {
+function Metric({ label, value, icon }: { label: string; value: string | number; icon: ReactNode }) {
   return <div className="card !p-3"><div className="flex items-center gap-2 text-muted">{icon}<span className="text-xs">{label}</span></div><p className="mt-2 text-2xl font-extrabold">{value}</p></div>;
 }
