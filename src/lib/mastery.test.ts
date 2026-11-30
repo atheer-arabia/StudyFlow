@@ -26,12 +26,32 @@ const cards: Flashcard[] = [
 ];
 
 describe('buildMasteryOverview', () => {
-  it('identifies a weak topic only after enough attempts and counts due cards', () => {
+  it('identifies a weak topic using distinct questions and counts due cards', () => {
     const result = buildMasteryOverview({ subjects, attempts, questions, lessons, cards, today: '2026-11-30' });
     expect(result.weakTopics).toHaveLength(1);
     expect(result.weakTopics[0]).toMatchObject({ unit: 'المعادلات', total: 3, accuracy: 33 });
     expect(result.cardsDue).toBe(1);
-    expect(result.subjects[0]).toMatchObject({ subjectId: 1, accuracy: 33, status: 'needs-review', lessonProgress: 50 });
+    expect(result.subjects[0]).toMatchObject({ subjectId: 1, accuracy: 33, questionsAnswered: 3, attempts: 3, status: 'needs-review', lessonProgress: 50 });
+  });
+
+  it('does not count repeated attempts at one question as three independent questions', () => {
+    const repeated: Attempt[] = [
+      { id: 1, questionId: 1, subjectId: 1, correct: false, at: 1, dateKey: '2026-11-30' },
+      { id: 2, questionId: 1, subjectId: 1, correct: false, at: 2, dateKey: '2026-11-30' },
+      { id: 3, questionId: 1, subjectId: 1, correct: false, at: 3, dateKey: '2026-11-30' },
+    ];
+    const result = buildMasteryOverview({ subjects: [subjects[0]], attempts: repeated, questions, lessons: [], cards: [], today: '2026-11-30' });
+    expect(result.weakTopics).toHaveLength(0);
+    expect(result.subjects[0]).toMatchObject({ attempts: 3, questionsAnswered: 1, accuracy: null, status: 'insufficient' });
+  });
+
+  it('uses the latest result for a repeated question', () => {
+    const repeated: Attempt[] = [
+      ...attempts,
+      { id: 4, questionId: 1, subjectId: 1, correct: true, at: 4, dateKey: '2026-11-30' },
+    ];
+    const result = buildMasteryOverview({ subjects: [subjects[0]], attempts: repeated, questions, lessons, cards: [], today: '2026-11-30' });
+    expect(result.subjects[0]).toMatchObject({ attempts: 4, questionsAnswered: 3, correct: 2, accuracy: 67 });
   });
 
   it('does not claim mastery when there is not enough quiz data', () => {
