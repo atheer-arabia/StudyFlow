@@ -10,6 +10,13 @@ type Item = { href: string; label: string; Icon: LucideIcon; tone: string };
 
 const GROUPS: { title: string; description: string; items: Item[] }[] = [
   {
+    title: 'الإرشاد الجامعي',
+    description: 'اكتشف الجامعات والمعاهد السورية وابحث عن دليل القبول والتخصصات.',
+    items: [
+      { href: '#/university-guide', label: 'المرشد الجامعي السوري', Icon: GraduationCap, tone: 'blue' },
+    ],
+  },
+  {
     title: 'طلاب الجامعة',
     description: 'مساحة مستقلة للمقررات والمحاضرات والتكليفات والامتحانات والمسار المهني.',
     items: [
