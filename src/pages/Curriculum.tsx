@@ -7,7 +7,7 @@ import { BRANCHES } from '../lib/bac';
 export default function Curriculum() {
   const lessons = useApp((s) => s.lessons);
   const subjects = useApp((s) => s.subjects);
-  const branch = useApp((s) => s.settings.branch) ?? 'literary';
+  const branch = useApp((s) => s.settings.branch);
   const addLessons = useApp((s) => s.addLessons);
   const toggleLesson = useApp((s) => s.toggleLesson);
   const removeLesson = useApp((s) => s.removeLesson);
@@ -22,6 +22,7 @@ export default function Curriculum() {
 
   // مواد الفرع أولاً ثم بقية المواد التي لها دروس
   const order = useMemo(() => {
+    if (!branch) return [...subjects].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
     const names = BRANCHES[branch].subjects;
     return [...subjects].sort((a, b) => {
       const ia = names.indexOf(a.name);
