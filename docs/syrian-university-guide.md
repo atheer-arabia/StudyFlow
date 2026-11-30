@@ -21,7 +21,7 @@
 ### Institution
 - id
 - name
-- institutionType: public_university | private_university | higher_institute | technical_institute
+- institutionType: public_university | private_university | higher_institute | technical_institute | specialized_college
 - governorate
 - city
 - officialWebsite
@@ -116,7 +116,7 @@
 - عُثر على صفحة تعاميم وزارة التعليم العالي التي تعرض تعميم «قائمة بأسماء الجامعات الحكومية والخاصة والمعاهد العليا السورية المعترف بها من قبل الوزارة».
 - فُتح ملف PDF الأصلي المرفق من صفحة الوزارة، وهو من 3 صفحات ومختوم، ويحمل الرقم 110/س و، وتاريخ الموافقة 2025/02/11.
 - تمت معاينة الصفحات الثلاث بصريًا: تضم القائمة 11 جامعة حكومية، و39 جامعة خاصة، و9 معاهد عليا حكومية.
-- أُنشئ ملف seed يحوي 59 سجلًا منقولًا عن هذا التعميم: `src/data/syrian-university-guide.seed.json`.
+- أُنشئ ملف seed يحوي 59 سجلًا منقولًا عن هذا التعميم (11 حكومية، و38 خاصة، وكلية متخصصة واحدة، و9 معاهد عليا): `src/data/syrian-university-guide.seed.json`.
 - هذه لقطة رسمية تاريخية بتاريخ 2025/02/11 وليست تأكيدًا أن وضع كل مؤسسة أو فروعها واختصاصاتها ما زال دون تغيير في 2026. لذلك تحمل جميع السجلات `pending_current_reverification` ولا يجوز وصفها في الواجهة بأنها اعتماد حالي نهائي.
 - لا تُدرج المؤسسات الأجنبية المعترف بها ضمن الدليل السوري.
 
