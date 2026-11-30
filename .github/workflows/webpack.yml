@@ -18,6 +18,7 @@ on:
       - fix/masar-release-readiness
   pull_request:
     branches:
+      - feat/masar-full-redesign-preview
       - main
       - atheer-masar-brand-preview
       - fix/masar-dalil-reliability
