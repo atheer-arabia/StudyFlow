@@ -91,7 +91,7 @@ export default function Dashboard() {
             <div className="order-1 rounded-full bg-base/40 p-2 shadow-inner sm:order-2">
               <ProgressRing pct={pct} size={142} stroke={11} gradientId="ring-home">
                 <div>
-                  <div className="text-3xl font-black tabular-nums">{Math.round(Math.min(pct, 9.99) * 100)}%</div>
+                  <div className="text-3xl font-black tabular-nums">{Math.round(Math.min(pct, 1) * 100)}%</div>
                   <div className="mt-0.5 text-[11px] text-muted">من هدفك</div>
                 </div>
               </ProgressRing>
@@ -231,7 +231,7 @@ export default function Dashboard() {
           <ShieldCheck className="text-accent" />
           <div>
             <p className="font-bold">احفظ نسخة احتياطية</p>
-            <p className="text-sm text-muted">بياناتك على هذا الهاتف فقط. نزّل نسخة من الإعدادات لتحميها من الضياع.</p>
+            <p className="text-sm text-muted">بيانات الدراسة محفوظة محلياً على هذا الجهاز. نزّل نسخة من الإعدادات لحمايتها من الضياع.</p>
           </div>
         </a>
       )}
