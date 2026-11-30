@@ -77,6 +77,21 @@ function chooseVoice(gender: VoiceGender = 'any'): SpeechSynthesisVoice | undefi
     return score(b) - score(a);
   })[0];
 }
+async function chooseNativeVoice(gender: VoiceGender): Promise<number | undefined> {
+  if (gender === 'any') return undefined;
+  try {
+    const { voices } = await TextToSpeech.getSupportedVoices();
+    const arabic = voices.map((voice, index) => ({ voice, index }))
+      .filter(({ voice }) => voice.lang?.toLowerCase().startsWith('ar'));
+    const hint = gender === 'female'
+      ? /female|woman|zira|laila|hoda|ar.?female|أنثى|ليلى|هند/i
+      : /male|man|david|hamdan|ar.?male|ذكر|عمر/i;
+    return arabic.find(({ voice }) => hint.test(`${voice.name} ${voice.voiceURI}`))?.index;
+  } catch {
+    // Some Android TTS engines do not expose their installed voice catalogue.
+    return undefined;
+  }
+}
 function sentenceChunks(text: string): string[] {
   // Preserve the complete answer while splitting at natural Arabic phrase boundaries.
   const sentences = text
@@ -130,9 +145,9 @@ export function speak(text: string, cb: { onEnd?: () => void; onError?: (msg: st
     if (isNative()) {
       void (async () => {
         try {
-          for (let i = 0; i < chunks.length; i++) {
+          const nativeVoice = await chooseNativeVoice(options.gender ?? 'any');\n          for (let i = 0; i < chunks.length; i++) {
             if (id !== playbackId) return;
-            await TextToSpeech.speak({ text: cleanForSpeech(chunks[i]), lang: 'ar-SA', rate, pitch, volume: 1 });
+            await TextToSpeech.speak({ text: cleanForSpeech(chunks[i]), lang: 'ar-SA', rate, pitch, volume: 1, ...(nativeVoice !== undefined ? { voice: nativeVoice } : {}) });
             if (id !== playbackId) return;
             if (i < chunks.length - 1) await new Promise(resolve => setTimeout(resolve, pauseAfter(chunks[i])));
           }
