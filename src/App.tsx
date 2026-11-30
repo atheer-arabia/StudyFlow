@@ -411,8 +411,10 @@ export default function App() {
 
 function FirstRunSetup() {
   const setBranch = useApp((s) => s.setBranch);
-  const [branch, setBranchChoice] = useState<Branch | null>(null);
-  const [grade, setGradeChoice] = useState<Grade | null>(null);
+  const currentBranch = useApp((s) => s.settings.branch);
+  const currentGrade = useApp((s) => s.settings.grade);
+  const [branch, setBranchChoice] = useState<Branch | null>(currentBranch);
+  const [grade, setGradeChoice] = useState<Grade | null>(currentGrade);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
