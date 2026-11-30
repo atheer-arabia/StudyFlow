@@ -70,6 +70,15 @@ export interface Settings {
   /** نوع صوت التنبيه (الافتراضي: كلاسيكي) */
   /** منبهات الدراسة اليومية */
   alarms?: import('./lib/alarm').Alarm[];
+  /** حالة المؤقت المحفوظة لاستعادته بعد إغلاق التطبيق أو إعادة تشغيل الجهاز. */
+  timerSnapshot?: {
+    mode: 'focus' | 'short' | 'long';
+    running: boolean;
+    endAt: number | null;
+    remainingMs: number;
+    subjectId: number | null;
+    cycles: number;
+  };
   soundKind?: 'classic' | 'bell' | 'chime' | 'marimba' | 'digital' | 'zen' | 'harp';
   /** تفضيلات الصوت البشري */
   voiceGender?: 'any' | 'female' | 'male';
