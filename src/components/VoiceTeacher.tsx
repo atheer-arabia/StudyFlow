@@ -92,8 +92,8 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
     if (!activeRef.current) return;
     const chat = useChat.getState();
     if (chat.loading) {
-      setError('هناك رد سابق قيد المعالجة. انتظر لحظة ثم تحدث مجدداً.');
-      setPhase('idle');
+      setError('هناك رد سابق قيد المعالجة. انتظر لحظة ثم أعد الاستماع.');
+      setPhase('error');
       return;
     }
     setLastHeard(heard);
@@ -115,7 +115,11 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
       setPhase('error');
       return;
     }
-    if (speakerMutedRef.current) { setPhase('idle'); return; }
+    if (speakerMutedRef.current) {
+      if (micMutedRef.current) setPhase('paused');
+      else startListeningRef.current();
+      return;
+    }
     setPhase('speaking');
     speak(reply.content, {
       onEnd: () => { if (!activeRef.current) return; if (micMutedRef.current) setPhase('paused'); else startListeningRef.current(); },
@@ -191,6 +195,8 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
         if (micMutedRef.current) setPhase('paused');
         else startListeningRef.current();
       }
+    } else if (activeRef.current && !micMutedRef.current && phase !== 'speaking') {
+      startListeningRef.current();
     }
   };
 
@@ -320,7 +326,7 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
                     onError: message => { if (activeRef.current) { setError(message); setPhase('error'); } },
                   }, { gender: settings.voiceGender ?? 'any', style: settings.voiceStyle ?? 'soft', rate: settings.voiceRate ?? 1 });
                 }}>الموافقة والمتابعة</button>
-                <button type="button" className="rounded-lg border border-white/15 px-3 py-2 text-xs font-bold text-white" onClick={() => { cancelExtraUsage(); setError('تم إيقاف الطلب دون استخدام الرصيد الإضافي.'); setPhase('idle'); }}>إلغاء</button>
+                <button type="button" className="rounded-lg border border-white/15 px-3 py-2 text-xs font-bold text-white" onClick={() => { cancelExtraUsage(); setError(null); startListeningRef.current(); }}>إلغاء</button>
               </div>
             </div>
           )}
