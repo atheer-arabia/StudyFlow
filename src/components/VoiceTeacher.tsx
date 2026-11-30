@@ -102,7 +102,7 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
     if (speakerMutedRef.current) { setPhase('idle'); return; }
     setPhase('speaking');
     speak(reply.content, {
-      onEnd: () => { if (activeRef.current && !micMutedRef.current) startListeningRef.current(); },
+      onEnd: () => { if (!activeRef.current) return; if (micMutedRef.current) setPhase('paused'); else startListeningRef.current(); },
       onError: message => { if (activeRef.current) { setError(message); setPhase('error'); } },
     }, { gender: settings.voiceGender ?? 'any', style: settings.voiceStyle ?? 'soft' });
   };
@@ -171,7 +171,10 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
     setSpeakerMuted(next);
     if (next) {
       stopSpeaking();
-      if (activeRef.current && !micMutedRef.current) startListeningRef.current();
+      if (activeRef.current) {
+        if (micMutedRef.current) setPhase('paused');
+        else startListeningRef.current();
+      }
     }
   };
 
