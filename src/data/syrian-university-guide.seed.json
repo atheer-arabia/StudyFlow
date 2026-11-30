@@ -18,13 +18,14 @@
     {
       "id": "mohe-admission-2026-2027-literary",
       "title": "إعلان رقم 4: الحدود الدنيا والشروط المطلوبة لمفاضلة الفرع الأدبي للشهادة الثانوية السورية لعام 2026",
-      "publisher": "وزارة التعليم العالي والبحث العلمي السورية (official Telegram announcement; PDF mirrored on uni.sy)",
-      "url": "https://uni.sy/uploads/pdf/2027/uni.sy-ad4.pdf",
-      "ministryAnnouncement": "https://t.me/s/SyMOHEASR/13286",
+      "publisher": "وزارة التعليم العالي والبحث العلمي السورية (official Telegram announcement; official ministry PDF URL; mirrored copy visually inspected)",
+      "url": "https://mohe.gov.sy/img/uploads1/news_pdf_20260930160200_651_0.pdf",
+      "ministryAnnouncement": "https://t.me/s/SyMOHEASR/13291",
       "ministryPortal": "https://mohe.gov.sy/ar/media-center/details/651",
       "date": "2026-09-30",
       "reliability": "official-announcement-with-secondary-pdf-host",
-      "note": "8-page PDF; extracted text inspected. Individual threshold rows still require structured extraction and validation before entering calculator data."
+      "note": "8-page announcement. The ministry Telegram post lists the attachment as 1.2 MB. The ministry-hosted PDF URL returned HTTP 502 during retrieval; the mirror copy was visually inspected page by page. Threshold rows still require structured transcription and validation before calculator use.",
+      "mirrorUrl": "https://uni.sy/uploads/pdf/2027/uni.sy-ad4.pdf"
     },
     {
       "id": "mohe-admission-2026-2027-private",
