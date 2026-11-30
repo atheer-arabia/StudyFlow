@@ -2,6 +2,7 @@ package com.mhmooud.studyflow.notifications;
 
 import android.content.Context;
 import android.app.AlarmManager;
+import android.app.PendingIntent;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
