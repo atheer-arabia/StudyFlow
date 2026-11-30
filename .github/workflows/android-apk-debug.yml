@@ -109,4 +109,4 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-# Trigger-only metadata touch; no build behavior changed.
+# Manual release-candidate build trigger for the current preview branch.
