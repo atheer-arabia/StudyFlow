@@ -1,6 +1,9 @@
 import { useRef, useState, type ChangeEvent } from 'react';
 import { Camera, Clipboard, FileImage, FileText, LoaderCircle, ScanLine, Trash2 } from 'lucide-react';
 import { PageTitle } from '../components/ui';
+import { requestQuiz, useChat } from '../lib/chatStore';
+import { useApp } from '../store';
+import type { CardCategory } from '../db';
 
 type ScanStatus = 'idle' | 'loading' | 'done' | 'error';
 type OcrLogger = { status?: string; progress?: number };
@@ -24,6 +27,10 @@ export default function EducationalScanner() {
   const [text, setText] = useState('');
   const [fileName, setFileName] = useState('');
   const [error, setError] = useState('');
+  const [actionBusy, setActionBusy] = useState(false);
+  const [actionNotice, setActionNotice] = useState('');
+  const addCard = useApp((state) => state.addCard);
+  const subjects = useApp((state) => state.subjects);
 
   const reset = () => {
     setStatus('idle');
@@ -144,6 +151,61 @@ export default function EducationalScanner() {
     inputRef.current.click();
   };
 
+
+  const sendToTutor = () => {
+    const source = text.trim();
+    if (!source) return;
+    const chat = useChat.getState();
+    chat.setAttachment({ name: fileName || 'نص ممسوح ضوئياً', text: source, truncated: false });
+    chat.setStyle('problem_solver');
+    try {
+      localStorage.setItem('masar-assistant-prefill',
+        'حلّل المسألة أو السؤال التالي. حدّد المطلوب والمعطيات، ثم اشرح الحل خطوة بخطوة واذكر القانون وسبب استخدامه. لا تخمّن أي معلومة غير واضحة في النص المستخرج.\\n\\n' + source);
+      window.location.hash = '#/assistant?from=scanner';
+    } catch {
+      setError('تعذّر تمرير النص تلقائياً. انسخه ثم افتح دليل والصقه في المحادثة.');
+    }
+  };
+
+  const createCardsFromScan = async () => {
+    const source = text.trim();
+    if (!source || actionBusy) return;
+    setActionBusy(true);
+    setError('');
+    setActionNotice('');
+    try {
+      const chat = useChat.getState();
+      const subject = subjects.find((item) => item.name === chat.subject);
+      const raw = await requestQuiz({
+        topic: 'أنشئ بطاقات مراجعة دقيقة من النص الممسوح فقط، مع التركيز على التعاريف والقوانين والأفكار الأساسية.',
+        count: 8,
+        ...(subject ? { subject: subject.name } : {}),
+        mode: 'cards',
+        source: { name: fileName || 'نص ممسوح ضوئياً', text: source },
+      });
+      const cleaned = raw.replace(/^\\uFEFF/, '').replace(/^\\s*`{3}(?:json)?\\s*/i, '').replace(/\\s*`{3}\\s*$/, '').trim();
+      const parsed: unknown = JSON.parse(cleaned);
+      if (!Array.isArray(parsed)) throw new Error('لم يُرجع دليل قائمة بطاقات صالحة.');
+      const allowed: CardCategory[] = ['definition', 'date', 'term', 'rule'];
+      const valid = parsed.slice(0, 8).filter((item): item is { front: string; back: string; category?: string } =>
+        !!item && typeof item === 'object' &&
+        typeof (item as { front?: unknown }).front === 'string' &&
+        typeof (item as { back?: unknown }).back === 'string' &&
+        !!(item as { front: string }).front.trim() &&
+        !!(item as { back: string }).back.trim());
+      if (!valid.length) throw new Error('لم أجد بطاقات مكتملة في النص. جرّب صورة أوضح أو نصاً أطول.');
+      for (const item of valid) {
+        const category = allowed.includes(item.category as CardCategory) ? item.category as CardCategory : 'definition';
+        await addCard({ subjectId: subject?.id ?? null, category, front: item.front.trim(), back: item.back.trim() });
+      }
+      setActionNotice(`أُضيفت ${valid.length} بطاقات إلى مراجعاتك. افتح البطاقات التعليمية لبدء المراجعة.`);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'تعذّر إنشاء البطاقات من النص.');
+    } finally {
+      setActionBusy(false);
+    }
+  };
+
   const copyText = async () => {
     try {
       await navigator.clipboard.writeText(text);
@@ -193,9 +255,11 @@ export default function EducationalScanner() {
           <textarea className="input min-h-64 w-full resize-y leading-7" value={text} onChange={(event) => setText(event.target.value)} placeholder="سيظهر النص المستخرج هنا…" />
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn btn-primary flex-1" onClick={() => void copyText()} disabled={!text.trim()}><Clipboard size={16} /> نسخ النص</button>
-            <button type="button" className="btn btn-secondary flex-1" onClick={() => { try { localStorage.setItem('masar-assistant-prefill', 'حلّل هذا النص المستخرج من صفحة تعليمية. صحّح أخطاء التعرف الضوئي الواضحة، ثم اشرح الأفكار الأساسية دون إضافة معلومات غير موجودة:\n\n' + text); window.location.hash = '#/assistant?from=scanner'; } catch { setError('تعذّر تمرير النص تلقائيًا. انسخه ثم افتح دليل والصقه في المحادثة.'); } }} disabled={!text.trim()}>متابعة مع دليل</button>
+            <button type="button" className="btn btn-secondary flex-1" onClick={sendToTutor} disabled={!text.trim()}>حلّل المسألة مع دليل</button>
+            <button type="button" className="btn btn-secondary flex-1" onClick={() => void createCardsFromScan()} disabled={!text.trim() || actionBusy}>{actionBusy ? 'جارٍ إنشاء البطاقات…' : 'حوّل النص إلى بطاقات'}</button>
             <button type="button" className="btn btn-secondary flex-1" onClick={() => { try { localStorage.setItem('masar-listen-prefill', text); window.location.hash = '#/listen-lessons'; } catch { setError('تعذّر تمرير النص تلقائيًا. انسخه والصقه في صفحة الاستماع.'); } }} disabled={!text.trim()}>الاستماع إلى النص</button>
           </div>
+          {actionNotice && <p className="text-xs text-ok" role="status">{actionNotice}</p>}
           {stage === 'نُسخ النص إلى الحافظة' && <p className="text-xs text-ok" role="status">{stage}</p>}
         </section>
       )}
