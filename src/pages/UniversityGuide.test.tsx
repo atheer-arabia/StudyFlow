@@ -10,6 +10,18 @@ describe('UniversityGuide', () => {
     expect(screen.getByText(/11 شباط 2025/)).toBeInTheDocument();
   });
 
+  it('converts a literary total out of 2200 to a percentage', () => {
+    render(<UniversityGuide />);
+    fireEvent.change(screen.getByRole('spinbutton', { name: /المجموع التفاضلي بعد حذف اللغة الأجنبية الأدنى/ }), { target: { value: '1650' } });
+    expect(screen.getByText('75.00%')).toBeInTheDocument();
+  });
+
+  it('rejects literary totals outside the official 2200-point scale', () => {
+    render(<UniversityGuide />);
+    fireEvent.change(screen.getByRole('spinbutton', { name: /المجموع التفاضلي بعد حذف اللغة الأجنبية الأدنى/ }), { target: { value: '2201' } });
+    expect(screen.getByText('أدخل رقمًا بين 0 و2200.')).toBeInTheDocument();
+  });
+
   it('filters institutions by name', () => {
     render(<UniversityGuide />);
     fireEvent.change(screen.getByRole('textbox', { name: 'البحث في الجامعات والمعاهد' }), { target: { value: 'جامعة إدلب' } });
