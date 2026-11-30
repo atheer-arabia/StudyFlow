@@ -42,4 +42,14 @@ describe('UniversityGuide', () => {
     expect(screen.getByText('11 نتيجة')).toBeInTheDocument();
     expect(screen.queryByText('جامعة إيبلا الخاصة')).not.toBeInTheDocument();
   });
+
+  it('keeps the specialized college separate from private universities', () => {
+    render(<UniversityGuide />);
+    fireEvent.click(screen.getByRole('button', { name: 'كليات متخصصة' }));
+    expect(screen.getByText('1 نتيجة')).toBeInTheDocument();
+    expect(screen.getByText('كلية اللاهوت')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'خاصة' }));
+    expect(screen.getByText('38 نتيجة')).toBeInTheDocument();
+    expect(screen.queryByText('كلية اللاهوت')).not.toBeInTheDocument();
+  });
 });
