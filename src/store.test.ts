@@ -70,6 +70,20 @@ describe('store', () => {
     expect(useApp.getState().timer.remainingMs).toBe(25 * 60_000);
   });
 
+  it('restores a running timer after the app is initialized again', async () => {
+    useApp.getState().startTimer();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    const saved = await db.settings.get('app');
+    expect(saved?.timerSnapshot?.running).toBe(true);
+    expect(saved?.timerSnapshot?.endAt).toBeGreaterThan(Date.now());
+
+    await useApp.getState().init();
+    const restored = useApp.getState().timer;
+    expect(restored.running).toBe(true);
+    expect(restored.endAt).toBe(saved?.timerSnapshot?.endAt);
+    expect(restored.mode).toBe('focus');
+  });
+
   it('timer completion saves one focus session and switches to a break', async () => {
     const st = useApp.getState();
     st.startTimer();
