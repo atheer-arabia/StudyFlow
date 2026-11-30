@@ -121,8 +121,9 @@ export default function UniversityGuide() {
         <h2 className="font-bold">المفاضلة 2026–2027</h2>
         <p className="text-xs leading-6 text-muted">صدرت إعلانات المفاضلة العامة للعام 2026–2027، ومنها إعلان مستقل للفرع الأدبي وإعلان للجامعات الخاصة. يجري تجهيز استخراج الجداول وربط كل حد قبول بنوع المفاضلة والفرع والسنة؛ لا تُعرض أرقام قبول غير مدققة في هذه المرحلة.</p>
         <div className="flex flex-wrap gap-3 text-xs">
-          <a className="font-semibold text-accent underline" href="https://t.me/s/SyMOHEASR/13286" target="_blank" rel="noreferrer">إعلان الوزارة على تلغرام</a>
-          <a className="font-semibold text-accent underline" href="https://uni.sy/uploads/pdf/2027/uni.sy-ad4.pdf" target="_blank" rel="noreferrer">حدود الفرع الأدبي PDF</a>
+          <a className="font-semibold text-accent underline" href="https://t.me/s/SyMOHEASR/13291" target="_blank" rel="noreferrer">إعلان الوزارة على تلغرام</a>
+          <a className="font-semibold text-accent underline" href="https://mohe.gov.sy/img/uploads1/news_pdf_20260930160200_651_0.pdf" target="_blank" rel="noreferrer">حدود الفرع الأدبي PDF الرسمي</a>
+          <a className="font-semibold text-accent underline" href="https://uni.sy/uploads/pdf/2027/uni.sy-ad4.pdf" target="_blank" rel="noreferrer">نسخة بديلة للمعاينة</a>
           <a className="font-semibold text-accent underline" href="https://mohe.gov.sy/ar/media-center/details/651" target="_blank" rel="noreferrer">بوابة الوزارة</a>
         </div>
       </section>
