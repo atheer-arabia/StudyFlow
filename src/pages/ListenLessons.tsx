@@ -27,6 +27,7 @@ function splitForPlayback(text: string): string[] {
 
 export default function ListenLessons() {
   const [books, setBooks] = useState<Book[]>([]);
+  const [pastedText, setPastedText] = useState('');
   const [selectedId, setSelectedId] = useState<number | ''>('');
   const [chunks, setChunks] = useState<string[]>([]);
   const [index, setIndex] = useState(0);
@@ -42,6 +43,10 @@ export default function ListenLessons() {
 
   useEffect(() => {
     let active = true;
+    try {
+      const prefill = localStorage.getItem('masar-listen-prefill');
+      if (prefill) { setPastedText(prefill); localStorage.removeItem('masar-listen-prefill'); }
+    } catch { /* التخزين المحلي غير متاح؛ يمكن لصق النص يدويًا. */ }
     void db.books.toArray().then(items => {
       if (!active) return;
       setBooks(items.sort((a,b) => a.title.localeCompare(b.title, 'ar')));
@@ -99,6 +104,18 @@ export default function ListenLessons() {
     }
   };
 
+  const preparePastedText = () => {
+    const nextChunks = splitForPlayback(pastedText);
+    if (!nextChunks.length) { setError('ألصق نص الدرس أولًا.'); return; }
+    stop();
+    setChunks(nextChunks);
+    chunksRef.current = nextChunks;
+    setIndex(0);
+    indexRef.current = 0;
+    setMessage(`تم تجهيز ${nextChunks.length} مقطعًا صوتيًا من النص.`);
+    setError('');
+  };
+
   const playFrom = (target: number) => {
     const current = chunksRef.current;
     if (!current.length || target < 0 || target >= current.length) {
@@ -137,7 +154,13 @@ export default function ListenLessons() {
     <div className="mx-auto max-w-3xl space-y-4" dir="rtl">
       <PageTitle title="الاستماع إلى الدروس" subtitle="حوّل كتب PDF المحفوظة في مكتبتك إلى درس صوتي، واستمع مع التحكم بالسرعة والتقدم." />
       <section className="card space-y-3">
-        <div className="flex items-center gap-2"><BookOpen className="text-accent" size={20} /><h2 className="font-bold">اختر كتابًا من مكتبتك</h2></div>
+        <div className="flex items-center gap-2"><BookOpen className="text-accent" size={20} /><h2 className="font-bold">استمع إلى نص درس</h2></div>
+        <label htmlFor="listen-pasted-text" className="text-xs font-medium">ألصق نص الدرس أو النص المستخرج من الماسح</label>
+        <textarea id="listen-pasted-text" className="input min-h-32 leading-7" value={pastedText} onChange={event => setPastedText(event.target.value)} placeholder="ضع نص الدرس هنا…" />
+        <button type="button" className="btn btn-primary w-full" onClick={preparePastedText} disabled={!pastedText.trim()}>تجهيز النص للاستماع</button>
+      </section>
+      <section className="card space-y-3">
+        <div className="flex items-center gap-2"><BookOpen className="text-accent" size={20} /><h2 className="font-bold">أو اختر كتابًا من مكتبتك</h2></div>
         <select className="input" aria-label="اختر كتابًا" value={selectedId} onChange={event => { setSelectedId(event.target.value ? Number(event.target.value) : ''); setChunks([]); setIndex(0); stop(); }}>
           <option value="">اختر ملف PDF…</option>
           {books.map(book => <option key={book.id} value={book.id}>{book.title}</option>)}
