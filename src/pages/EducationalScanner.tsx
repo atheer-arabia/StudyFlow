@@ -194,6 +194,7 @@ export default function EducationalScanner() {
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn btn-primary flex-1" onClick={() => void copyText()} disabled={!text.trim()}><Clipboard size={16} /> نسخ النص</button>
             <button type="button" className="btn btn-secondary flex-1" onClick={() => { try { localStorage.setItem('masar-assistant-prefill', 'حلّل هذا النص المستخرج من صفحة تعليمية. صحّح أخطاء التعرف الضوئي الواضحة، ثم اشرح الأفكار الأساسية دون إضافة معلومات غير موجودة:\n\n' + text); window.location.hash = '#/assistant?from=scanner'; } catch { setError('تعذّر تمرير النص تلقائيًا. انسخه ثم افتح دليل والصقه في المحادثة.'); } }} disabled={!text.trim()}>متابعة مع دليل</button>
+            <button type="button" className="btn btn-secondary flex-1" onClick={() => { try { localStorage.setItem('masar-listen-prefill', text); window.location.hash = '#/listen-lessons'; } catch { setError('تعذّر تمرير النص تلقائيًا. انسخه والصقه في صفحة الاستماع.'); } }} disabled={!text.trim()}>الاستماع إلى النص</button>
           </div>
           {stage === 'نُسخ النص إلى الحافظة' && <p className="text-xs text-ok" role="status">{stage}</p>}
         </section>
