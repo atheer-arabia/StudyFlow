@@ -708,5 +708,159 @@
       "currentStatusVerified": false,
       "programAccreditationsVerified": false
     }
+  ],
+  "admissionThresholds": [
+    {
+      "id": "2026-literary-law-damascus",
+      "programName": "الحقوق",
+      "city": "دمشق",
+      "academicYear": "2026-2027",
+      "secondaryBranches": [
+        "الأدبي",
+        "الثانوية الشرعية"
+      ],
+      "admissionType": "عام",
+      "minimumPercent": 75,
+      "parallelMinimumPercent": 70,
+      "teachingStaffMinimumPercent": 50,
+      "additionalRequirements": [],
+      "sourceId": "mohe-admission-2026-2027-literary",
+      "sourcePage": 4,
+      "verifiedFromVisualPdf": true,
+      "verificationNote": "تمت مطابقة صف دمشق في جدول إعلان رقم 4 بصريًا."
+    },
+    {
+      "id": "2026-literary-law-aleppo",
+      "programName": "الحقوق",
+      "city": "حلب",
+      "academicYear": "2026-2027",
+      "secondaryBranches": [
+        "الأدبي",
+        "الثانوية الشرعية"
+      ],
+      "admissionType": "عام",
+      "minimumPercent": 65,
+      "parallelMinimumPercent": 60,
+      "teachingStaffMinimumPercent": 50,
+      "additionalRequirements": [],
+      "sourceId": "mohe-admission-2026-2027-literary",
+      "sourcePage": 4,
+      "verifiedFromVisualPdf": true,
+      "verificationNote": "تمت مطابقة صف حلب في جدول إعلان رقم 4 بصريًا."
+    },
+    {
+      "id": "2026-literary-law-idlib",
+      "programName": "الحقوق",
+      "city": "إدلب",
+      "academicYear": "2026-2027",
+      "secondaryBranches": [
+        "الأدبي",
+        "الثانوية الشرعية"
+      ],
+      "admissionType": "عام",
+      "minimumPercent": 60,
+      "parallelMinimumPercent": 55,
+      "teachingStaffMinimumPercent": 50,
+      "additionalRequirements": [],
+      "sourceId": "mohe-admission-2026-2027-literary",
+      "sourcePage": 4,
+      "verifiedFromVisualPdf": true,
+      "verificationNote": "تمت مطابقة صف إدلب في جدول إعلان رقم 4 بصريًا."
+    },
+    {
+      "id": "2026-literary-law-azaz",
+      "programName": "الحقوق",
+      "city": "حلب - أعزاز",
+      "academicYear": "2026-2027",
+      "secondaryBranches": [
+        "الأدبي",
+        "الثانوية الشرعية"
+      ],
+      "admissionType": "عام",
+      "minimumPercent": 60,
+      "parallelMinimumPercent": 55,
+      "teachingStaffMinimumPercent": 50,
+      "additionalRequirements": [],
+      "sourceId": "mohe-admission-2026-2027-literary",
+      "sourcePage": 4,
+      "verifiedFromVisualPdf": true,
+      "verificationNote": "تمت مطابقة صف الحقوق - حلب الثانية (أعزاز) في جدول إعلان رقم 4 بصريًا."
+    },
+    {
+      "id": "2026-literary-law-latakia",
+      "programName": "الحقوق",
+      "city": "اللاذقية",
+      "academicYear": "2026-2027",
+      "secondaryBranches": [
+        "الأدبي",
+        "الثانوية الشرعية"
+      ],
+      "admissionType": "عام",
+      "minimumPercent": 65,
+      "parallelMinimumPercent": 60,
+      "teachingStaffMinimumPercent": 50,
+      "additionalRequirements": [],
+      "sourceId": "mohe-admission-2026-2027-literary",
+      "sourcePage": 4,
+      "verifiedFromVisualPdf": true,
+      "verificationNote": "تمت مطابقة صف اللاذقية في جدول إعلان رقم 4 بصريًا."
+    },
+    {
+      "id": "2026-literary-education-methods-damascus",
+      "programName": "التربية - المناهج وطرائق التدريس",
+      "city": "دمشق",
+      "academicYear": "2026-2027",
+      "secondaryBranches": [
+        "الأدبي",
+        "الثانوية الشرعية"
+      ],
+      "admissionType": "عام",
+      "minimumPercent": 62,
+      "parallelMinimumPercent": 52,
+      "teachingStaffMinimumPercent": 50,
+      "additionalRequirements": [],
+      "sourceId": "mohe-admission-2026-2027-literary",
+      "sourcePage": 4,
+      "verifiedFromVisualPdf": true,
+      "verificationNote": "تمت مطابقة صف دمشق في جدول إعلان رقم 4 بصريًا."
+    },
+    {
+      "id": "2026-literary-psychology-damascus",
+      "programName": "التربية - علم النفس",
+      "city": "دمشق",
+      "academicYear": "2026-2027",
+      "secondaryBranches": [
+        "الأدبي",
+        "الثانوية الشرعية"
+      ],
+      "admissionType": "عام",
+      "minimumPercent": 70,
+      "parallelMinimumPercent": 60,
+      "teachingStaffMinimumPercent": 50,
+      "additionalRequirements": [],
+      "sourceId": "mohe-admission-2026-2027-literary",
+      "sourcePage": 4,
+      "verifiedFromVisualPdf": true,
+      "verificationNote": "تمت مطابقة صف دمشق في جدول إعلان رقم 4 بصريًا."
+    },
+    {
+      "id": "2026-literary-psychology-homs",
+      "programName": "التربية - علم النفس",
+      "city": "حمص",
+      "academicYear": "2026-2027",
+      "secondaryBranches": [
+        "الأدبي",
+        "الثانوية الشرعية"
+      ],
+      "admissionType": "عام",
+      "minimumPercent": 68,
+      "parallelMinimumPercent": 60,
+      "teachingStaffMinimumPercent": 50,
+      "additionalRequirements": [],
+      "sourceId": "mohe-admission-2026-2027-literary",
+      "sourcePage": 4,
+      "verifiedFromVisualPdf": true,
+      "verificationNote": "تمت مطابقة صف حمص في جدول إعلان رقم 4 بصريًا."
+    }
   ]
 }
