@@ -24,7 +24,7 @@ public class StudyAlarmSchedulerPlugin extends Plugin {
 
     @PluginMethod
     public void scheduleTimerCompletion(PluginCall call) {
-        long endAt = call.getLong("endAt", 0L);
+        long endAt = call.getData().optLong("endAt", 0L);
         if (endAt <= System.currentTimeMillis()) {
             call.reject("Timer end time must be in the future");
             return;
@@ -33,8 +33,8 @@ public class StudyAlarmSchedulerPlugin extends Plugin {
         Intent intent = new Intent(context, StudyAlarmReceiver.class);
         intent.putExtra("alarmId", TIMER_ALARM_ID);
         intent.putExtra("oneShot", true);
-        intent.putExtra("title", call.getString("title", "انتهى المؤقت"));
-        intent.putExtra("label", call.getString("body", "انتهت جلسة المؤقّت."));
+        intent.putExtra("title", call.getData().optString("title", "انتهى المؤقت"));
+        intent.putExtra("label", call.getData().optString("body", "انتهت جلسة المؤقّت."));
 
         int flags = PendingIntent.FLAG_UPDATE_CURRENT;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) flags |= PendingIntent.FLAG_IMMUTABLE;
@@ -100,7 +100,8 @@ public class StudyAlarmSchedulerPlugin extends Plugin {
 
     @PluginMethod
     public void scheduleDailyAlarms(PluginCall call) {
-        JSArray alarms = call.getArray("alarms", new JSArray());
+        JSArray alarms = call.getArray("alarms");
+        if (alarms == null) alarms = new JSArray();
         JSONArray valid = new JSONArray();
         int scheduled = 0;
         Context context = getContext();
