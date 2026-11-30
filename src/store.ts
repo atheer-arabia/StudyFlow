@@ -540,7 +540,11 @@ export const useApp = create<AppState>((set, get) => {
 
     // ---------- المؤقت ----------
 
-    setTimerSubject: (id) => set({ timer: { ...get().timer, subjectId: id } }),
+    setTimerSubject: (id) => {
+      const next = { ...get().timer, subjectId: id };
+      set({ timer: next });
+      persistTimerSnapshot(next);
+    },
 
     setMode: (mode) => {
       const { timer, settings } = get();
