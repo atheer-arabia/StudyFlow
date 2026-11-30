@@ -16,7 +16,8 @@ const COPY: Record<Phase, { title: string; hint: string }> = {
 const duration = (n: number) => String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
 
 export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const settings = useApp(s => s.settings);\n  const updateSettings = useApp(s => s.updateSettings);
+  const settings = useApp(s => s.settings);
+  const updateSettings = useApp(s => s.updateSettings);
   const { messages } = useChat();
   const [active, setActive] = useState(false);
   const [phase, setPhase] = useState<Phase>('idle');
