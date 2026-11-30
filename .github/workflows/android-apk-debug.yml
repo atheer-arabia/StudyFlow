@@ -2,7 +2,7 @@ name: Build ATHEER MASAR Android Debug APK
 
 on:
   push:
-    branches: ["atheer-masar-brand-preview", "feat/syrian-university-guide"]
+    branches: ["atheer-masar-brand-preview", "feat/syrian-university-guide", "feat/masar-dalil-call-redesign"]
     paths:
       - "src/**"
       - "public/**"
