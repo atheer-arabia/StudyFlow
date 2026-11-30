@@ -219,10 +219,9 @@ export const useApp = create<AppState>((set, get) => {
       const t = get().timer;
       // إن كان المؤقت متوقفاً عند المدة الكاملة نحدّثها بالمدة الجديدة
       const wasFull = !t.running && t.remainingMs === modeMs(t.mode, old);
-      set({
-        settings: next,
-        timer: wasFull ? { ...t, remainingMs: modeMs(t.mode, next) } : t,
-      });
+      const nextTimer = wasFull ? { ...t, remainingMs: modeMs(t.mode, next) } : t;
+      set({ settings: next, timer: nextTimer });
+      if (wasFull) persistTimerSnapshot(nextTimer);
       applyTheme(next.theme);
     },
 
@@ -276,7 +275,11 @@ export const useApp = create<AppState>((set, get) => {
         },
       );
       const t = get().timer;
-      if (t.subjectId === id) set({ timer: { ...t, subjectId: null } });
+      if (t.subjectId === id) {
+        const nextTimer = { ...t, subjectId: null };
+        set({ timer: nextTimer });
+        persistTimerSnapshot(nextTimer);
+      }
       await loadAll();
     },
 
