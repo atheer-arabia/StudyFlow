@@ -161,10 +161,16 @@ export const useChat = create<ChatState>((set, get) => ({
     }
   },
 
-  cancelExtraUsage: () => set({
-    extraUsagePending: false,
-    error: 'اخترت الانتظار حتى يتجدد حد الاستخدام المجاني.',
-  }),
+  cancelExtraUsage: () => {
+    const current = get();
+    if (!current.extraUsagePending) return;
+    const messages = [
+      ...current.messages,
+      { role: 'assistant' as const, content: 'تم إلغاء هذا الطلب بناءً على اختيارك؛ لم يُستخدم الرصيد الإضافي. يمكنك إعادة طرح السؤال بعد تجدد الاستخدام المجاني.' },
+    ];
+    set({ messages, extraUsagePending: false, error: null });
+    void db.chatLogs.put({ key: 'main', messages: messages.slice(-40), at: Date.now() }).catch(() => undefined);
+  },
 
   clear: () => {
     set({ messages: [], attachment: null, error: null, loading: false, extraUsagePending: false });
