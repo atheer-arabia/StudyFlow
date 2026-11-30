@@ -319,7 +319,11 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
                   const reply = [...state.messages.slice(before)].reverse().find(item => item.role === 'assistant');
                   if (!reply) { setError('لم يصل رد من دليل بعد الموافقة.'); setPhase('error'); return; }
                   setError(null);
-                  if (speakerMutedRef.current) { setPhase('idle'); return; }
+                  if (speakerMutedRef.current) {
+                    if (micMutedRef.current) setPhase('paused');
+                    else startListeningRef.current();
+                    return;
+                  }
                   setPhase('speaking');
                   speak(reply.content, {
                     onEnd: () => { if (!activeRef.current) return; if (micMutedRef.current) setPhase('paused'); else startListeningRef.current(); },
