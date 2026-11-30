@@ -1033,3 +1033,8 @@ button, a[role="button"] { touch-action: manipulation; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.app-mobile-header button, .app-sidebar button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
