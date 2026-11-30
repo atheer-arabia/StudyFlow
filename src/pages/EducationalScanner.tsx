@@ -73,9 +73,9 @@ export default function EducationalScanner() {
         setProgress(Math.round(((pageNumber - 1) / pageCount) * 100));
         const page = await pdf.getPage(pageNumber);
         const content = await page.getTextContent();
-        const digitalText = content.items.map((item) => ('str' in item ? item.str : '')).join(' ').replace(/\\s+/g, ' ').trim();
+        const digitalText = content.items.map((item) => ('str' in item ? item.str : '')).join(' ').replace(/\s+/g, ' ').trim();
         if (digitalText.length >= 35) {
-          extracted.push('— الصفحة ' + pageNumber + ' —\\n' + digitalText);
+          extracted.push('— الصفحة ' + pageNumber + ' —\n' + digitalText);
           continue;
         }
         const viewport = page.getViewport({ scale: 1.8 });
@@ -98,10 +98,10 @@ export default function EducationalScanner() {
           },
         });
         const result = await worker.recognize(blob);
-        extracted.push('— الصفحة ' + pageNumber + ' —\\n' + result.data.text.trim());
+        extracted.push('— الصفحة ' + pageNumber + ' —\n' + result.data.text.trim());
       }
-      if (pdf.numPages > MAX_PDF_PAGES) extracted.push('\\n[تمت معالجة أول ' + MAX_PDF_PAGES + ' صفحات فقط من أصل ' + pdf.numPages + ' صفحة.]');
-      return extracted.filter(Boolean).join('\\n\\n');
+      if (pdf.numPages > MAX_PDF_PAGES) extracted.push('\n[تمت معالجة أول ' + MAX_PDF_PAGES + ' صفحات فقط من أصل ' + pdf.numPages + ' صفحة.]');
+      return extracted.filter(Boolean).join('\n\n');
     } finally {
       try { await worker?.terminate(); } finally { await pdf.destroy(); }
     }
