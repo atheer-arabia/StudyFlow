@@ -26,6 +26,10 @@ export default function PdfReader({ file, title, onClose }: { file: Blob; title:
 
     const load = async () => {
       setLoading(true);
+      setRendering(false);
+      setDocument(null);
+      setPages(0);
+      setPage(1);
       setError('');
       try {
         // @ts-ignore pdf.js legacy build supports Android WebView and modern browsers.
@@ -73,7 +77,7 @@ export default function PdfReader({ file, title, onClose }: { file: Blob; title:
         const canvas = canvasRef.current;
         const context = canvas.getContext('2d', { alpha: false });
         if (!context) throw new Error('Canvas unavailable');
-        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        const pixelRatio = Math.max(0.5, Math.min(window.devicePixelRatio || 1, 2, 4096 / Math.max(viewport.width, viewport.height)));
         canvas.width = Math.floor(viewport.width * pixelRatio);
         canvas.height = Math.floor(viewport.height * pixelRatio);
         canvas.style.width = '100%';
