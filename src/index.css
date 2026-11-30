@@ -979,3 +979,56 @@ aside nav a[aria-current='page'] {
     padding: .35rem;
   }
 }
+
+
+/* Math is an isolated LTR island inside the RTL textbook reader.
+   The scroll viewport owns overflow so wide formulae never widen the page. */
+.textbook-formula-figure {
+  min-width: 0;
+  max-width: 100%;
+  direction: rtl;
+}
+.textbook-formula-scroll {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: center;
+  padding: .9rem .25rem 1.15rem;
+  scrollbar-gutter: stable;
+}
+.textbook-formula-content {
+  display: inline-block;
+  min-width: max-content;
+  max-width: none;
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+  line-height: 1.8;
+}
+.textbook-formula-content .katex,
+.textbook-formula-content .katex-display {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.textbook-formula-content .katex-display {
+  margin: 0;
+  text-align: center;
+}
+.textbook-formula-fallback {
+  max-width: 100%;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.textbook-formula-scroll:focus-visible {
+  outline: 2px solid rgb(var(--accent2));
+  outline-offset: -2px;
+  border-radius: .5rem;
+}
