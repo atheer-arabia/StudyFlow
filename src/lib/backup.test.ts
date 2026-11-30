@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { db } from '../db';
 import { useApp } from '../store';
 import { exportBackup, importBackup, parseBackup } from './backup';
@@ -30,16 +30,30 @@ describe('backup', () => {
       subjectId: null, title: 'كتاب تجريبي', unit: '', lesson: '',
       fileName: 'sample.pdf', size: 10, addedAt: 1,
     });
-    await db.bookFiles.put({ bookId, blob: new Blob(['%PDF-test'], { type: 'application/pdf' }) });
-
+    const sourceBlob = new Blob(['%PDF-test'], { type: 'application/pdf' });
+    // fake-indexeddb returns a cross-realm Blob that jsdom's FileReader cannot consume.
+    // Supply a browser-realm Blob at the export boundary; capture the decoded Blob before IDB cloning on restore.
+    const filesRead = vi.spyOn(db.bookFiles, 'toArray').mockResolvedValue([{ bookId, blob: sourceBlob }]);
     const json = await exportBackup(true);
+    filesRead.mockRestore();
+
     await db.books.clear();
     await db.bookFiles.clear();
+    let restoredFiles: { bookId: number; blob: Blob }[] = [];
+    const bulkPut = vi.spyOn(db.bookFiles, 'bulkPut').mockImplementation(async (items) => {
+      restoredFiles = items as { bookId: number; blob: Blob }[];
+      return items.length;
+    });
     await useApp.getState().importBackupText(json);
+    bulkPut.mockRestore();
 
-    const restored = await db.bookFiles.get(bookId);
-    expect(restored).toBeTruthy();
-    const restoredText = new TextDecoder().decode(await restored!.blob.arrayBuffer());
+    expect(restoredFiles).toHaveLength(1);
+    const restoredText = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.onerror = () => reject(new Error('تعذّرت قراءة ملف الاختبار'));
+      reader.readAsText(restoredFiles[0].blob);
+    });
     expect(restoredText).toBe('%PDF-test');
     expect((await db.books.get(bookId))?.fileName).toBe('sample.pdf');
   });
