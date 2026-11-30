@@ -25,8 +25,8 @@ describe('UniversityGuide', () => {
   it('shows manually verified 2026 literary thresholds including Idlib law', () => {
     render(<UniversityGuide />);
     expect(screen.getByText('8 سجلات مدققة')).toBeInTheDocument();
-    expect(screen.getByText('إدلب')).toBeInTheDocument();
-    expect(screen.getByText('60%')).toBeInTheDocument();
+    expect(screen.getAllByText('إدلب').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('60%').length).toBeGreaterThan(0);
   });
 
   it('filters institutions by name', () => {
