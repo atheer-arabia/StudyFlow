@@ -979,3 +979,57 @@ aside nav a[aria-current='page'] {
     padding: .35rem;
   }
 }
+
+/* ── MASAR unified design system: final canonical tokens ── */
+:root {
+  color-scheme: light; --base: 242 247 252; --card: 255 255 255; --main: 18 38 61;
+  --muted: 91 115 141; --line: 207 222 237; --accent: 31 91 153; --accent2: 39 157 190;
+  --accent3: 190 224 241; --onaccent: 255 255 255; --ok: 22 160 133; --bad: 190 64 72;
+  --surface-glass: 255 255 255;
+}
+.dark {
+  color-scheme: dark; --base: 8 21 37; --card: 16 36 60; --main: 235 241 248;
+  --muted: 148 163 184; --line: 43 66 91; --accent: 45 112 177; --accent2: 39 157 190;
+  --accent3: 112 190 214; --onaccent: 255 255 255; --ok: 22 160 133; --bad: 239 104 109;
+  --surface-glass: 16 36 60;
+}
+body {
+  background-color: rgb(var(--base)); color: rgb(var(--main));
+  background-image: radial-gradient(58rem 34rem at 100% -12%, rgb(var(--accent2) / .10), transparent 58%), radial-gradient(48rem 30rem at 0% 100%, rgb(var(--accent) / .075), transparent 60%);
+}
+.dark body {
+  background-image: radial-gradient(58rem 34rem at 100% -12%, rgb(var(--accent2) / .15), transparent 58%), radial-gradient(48rem 30rem at 0% 100%, rgb(var(--accent) / .19), transparent 60%);
+}
+.card { border-color: rgb(var(--line) / .88); border-radius: 1.15rem; background-color: rgb(var(--card) / .94); box-shadow: 0 9px 26px rgb(8 31 55 / .055), inset 0 1px 0 rgb(255 255 255 / .16); }
+.dark .card { background-color: rgb(var(--card) / .94); box-shadow: 0 12px 30px rgb(0 0 0 / .18), inset 0 1px 0 rgb(255 255 255 / .035); }
+.btn { min-height: 2.875rem; border-radius: .85rem; padding-inline: 1rem; font-weight: 700; line-height: 1.25; box-shadow: none; }
+.btn-primary { border: 1px solid rgb(var(--accent) / .22); background: linear-gradient(125deg, #1f5b99, #279dbe); color: #fff; box-shadow: 0 6px 16px rgb(31 91 153 / .18); }
+.btn-primary:hover { background: linear-gradient(125deg, #286eae, #35aecb); box-shadow: 0 8px 20px rgb(31 91 153 / .23); }
+.btn-ghost { border: 1px solid rgb(var(--line) / .95); background: rgb(var(--card) / .78); color: rgb(var(--main)); }
+.btn-ghost:hover { border-color: rgb(var(--accent2) / .65); background: rgb(var(--accent2) / .07); }
+.btn-danger { border-color: rgb(var(--bad) / .35); color: rgb(var(--bad)); background: rgb(var(--bad) / .055); }
+.input, input, select, textarea { min-height: 2.875rem; }
+.input { border-color: rgb(var(--line)); background: rgb(var(--card) / .86); }
+.input:focus { border-color: rgb(var(--accent2) / .78); box-shadow: 0 0 0 3px rgb(var(--accent2) / .13); }
+.feature-icon, .feature-icon-cyan, .feature-icon-blue, .feature-icon-violet, .feature-icon-teal, .feature-icon-indigo, .feature-icon-amber, .feature-icon-emerald, .feature-icon-orange, .feature-icon-sky, .feature-icon-yellow, .feature-icon-purple, .feature-icon-rose, .feature-icon-slate {
+  --feature-rgb: 39 157 190 !important; border-color: rgb(var(--accent2) / .27) !important; color: rgb(var(--accent)) !important;
+  background: linear-gradient(145deg, rgb(var(--accent2) / .15), rgb(var(--accent) / .055)) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), 0 5px 14px rgb(var(--accent) / .07) !important;
+}
+.dark .feature-icon, .dark .feature-icon-cyan, .dark .feature-icon-blue, .dark .feature-icon-violet, .dark .feature-icon-teal, .dark .feature-icon-indigo, .dark .feature-icon-amber, .dark .feature-icon-emerald, .dark .feature-icon-orange, .dark .feature-icon-sky, .dark .feature-icon-yellow, .dark .feature-icon-purple, .dark .feature-icon-rose, .dark .feature-icon-slate { color: rgb(var(--accent3)) !important; }
+.app-sidebar { background: linear-gradient(180deg, rgb(var(--card) / .98), rgb(var(--base) / .96)); border-inline-end-color: rgb(var(--line)); }
+.app-mobile-header, .app-mobile-nav { background: rgb(var(--card) / .96); border-color: rgb(var(--line)); backdrop-filter: blur(20px); }
+aside nav a[aria-current='page'] { border-color: rgb(var(--accent2) / .3); background: linear-gradient(100deg, rgb(var(--accent2) / .14), rgb(var(--accent3) / .06)); color: rgb(var(--accent)); }
+.app-mobile-nav a[aria-current='page'] { color: rgb(var(--accent)); }
+.app-mobile-nav a[aria-current='page']::before { background: linear-gradient(90deg, rgb(var(--accent)), rgb(var(--accent2))); }
+.masar-brand-mark { border-color: rgb(var(--accent2) / .5); background: linear-gradient(145deg, #0b2340, #174b78 58%, #147f9b); }
+.dashboard-hero { border-color: rgb(var(--accent2) / .28); background: radial-gradient(ellipse at 8% 8%, rgb(var(--accent2) / .16), transparent 48%), linear-gradient(135deg, rgb(var(--card) / .99), rgb(var(--card) / .88)); }
+.dark .dashboard-hero { background: radial-gradient(ellipse at 8% 8%, rgb(var(--accent2) / .16), transparent 48%), linear-gradient(135deg, #081525, #102b48); }
+.dashboard-stat-icon { border-color: rgb(var(--accent2) / .3); background: linear-gradient(145deg, rgb(var(--accent3) / .2), rgb(var(--accent) / .07)); color: rgb(var(--accent)); }
+.dalil-launcher-trigger-icon { background: linear-gradient(145deg, #1f5b99, #279dbe); color: #fff; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid rgb(var(--accent2)); outline-offset: 3px; }
+button, a[role="button"] { touch-action: manipulation; }
+@media (max-width: 640px) { .btn { min-height: 2.875rem; } .card { border-radius: 1rem; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
