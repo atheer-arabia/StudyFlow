@@ -145,7 +145,7 @@ export const useChat = create<ChatState>((set, get) => ({
     const { messages, loading } = get();
     const last = messages[messages.length - 1];
     if (loading || !last || last.role !== 'user') return;
-    set({ messages: messages.slice(0, -1), error: null, extraUsagePending: false });
+    set({ messages: messages.slice(0, -1), error: null, extraUsagePending: false, extraUsageToken: null });
     void get().send(last.content);
   },
 
