@@ -1,0 +1,189 @@
+import { useRef, useState, type ChangeEvent } from 'react';
+import { Camera, Clipboard, FileImage, FileText, LoaderCircle, ScanLine, Trash2 } from 'lucide-react';
+import { PageTitle } from '../components/ui';
+
+type ScanStatus = 'idle' | 'loading' | 'done' | 'error';
+type OcrLogger = { status?: string; progress?: number };
+
+const MAX_FILE_MB = 25;
+const MAX_PDF_PAGES = 12;
+
+function isPdf(file: File): boolean {
+  return file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+}
+
+function isImage(file: File): boolean {
+  return file.type.startsWith('image/');
+}
+
+export default function EducationalScanner() {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [status, setStatus] = useState<ScanStatus>('idle');
+  const [progress, setProgress] = useState(0);
+  const [stage, setStage] = useState('');
+  const [text, setText] = useState('');
+  const [fileName, setFileName] = useState('');
+  const [error, setError] = useState('');
+
+  const reset = () => {
+    setStatus('idle');
+    setProgress(0);
+    setStage('');
+    setText('');
+    setFileName('');
+    setError('');
+  };
+
+  const runOcr = async (source: Blob, onProgress: (value: number, label: string) => void) => {
+    const { createWorker } = await import('tesseract.js');
+    const worker = await createWorker('ara+eng', 1, {
+      logger: (message: OcrLogger) => {
+        const ratio = typeof message.progress === 'number' ? message.progress : 0;
+        onProgress(Math.round(ratio * 100), message.status ?? 'جارٍ التعرف على النص');
+      },
+    });
+    try {
+      const result = await worker.recognize(source);
+      return result.data.text.trim();
+    } finally {
+      await worker.terminate();
+    }
+  };
+
+  const readPdf = async (file: File) => {
+    const pdfjs = await import('pdfjs-dist');
+    pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).toString();
+    const document = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
+    const pageCount = Math.min(document.numPages, MAX_PDF_PAGES);
+    const extracted: string[] = [];
+    for (let pageNumber = 1; pageNumber <= pageCount; pageNumber++) {
+      setStage(`قراءة الصفحة ${pageNumber} من ${pageCount}`);
+      setProgress(Math.round(((pageNumber - 1) / pageCount) * 100));
+      const page = await document.getPage(pageNumber);
+      const content = await page.getTextContent();
+      const digitalText = content.items
+        .map((item) => ('str' in item ? item.str : ''))
+        .join(' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (digitalText.length >= 35) {
+        extracted.push(`— الصفحة ${pageNumber} —\n${digitalText}`);
+        continue;
+      }
+      const viewport = page.getViewport({ scale: 1.8 });
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('تعذّر تجهيز الصفحة للتعرف الضوئي.');
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+      await page.render({ canvasContext: context, viewport }).promise;
+      const blob = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob((value) => value ? resolve(value) : reject(new Error('تعذّر تحويل الصفحة إلى صورة.')), 'image/png');
+      });
+      const pageText = await runOcr(blob, (value, label) => {
+        setProgress(Math.round(((pageNumber - 1 + value / 100) / pageCount) * 100));
+        setStage(`الصفحة ${pageNumber}: ${label}`);
+      });
+      extracted.push(`— الصفحة ${pageNumber} —\n${pageText}`);
+    }
+    if (document.numPages > MAX_PDF_PAGES) {
+      extracted.push(`\n[تمت معالجة أول ${MAX_PDF_PAGES} صفحات فقط من أصل ${document.numPages} صفحة.]`);
+    }
+    return extracted.filter(Boolean).join('\n\n');
+  };
+
+  const processFile = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    reset();
+    setFileName(file.name);
+    if (file.size > MAX_FILE_MB * 1024 * 1024) {
+      setStatus('error');
+      setError(`حجم الملف يتجاوز ${MAX_FILE_MB} ميغابايت.`);
+      return;
+    }
+    if (!isPdf(file) && !isImage(file)) {
+      setStatus('error');
+      setError('اختر صورة واضحة أو ملف PDF.');
+      return;
+    }
+    setStatus('loading');
+    try {
+      let result = '';
+      if (isPdf(file)) {
+        result = await readPdf(file);
+      } else {
+        result = await runOcr(file, (value, label) => {
+          setProgress(value);
+          setStage(label);
+        });
+      }
+      setText(result);
+      setProgress(100);
+      setStage('اكتمل استخراج النص');
+      setStatus('done');
+      if (!result) setError('لم يُعثر على نص واضح. جرّب صورة أعلى دقة أو إضاءة أفضل.');
+    } catch (cause) {
+      setStatus('error');
+      setError(cause instanceof Error ? cause.message : 'تعذّر قراءة الملف. تحقق من الاتصال وحاول مجددًا.');
+    }
+  };
+
+  const copyText = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setStage('نُسخ النص إلى الحافظة');
+    } catch {
+      setError('لم يتمكن التطبيق من الوصول إلى الحافظة. حدّد النص وانسخه يدويًا.');
+    }
+  };
+
+  return (
+    <div className="mx-auto max-w-3xl space-y-4" dir="rtl">
+      <PageTitle title="الماسح التعليمي الذكي" subtitle="حوّل صور صفحات الكتب والملفات المصوّرة إلى نص قابل للتحرير والنسخ." />
+      <section className="card space-y-3">
+        <div className="flex items-center gap-3">
+          <span className="feature-icon feature-icon-blue"><ScanLine size={22} /></span>
+          <div><h2 className="font-bold">مسح صفحة أو كتاب</h2><p className="text-xs text-muted">يدعم الصور وملفات PDF، مع التعرف على العربية والإنجليزية.</p></div>
+        </div>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <button type="button" className="btn btn-primary w-full" onClick={() => inputRef.current?.click()} disabled={status === 'loading'}>
+            <FileImage size={17} /> اختيار صورة أو PDF
+          </button>
+          <button type="button" className="btn btn-secondary w-full" onClick={() => { if (inputRef.current) { inputRef.current.accept = 'image/*'; inputRef.current.setAttribute('capture', 'environment'); inputRef.current.click(); } }} disabled={status === 'loading'}>
+            <Camera size={17} /> تصوير بالكاميرا
+          </button>
+        </div>
+        <input ref={inputRef} type="file" accept="image/*,application/pdf,.pdf" capture="environment" hidden onChange={processFile} />
+        <p className="text-[11px] leading-5 text-muted">تُعالج الملفات داخل جهازك. يحتاج التعرف الضوئي إلى تنزيل بيانات اللغة عند أول استخدام؛ وبعد تنزيلها قد تتاح إعادة المعالجة دون اتصال بحسب تخزين المتصفح. الحد الأقصى 25 م.ب و12 صفحة PDF في العملية الواحدة.</p>
+      </section>
+
+      {status === 'loading' && (
+        <section className="card space-y-3" aria-live="polite">
+          <div className="flex items-center gap-2"><LoaderCircle className="animate-spin text-accent" size={19} /><strong className="text-sm">جارٍ معالجة الملف</strong></div>
+          <p className="text-xs text-muted">{stage || 'تهيئة محرك التعرف الضوئي…'}</p>
+          <div className="h-2 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full bg-accent transition-all" style={{ width: `${progress}%` }} /></div>
+          <p className="text-left text-xs tabular-nums text-muted">{progress}%</p>
+        </section>
+      )}
+
+      {error && <p className="rounded-xl border border-bad/30 bg-bad/5 p-3 text-sm text-bad" role="alert">{error}</p>}
+
+      {(status === 'done' || text) && (
+        <section className="card space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-2"><FileText className="shrink-0 text-accent" size={18} /><div className="min-w-0"><h2 className="font-bold">النص المستخرج</h2><p className="truncate text-xs text-muted">{fileName}</p></div></div>
+            <button type="button" className="btn btn-ghost !px-2" onClick={reset} aria-label="مسح النتيجة"><Trash2 size={16} /></button>
+          </div>
+          <textarea className="input min-h-64 w-full resize-y leading-7" value={text} onChange={(event) => setText(event.target.value)} placeholder="سيظهر النص المستخرج هنا…" />
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className="btn btn-primary flex-1" onClick={() => void copyText()} disabled={!text.trim()}><Clipboard size={16} /> نسخ النص</button>
+            <button type="button" className="btn btn-secondary flex-1" onClick={() => { window.location.hash = '#/assistant'; }} disabled={!text.trim()}>متابعة مع دليل</button>
+          </div>
+          {stage === 'نُسخ النص إلى الحافظة' && <p className="text-xs text-ok" role="status">{stage}</p>}
+        </section>
+      )}
+    </div>
+  );
+}
