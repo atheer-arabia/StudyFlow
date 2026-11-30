@@ -1,6 +1,6 @@
 {
   "appId": "com.atheer.masar",
-  "appName": "MASAR",
+  "appName": "مسار",
   "webDir": "dist",
   "server": {
     "androidScheme": "https"
