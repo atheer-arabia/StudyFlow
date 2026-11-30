@@ -9,6 +9,7 @@ import { toDateKey } from '../lib/utils';
 
 type NativeNotificationPermission = { granted: boolean };
 const NativeNotificationPermission = registerPlugin<{ checkNotificationsPermission(): Promise<NativeNotificationPermission>; requestNotificationsPermission(): Promise<NativeNotificationPermission>; }>('NotificationPermission');
+const NativeStudyAlarms = registerPlugin<{ scheduleDailyAlarms(options: { alarms: Alarm[] }): Promise<{ scheduled: number }>; cancelAllAlarms(): Promise<void>; }>('StudyAlarmScheduler');
 
 const SNOOZE_MS = 5 * 60_000;
 const MAX_ALARMS = 8;
@@ -150,6 +151,15 @@ export function AlarmRinger() {
   alarmsRef.current = alarms;
   const snoozeTimer = useRef<number | null>(null);
   const ringingRef = useRef<Alarm | null>(null);
+
+  // جدولة المنبّهات داخل Android حتى تستمر بعد إغلاق الواجهة أو إعادة تشغيل الجهاز.
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    const active = (alarms ?? []).filter((alarm) => alarm.enabled && isValidTime(alarm.time));
+    void NativeStudyAlarms.scheduleDailyAlarms({ alarms: active }).catch(() => {
+      // يبقى فحص الواجهة فعالاً عند تعذر الجدولة الأصلية.
+    });
+  }, [alarms]);
 
   useEffect(() => {
     ringingRef.current = ringing;
