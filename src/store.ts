@@ -39,6 +39,27 @@ export interface TimerState {
   cycles: number;
 }
 
+function validTimerSnapshot(value: unknown, settings: Settings): TimerState | null {
+  if (!value || typeof value !== 'object') return null;
+  const v = value as Partial<TimerState>;
+  if (!['focus', 'short', 'long'].includes(String(v.mode))) return null;
+  if (typeof v.running !== 'boolean' || !Number.isFinite(v.remainingMs) || (v.remainingMs ?? -1) < 0) return null;
+  if (v.running && (!Number.isFinite(v.endAt) || (v.endAt ?? 0) <= 0)) return null;
+  return {
+    mode: v.mode as TimerMode,
+    running: v.running,
+    endAt: v.running ? Number(v.endAt) : null,
+    remainingMs: Math.min(Number(v.remainingMs), modeMs(v.mode as TimerMode, settings)),
+    subjectId: Number.isInteger(v.subjectId) ? (v.subjectId as number) : null,
+    cycles: Number.isInteger(v.cycles) && (v.cycles ?? -1) >= 0 ? (v.cycles as number) : 0,
+  };
+}
+
+function persistTimerSnapshot(timer: TimerState): void {
+  const snapshot = { ...timer };
+  void db.settings.update('app', { timerSnapshot: snapshot } as Partial<Settings>);
+}
+
 type NewTask = Omit<Task, 'id' | 'done'>;
 type NewExam = Omit<Exam, 'id'>;
 type NewQuestion = Omit<Question, 'id'>;
@@ -187,7 +208,8 @@ export const useApp = create<AppState>((set, get) => {
       const settings = await readSettings();
       await loadAll();
       applyTheme(settings.theme);
-      set({ settings, timer: initialTimer(settings), ready: true });
+      const restoredTimer = validTimerSnapshot(settings.timerSnapshot, settings) ?? initialTimer(settings);
+      set({ settings, timer: restoredTimer, ready: true });
     },
 
     updateSettings: async (patch) => {
@@ -522,9 +544,9 @@ export const useApp = create<AppState>((set, get) => {
 
     setMode: (mode) => {
       const { timer, settings } = get();
-      set({
-        timer: { ...timer, mode, running: false, endAt: null, remainingMs: modeMs(mode, settings) },
-      });
+      const next = { ...timer, mode, running: false, endAt: null, remainingMs: modeMs(mode, settings) };
+      set({ timer: next });
+      persistTimerSnapshot(next);
     },
 
     startTimer: () => {
@@ -533,29 +555,29 @@ export const useApp = create<AppState>((set, get) => {
       primeAudio();
       requestNotifyPermission();
       const remaining = timer.remainingMs > 0 ? timer.remainingMs : modeMs(timer.mode, settings);
-      set({
-        timer: { ...timer, running: true, endAt: Date.now() + remaining, remainingMs: remaining },
-      });
+      const next = { ...timer, running: true, endAt: Date.now() + remaining, remainingMs: remaining };
+      set({ timer: next });
+      persistTimerSnapshot(next);
     },
 
     pauseTimer: () => {
       const { timer } = get();
       if (!timer.running || timer.endAt === null) return;
-      set({
-        timer: {
-          ...timer,
-          running: false,
-          endAt: null,
-          remainingMs: Math.max(0, timer.endAt - Date.now()),
-        },
-      });
+      const next = {
+        ...timer,
+        running: false,
+        endAt: null,
+        remainingMs: Math.max(0, timer.endAt - Date.now()),
+      };
+      set({ timer: next });
+      persistTimerSnapshot(next);
     },
 
     resetTimer: () => {
       const { timer, settings } = get();
-      set({
-        timer: { ...timer, running: false, endAt: null, remainingMs: modeMs(timer.mode, settings) },
-      });
+      const next = { ...timer, running: false, endAt: null, remainingMs: modeMs(timer.mode, settings) };
+      set({ timer: next });
+      persistTimerSnapshot(next);
     },
 
     finishEarly: async () => {
@@ -584,16 +606,16 @@ export const useApp = create<AppState>((set, get) => {
         cycles += 1;
         nextMode = cycles % 4 === 0 ? 'long' : 'short';
       }
-      set({
-        timer: {
-          ...timer,
-          mode: nextMode,
-          running: false,
-          endAt: null,
-          remainingMs: modeMs(nextMode, settings),
-          cycles,
-        },
-      });
+      const next = {
+        ...timer,
+        mode: nextMode,
+        running: false,
+        endAt: null,
+        remainingMs: modeMs(nextMode, settings),
+        cycles,
+      };
+      set({ timer: next });
+      persistTimerSnapshot(next);
 
       if (finishedMode === 'focus') await get().addSession(settings.focusMin, timer.subjectId);
       const announcement = finishedMode === 'focus' ? 'انتهت جلسة التركيز. أحسنت! خذ استراحة قصيرة.' : 'انتهت الاستراحة. هيا نبدأ جلسة تركيز جديدة.';
