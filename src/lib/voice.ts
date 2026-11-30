@@ -77,7 +77,7 @@ function chooseVoice(gender: VoiceGender = 'any'): SpeechSynthesisVoice | undefi
     return score(b) - score(a);
   })[0];
 }
-async async function chooseNativeVoice(gender: VoiceGender): Promise<number | undefined> {
+async function chooseNativeVoice(gender: VoiceGender): Promise<number | undefined> {
   if (gender === 'any') return undefined;
   try {
     const { voices } = await TextToSpeech.getSupportedVoices();
@@ -146,7 +146,8 @@ export function speak(text: string, cb: { onEnd?: () => void; onError?: (msg: st
     if (isNative()) {
       void (async () => {
         try {
-          const nativeVoice = await chooseNativeVoice(options.gender ?? 'any');\n          for (let i = 0; i < chunks.length; i++) {
+          const nativeVoice = await chooseNativeVoice(options.gender ?? 'any');
+          for (let i = 0; i < chunks.length; i++) {
             if (id !== playbackId) return;
             await TextToSpeech.speak({ text: cleanForSpeech(chunks[i]), lang: 'ar-SA', rate, pitch, volume: 1, ...(nativeVoice !== undefined ? { voice: nativeVoice } : {}) });
             if (id !== playbackId) return;
