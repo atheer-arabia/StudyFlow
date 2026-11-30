@@ -79,7 +79,7 @@ export interface Settings {
   /** فرع البكالوريا المختار */
   branch: Branch | null;
   grade: Grade | null;
-  profileConfirmed: boolean;
+  profileConfirmed?: boolean;
   /** فواصل المراجعة المتدرجة بالأيام */
   reviewIntervals: number[];
   /** النسبة المئوية المستهدفة في حاسبة العلامات */
