@@ -245,10 +245,10 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
       </div>
       <section className="relative flex h-full w-full max-w-md flex-col">
         <header className="flex shrink-0 items-center justify-between gap-3 py-2">
-          <button type="button" onClick={() => { stopCall(); onClose(); }} aria-label="إغلاق المكالمة" className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-white/[0.06] text-white/75"><X size={19} /></button>
+          <button type="button" onClick={() => { stopCall(); onClose(); }} aria-label={active ? 'إنهاء المكالمة وإغلاق النافذة' : 'إغلاق نافذة المكالمة'} className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-white/[0.06] text-white/75"><X size={19} /></button>
           <div className="text-center">
-            <div className="flex items-center justify-center gap-2"><span className={'h-2 w-2 rounded-full ' + (active ? 'bg-emerald-300' : 'bg-white/35')} /><p className="text-xs font-extrabold tracking-[.2em]">DALIL AI</p></div>
-            <p className="mt-1 text-[10px] text-sky-100/45">المساعد الصوتي لمسار</p>
+            <div className="flex items-center justify-center gap-2"><span className={'h-2 w-2 rounded-full ' + (active ? 'bg-emerald-300 shadow-[0_0_10px_rgba(110,231,183,.75)]' : 'bg-white/35')} /><p className="text-sm font-extrabold">مكالمة صوتية</p></div>
+            <p className="mt-1 text-[10px] text-sky-100/55">دليل · مساعدك الذكي في مسار</p>
           </div>
           <div className="flex h-11 min-w-[82px] items-center justify-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] px-3 text-xs tabular-nums text-white/75" dir="ltr"><Clock3 size={13} className="text-sky-300" />{duration(elapsed)}</div>
         </header>
@@ -289,9 +289,19 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
           {error && <div role="alert" className="mb-3 rounded-xl border border-red-300/20 bg-red-400/10 px-3 py-2.5 text-center text-xs leading-6 text-red-100">{error}</div>}
           {active && phase === 'error' && !micMuted && <button type="button" onClick={() => startListeningRef.current()} className="mb-3 flex w-full items-center justify-center gap-2 rounded-xl border border-sky-200/25 bg-sky-300/10 px-4 py-2.5 text-sm font-bold text-sky-100"><Mic size={16} /> إعادة الاستماع</button>}
           {active && phase === 'speaking' && !speakerMuted && <button type="button" onClick={interrupt} className="mb-3 flex w-full items-center justify-center gap-2 rounded-xl border border-cyan-200/25 bg-cyan-300/10 px-4 py-2.5 text-sm font-bold text-cyan-100"><Mic size={16} /> قاطع دليل وتحدث</button>}
-          <div className="flex items-center justify-center gap-7">
+          <div className="flex items-center justify-center gap-5">
             <button type="button" onClick={toggleMic} disabled={!active} aria-label={micMuted ? 'تشغيل الميكروفون' : 'كتم الميكروفون'} className={'flex min-w-[66px] flex-col items-center gap-1.5 text-[10px] disabled:opacity-35 ' + (micMuted ? 'text-rose-200' : 'text-sky-100/65')}><span className={'grid h-12 w-12 place-items-center rounded-full border ' + (micMuted ? 'border-rose-200/30 bg-rose-400/15' : 'border-white/10 bg-white/[0.06]')}>{micMuted ? <MicOff size={19} /> : <Mic size={19} />}</span>{micMuted ? 'الميكروفون مكتوم' : 'الميكروفون'}</button>
-            <button type="button" onClick={() => active ? stopCall() : void startCall()} aria-label={active ? 'إنهاء المكالمة' : 'بدء المكالمة'} className={'grid h-[72px] w-[72px] place-items-center rounded-full border-4 border-white/10 text-white shadow-[0_12px_36px_rgba(0,0,0,.32)] transition active:scale-95 ' + (active ? 'bg-rose-500 shadow-rose-500/25' : 'bg-sky-500 shadow-sky-500/30')}>{active ? <PhoneOff size={27} /> : <Phone size={27} />}</button>
+            <button
+              type="button"
+              onClick={() => active ? stopCall() : void startCall()}
+              aria-label={active ? 'إنهاء المكالمة' : 'بدء المكالمة'}
+              className={'flex h-[60px] min-w-[138px] items-center justify-center gap-2 rounded-full border px-5 text-sm font-extrabold text-white shadow-[0_12px_34px_rgba(0,0,0,.34)] transition duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-200/40 ' + (active
+                ? 'border-rose-200/40 bg-gradient-to-b from-rose-500 to-rose-700 shadow-[0_10px_30px_rgba(244,63,94,.3)]'
+                : 'border-sky-200/35 bg-gradient-to-b from-sky-500 to-blue-700 shadow-[0_10px_30px_rgba(14,165,233,.28)]')}
+            >
+              {active ? <PhoneOff size={21} strokeWidth={2.5} /> : <Phone size={21} strokeWidth={2.5} />}
+              <span>{active ? 'إنهاء المكالمة' : 'بدء المكالمة'}</span>
+            </button>
             <button type="button" onClick={toggleSpeaker} disabled={!active} aria-label={speakerMuted ? 'تشغيل صوت دليل' : 'كتم صوت دليل'} className={'flex min-w-[66px] flex-col items-center gap-1.5 text-[10px] disabled:opacity-35 ' + (speakerMuted ? 'text-rose-200' : 'text-sky-100/65')}><span className={'grid h-12 w-12 place-items-center rounded-full border ' + (speakerMuted ? 'border-rose-200/30 bg-rose-400/15' : 'border-white/10 bg-white/[0.06]')}>{speakerMuted ? <VolumeX size={19} /> : <Volume2 size={19} />}</span>{speakerMuted ? 'الصوت مكتوم' : 'صوت دليل'}</button>
           </div>
           <p className="mt-3 text-center text-[10px] leading-5 text-sky-100/35">تستخدم المكالمة ميكروفون جهازك واتصال الإنترنت. يمكنك إنهاؤها في أي وقت.</p>
