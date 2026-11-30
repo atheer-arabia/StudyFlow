@@ -94,7 +94,7 @@ const GROUPS: { title: string; description: string; items: Item[] }[] = [
 ];
 
 function normalizeFeatureSearch(value: string): string {
-  return value.normalize('NFKC').toLocaleLowerCase('ar').replace(/[\\u064B-\\u065F\\u0670\\u0640]/g, '').trim();
+  return value.normalize('NFKC').toLocaleLowerCase('ar').replace(/[\u064B-\u065F\u0670\u0640]/g, '').trim();
 }
 
 export default function More() {
