@@ -85,7 +85,7 @@ async function chooseNativeVoice(gender: VoiceGender): Promise<number | undefine
       .filter(({ voice }) => voice.lang?.toLowerCase().startsWith('ar'));
     const hint = gender === 'female'
       ? /female|woman|zira|laila|hoda|ar.?female|أنثى|ليلى|هند/i
-      : /\\bmale\\b|\\bman\\b|david|hamdan|ar.?male|ذكر|عمر/i;
+      : /\bmale\b|\bman\b|david|hamdan|ar.?male|ذكر|عمر/i;
     return arabic.find(({ voice }) => hint.test(`${voice.name} ${voice.voiceURI}`))?.index;
   } catch {
     // Some Android TTS engines do not expose their installed voice catalogue.
@@ -138,7 +138,8 @@ export function speak(text: string, cb: { onEnd?: () => void; onError?: (msg: st
   // noticeably slow on common Android TTS engines.
   const baseRate = style === 'energetic' ? 1.04 : style === 'strong' ? 1 : 0.98;
   const rate = Math.min(1.5, Math.max(0.75, baseRate * (options.rate ?? 1)));
-  // When the installed engine does not expose gender-labelled voices, pitch provides a subtle fallback distinction; it is not a substitute for a genuinely different voice model.\n  const pitch = options.gender === 'female' ? (style === 'energetic' ? 1.1 : 1.05) : options.gender === 'male' ? (style === 'energetic' ? 0.98 : 0.93) : (style === 'energetic' ? 1.02 : 0.98);
+  // When the installed engine does not expose gender-labelled voices, pitch provides a subtle fallback distinction; it is not a substitute for a genuinely different voice model.
+  const pitch = options.gender === 'female' ? (style === 'energetic' ? 1.1 : 1.05) : options.gender === 'male' ? (style === 'energetic' ? 0.98 : 0.93) : (style === 'energetic' ? 1.02 : 0.98);
 
   const speakWithDeviceVoice = () => {
     if (id !== playbackId) return;
