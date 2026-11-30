@@ -91,6 +91,10 @@ public class StudyAlarmReceiver extends BroadcastReceiver {
         }
     }
 
+    public static void showTestNotification(Context context, String title, String body) {
+        showNotification(context, "__masar_test__", title, body);
+    }
+
     private static void showNotification(Context context, String id, String title, String label) {
         NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         if (manager == null) return;
