@@ -20,6 +20,7 @@ import {
 import type { LucideIcon } from 'lucide-react';
 import { Capacitor } from '@capacitor/core';
 import { useApp } from './store';
+import type { Branch, Grade } from './db';
 import { useHashRoute, type Route } from './lib/route';
 import Dashboard from './pages/Dashboard';
 import About from './pages/About';
@@ -183,6 +184,7 @@ export default function App() {
   const ready = useApp((s) => s.ready);
   const tick = useApp((s) => s.tick);
   const theme = useApp((s) => s.settings.theme);
+  const settings = useApp((s) => s.settings);
   const updateSettings = useApp((s) => s.updateSettings);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchText, setSearchText] = useState('');
@@ -277,6 +279,8 @@ export default function App() {
       </div>
     );
   }
+
+  if (!settings.branch || !settings.grade) return <FirstRunSetup />;
 
   const Page = PAGES[route];
 
@@ -400,6 +404,55 @@ export default function App() {
           })}
         </nav>
       </div>
+    </div>
+  );
+}
+
+
+function FirstRunSetup() {
+  const setBranch = useApp((s) => s.setBranch);
+  const [branch, setBranchChoice] = useState<Branch | null>(null);
+  const [grade, setGradeChoice] = useState<Grade | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const save = async () => {
+    if (!branch || !grade || saving) return;
+    setSaving(true);
+    setError(null);
+    try {
+      await setBranch(branch, grade);
+    } catch {
+      setError('تعذّر حفظ إعداداتك. حاول مرة أخرى.');
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div className="grid min-h-screen place-items-center bg-base px-4 py-8" dir="rtl">
+      <section className="card w-full max-w-lg space-y-6 p-6 sm:p-8" aria-labelledby="first-run-title">
+        <div className="flex items-center gap-3">
+          <img src="/icon.svg" alt="" width="54" height="54" className="h-14 w-14 rounded-2xl" />
+          <div><p className="text-xs font-bold tracking-widest text-accent" dir="ltr">MASAR · ATHEER</p><h1 id="first-run-title" className="mt-1 text-2xl font-black">لنضبط مسارك الدراسي</h1></div>
+        </div>
+        <p className="text-sm leading-7 text-muted">اختر مرحلتك وفرعك حتى يعرض التطبيق المواد والأدوات المناسبة. لن نفترض الفرع أو الصف نيابةً عنك.</p>
+        <div className="space-y-3">
+          <h2 className="font-bold">ما فرعك في البكالوريا؟</h2>
+          <div className="grid grid-cols-2 gap-2">
+            <button type="button" aria-pressed={branch === 'literary'} onClick={() => setBranchChoice('literary')} className={`btn ${branch === 'literary' ? 'btn-primary' : 'btn-ghost'}`}>الفرع الأدبي</button>
+            <button type="button" aria-pressed={branch === 'scientific'} onClick={() => setBranchChoice('scientific')} className={`btn ${branch === 'scientific' ? 'btn-primary' : 'btn-ghost'}`}>الفرع العلمي</button>
+          </div>
+        </div>
+        <div className="space-y-3">
+          <h2 className="font-bold">ما صفّك الدراسي؟</h2>
+          <div className="grid grid-cols-3 gap-2">
+            {([10, 11, 12] as Grade[]).map((value) => <button key={value} type="button" aria-pressed={grade === value} onClick={() => setGradeChoice(value)} className={`btn ${grade === value ? 'btn-primary' : 'btn-ghost'}`}>{value === 10 ? 'الأول الثانوي' : value === 11 ? 'الثاني الثانوي' : 'الثالث الثانوي'}</button>)}
+          </div>
+        </div>
+        {error && <p role="alert" className="text-sm text-bad">{error}</p>}
+        <button type="button" className="btn btn-primary w-full" disabled={!branch || !grade || saving} onClick={() => void save()}>{saving ? 'جارٍ حفظ إعداداتك…' : 'ابدأ استخدام مسار'}</button>
+        <p className="text-center text-xs text-muted">يمكنك تغيير هذه الإعدادات لاحقاً من قسم البكالوريا.</p>
+      </section>
     </div>
   );
 }
