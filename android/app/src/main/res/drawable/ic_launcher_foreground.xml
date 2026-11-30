@@ -4,15 +4,19 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Keep the complete emblem inside Android's adaptive-icon safe zone. -->
-    <path android:fillColor="#071A31" android:pathData="M22,61 Q39,55 54,68 Q69,55 86,61 L86,83 Q69,77 54,91 Q39,77 22,83 Z"/>
-    <path android:fillColor="#EAF8FF" android:pathData="M27,64 Q42,60 51,71 L51,84 Q40,75 27,79 Z"/>
-    <path android:fillColor="#B9E6F7" android:pathData="M81,64 Q66,60 57,71 L57,84 Q68,75 81,79 Z"/>
-    <path android:strokeColor="#D6A642" android:strokeWidth="2" android:fillColor="#00000000" android:pathData="M54,69 L54,88"/>
-    <path android:strokeColor="#031022" android:strokeWidth="12" android:strokeLineCap="round" android:fillColor="#00000000" android:pathData="M39,63 C29,53 38,44 50,38 C60,33 66,27 66,21"/>
-    <path android:strokeColor="#20A9DC" android:strokeWidth="7" android:strokeLineCap="round" android:fillColor="#00000000" android:pathData="M39,63 C29,53 38,44 50,38 C60,33 66,27 66,21"/>
-    <path android:fillColor="#E5B64D" android:pathData="M58,27 L67,15 L77,28 L67,25 Z"/>
-    <path android:fillColor="#0B2441" android:pathData="M30,37 L54,27 L78,37 L54,48 Z"/>
-    <path android:strokeColor="#E9BC5C" android:strokeWidth="2.5" android:strokeLineCap="round" android:fillColor="#00000000" android:pathData="M37,40 L37,50 Q54,58 71,50 L71,40"/>
-    <path android:fillColor="#FFF0AD" android:pathData="M79,48 L82,55 L89,58 L82,61 L79,68 L76,61 L69,58 L76,55 Z"/>
+    <!-- Adaptive foreground: all artwork stays inside the centered safe zone. -->
+    <path android:fillColor="#073B83" android:pathData="M14,15 Q54,2 94,15 L94,93 Q54,105 14,93 Z"/>
+    <path android:fillColor="#0A67B2" android:pathData="M17,17 Q54,7 91,17 L91,91 Q54,101 17,91 Z"/>
+    <path android:fillColor="#08AFC2" android:fillAlpha="0.35" android:pathData="M54,10 A40,40 0,0 1,94 50 L94,90 Q75,98 54,98 Z"/>
+    <path android:fillColor="#06275B" android:pathData="M20,61 Q38,54 53,67 Q69,54 88,61 L88,82 Q69,76 54,91 Q39,76 20,82 Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M24,62 Q40,58 51,70 L51,83 Q39,75 24,79 Z"/>
+    <path android:fillColor="#BDEBFA" android:pathData="M84,62 Q68,58 57,70 L57,83 Q69,75 84,79 Z"/>
+    <path android:strokeColor="#E5B34A" android:strokeWidth="2.5" android:strokeLineCap="round" android:fillColor="#00000000" android:pathData="M54,69 L54,88"/>
+    <path android:strokeColor="#06275B" android:strokeWidth="10" android:strokeLineCap="round" android:fillColor="#00000000" android:pathData="M35,62 C27,51 35,42 48,35 C59,29 65,23 66,17"/>
+    <path android:strokeColor="#27BDE4" android:strokeWidth="6" android:strokeLineCap="round" android:fillColor="#00000000" android:pathData="M35,62 C27,51 35,42 48,35 C59,29 65,23 66,17"/>
+    <path android:strokeColor="#082D68" android:strokeWidth="8" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" android:pathData="M61,23 L69,12 L79,24 L70,22 Q72,35 62,43"/>
+    <path android:strokeColor="#FFD65B" android:strokeWidth="4" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" android:pathData="M61,23 L69,12 L79,24 L70,22 Q72,35 62,43"/>
+    <path android:fillColor="#06275B" android:pathData="M31,33 L54,23 L78,33 L54,45 Z"/>
+    <path android:strokeColor="#F8D36F" android:strokeWidth="2.5" android:strokeLineCap="round" android:fillColor="#00000000" android:pathData="M37,36 L37,47 Q54,55 71,47 L71,36"/>
+    <path android:fillColor="#FFF0AD" android:pathData="M81,43 L84,51 L92,54 L84,57 L81,65 L78,57 L70,54 L78,51 Z"/>
 </vector>
