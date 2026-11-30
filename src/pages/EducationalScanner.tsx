@@ -71,7 +71,7 @@ export default function EducationalScanner() {
         continue;
       }
       const viewport = page.getViewport({ scale: 1.8 });
-      const canvas = document.createElement('canvas');
+      const canvas = window.document.createElement('canvas');
       const context = canvas.getContext('2d');
       if (!context) throw new Error('تعذّر تجهيز الصفحة للتعرف الضوئي.');
       canvas.width = Math.ceil(viewport.width);
