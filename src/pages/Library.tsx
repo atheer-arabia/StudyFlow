@@ -2,6 +2,7 @@ import { useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'rea
 import { ExternalLink, FileText, Plus, Trash2 } from 'lucide-react';
 import { useApp } from '../store';
 import { Empty, PageTitle, SubjectSelect } from '../components/ui';
+import PdfReader from '../components/PdfReader';
 
 const MAX_MB = 200;
 
@@ -25,6 +26,7 @@ export default function Library() {
   const [search, setSearch] = useState('');
   const [message, setMessage] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [activePdf, setActivePdf] = useState<{ title: string; blob: Blob } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const grouped = useMemo(() => {
@@ -79,13 +81,17 @@ export default function Library() {
     );
   };
 
-  const open = async (id: number) => {
-    const blob = await getBookBlob(id);
-    if (!blob) return setMessage({ kind: 'err', text: 'الملف غير موجود' });
-    const url = URL.createObjectURL(new Blob([blob], { type: 'application/pdf' }));
-    window.open(url, '_blank', 'noopener');
-    // نُبقي العنوان صالحاً مدة كافية لتحميل العارض
-    window.setTimeout(() => URL.revokeObjectURL(url), 5 * 60_000);
+  const open = async (id: number, bookTitle: string) => {
+    try {
+      const blob = await getBookBlob(id);
+      if (!blob || blob.size === 0) {
+        setMessage({ kind: 'err', text: 'ملف الكتاب غير موجود أو فارغ. أعد إضافته إلى المكتبة.' });
+        return;
+      }
+      setActivePdf({ title: bookTitle, blob: new Blob([blob], { type: 'application/pdf' }) });
+    } catch {
+      setMessage({ kind: 'err', text: 'تعذّر تحميل الكتاب من التخزين المحلي. تحقق من مساحة الجهاز ثم أعد المحاولة.' });
+    }
   };
 
   const confirmRemove = (id: number, t: string) => {
@@ -183,7 +189,7 @@ export default function Library() {
                           {formatSize(b.size)}
                         </p>
                       </div>
-                      <button type="button" className="btn btn-ghost !px-3 !py-1.5" onClick={() => void open(b.id)}>
+                      <button type="button" className="btn btn-ghost !px-3 !py-1.5" onClick={() => void open(b.id, b.title)}>
                         <ExternalLink size={15} /> فتح
                       </button>
                       <button
@@ -202,6 +208,7 @@ export default function Library() {
           </section>
         ))
       )}
+      {activePdf && <PdfReader file={activePdf.blob} title={activePdf.title} onClose={() => setActivePdf(null)} />}
     </div>
   );
 }
