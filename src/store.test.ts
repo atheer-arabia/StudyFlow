@@ -75,7 +75,7 @@ describe('store', () => {
     await new Promise((resolve) => setTimeout(resolve, 20));
     const saved = await db.settings.get('app');
     expect(saved?.timerSnapshot?.running).toBe(true);
-    expect(saved?.timerSnapshot?.endAt).toBeGreaterThan(Date.now());
+    expect(saved?.timerSnapshot?.endAt ?? 0).toBeGreaterThan(Date.now());
 
     await useApp.getState().init();
     const restored = useApp.getState().timer;
