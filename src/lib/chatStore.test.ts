@@ -62,9 +62,12 @@ describe('chat extra-usage consent', () => {
 
   it('does not restore a saved conversation after the user clears it during loading', async () => {
     let resolveRead: (value: { key: string; messages: { role: 'user' | 'assistant'; content: string }[]; at: number } | undefined) => void = () => undefined;
-    const getSpy = vi.spyOn(db.chatLogs, 'get').mockImplementation(() => new Promise((resolve) => {
-      resolveRead = resolve as typeof resolveRead;
-    }));
+    const delayedRead = new Promise<{ key: string; messages: { role: 'user' | 'assistant'; content: string }[]; at: number } | undefined>((resolve) => {
+      resolveRead = resolve;
+    });
+    const getSpy = vi.spyOn(db.chatLogs, 'get').mockImplementation(
+      () => delayedRead as ReturnType<typeof db.chatLogs.get>,
+    );
 
     const loading = useChat.getState().load();
     useChat.getState().clear();
