@@ -152,7 +152,7 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
       speak('أنا دليل، مساعدك الذكي في مسار. تفضل، كيف أستطيع مساعدتك؟', {
         onEnd: () => { if (activeRef.current) startListeningRef.current(); },
         onError: message => { if (activeRef.current) { setError(message); setPhase('error'); } },
-      }, { gender: settings.voiceGender ?? 'any', style: settings.voiceStyle ?? 'soft' });
+      }, { gender: settings.voiceGender ?? 'any', style: settings.voiceStyle ?? 'soft', rate: settings.voiceRate ?? 1 });
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'تعذّر تهيئة الصوت. تحقق من أذونات الميكروفون وخدمة الصوت.');
       setPhase('error');
