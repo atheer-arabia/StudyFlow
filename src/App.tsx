@@ -51,6 +51,7 @@ const Help = lazy(() => import('./pages/Help'));
 const Today = lazy(() => import('./pages/Today'));
 const University = lazy(() => import('./pages/University'));
 const UniversityGuide = lazy(() => import('./pages/UniversityGuide'));
+const EducationalScanner = lazy(() => import('./pages/EducationalScanner'));
 const Medical = lazy(() => import('./pages/Medical'));
 const PronunciationCoach = lazy(() => import('./pages/PronunciationCoach'));
 
@@ -71,6 +72,7 @@ const PAGE_HINTS: Partial<Record<Route, string>> = {
   today: 'هذه لوحة مختصرة تجمع مهامك ومراجعاتك ووقت تركيزك لهذا اليوم.',
   university: 'مساحة مخصصة لتنظيم مقرراتك ومحاضراتك وتكليفاتك وامتحاناتك الجامعية.',
   'university-guide': 'ابحث عن الجامعات والمعاهد السورية وراجع مصادر بياناتها وحالة التحقق منها.',
+  scanner: 'حوّل صور الصفحات وملفات PDF إلى نص قابل للبحث والنسخ باستخدام التعرف الضوئي على الحروف.',
   medical: 'قسم طبي متخصص لطلاب الطب البشري وطب الأسنان والصيدلة والتمريض.',
   pronunciation: 'تدرّب على مخارج الحروف العربية، واستمع إلى النماذج وكرّر بصوتك.'
 };
@@ -79,6 +81,7 @@ const SEARCH_PAGES: { route: Route; label: string; keywords: string }[] = [
   { route: 'home', label: 'الرئيسية', keywords: 'ملخص تقدم اليوم' },
   { route: 'university', label: 'مساحة طلاب الجامعة', keywords: 'جامعة مقررات محاضرات تكليفات أبحاث معدل تدريب تخرج' },
   { route: 'university-guide', label: 'المرشد الجامعي السوري', keywords: 'دليل الجامعات السورية حكومية خاصة معاهد مفاضلة تخصصات قبول' },
+  { route: 'scanner', label: 'الماسح التعليمي الذكي', keywords: 'مسح ضوئي OCR صورة ورقة PDF استخراج نص تصوير صفحات' },
   { route: 'medical', label: 'MASAR MEDICAL', keywords: 'طب بشري أسنان صيدلة تمريض مصطلحات طبية محاضرات سريري' },
   { route: 'pronunciation', label: 'مدرّب مخارج الحروف', keywords: 'النطق مخارج الحروف تدريب صوت قراءة فصحى' }, 
   { route: 'today', label: 'يومي الدراسي', keywords: 'مهام اليوم مراجعات مستحقة وقت التركيز' },
@@ -147,6 +150,7 @@ const PAGES: Record<Route, ComponentType<any>> = {
   today: Today,
   university: University,
   'university-guide': UniversityGuide,
+  scanner: EducationalScanner,
   medical: Medical,
   pronunciation: PronunciationCoach,
 };
