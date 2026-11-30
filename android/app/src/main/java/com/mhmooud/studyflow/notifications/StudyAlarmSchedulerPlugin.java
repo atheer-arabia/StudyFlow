@@ -19,6 +19,55 @@ import org.json.JSONObject;
 
 @CapacitorPlugin(name = "StudyAlarmScheduler")
 public class StudyAlarmSchedulerPlugin extends Plugin {
+    private static final String TIMER_ALARM_ID = "__masar_timer_completion__";
+
+    @PluginMethod
+    public void scheduleTimerCompletion(PluginCall call) {
+        long endAt = call.getLong("endAt", 0L);
+        if (endAt <= System.currentTimeMillis()) {
+            call.reject("Timer end time must be in the future");
+            return;
+        }
+        Context context = getContext();
+        Intent intent = new Intent(context, StudyAlarmReceiver.class);
+        intent.putExtra("alarmId", TIMER_ALARM_ID);
+        intent.putExtra("oneShot", true);
+        intent.putExtra("title", call.getString("title", "انتهى المؤقت"));
+        intent.putExtra("label", call.getString("body", "انتهت جلسة المؤقّت."));
+
+        int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) flags |= PendingIntent.FLAG_IMMUTABLE;
+        PendingIntent pending = PendingIntent.getBroadcast(context, TIMER_ALARM_ID.hashCode(), intent, flags);
+        AlarmManager manager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        if (manager == null) {
+            call.reject("Alarm service is unavailable");
+            return;
+        }
+        manager.cancel(pending);
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && manager.canScheduleExactAlarms()) {
+                manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, endAt, pending);
+            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, endAt, pending);
+            } else {
+                manager.setExact(AlarmManager.RTC_WAKEUP, endAt, pending);
+            }
+        } catch (SecurityException error) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, endAt, pending);
+            } else {
+                manager.set(AlarmManager.RTC_WAKEUP, endAt, pending);
+            }
+        }
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void cancelTimerCompletion(PluginCall call) {
+        StudyAlarmReceiver.cancelAlarm(getContext(), TIMER_ALARM_ID);
+        call.resolve();
+    }
+
     @PluginMethod
     public void checkExactAlarmPermission(PluginCall call) {
         boolean granted = true;
