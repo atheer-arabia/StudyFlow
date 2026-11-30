@@ -59,7 +59,16 @@ function dataUrlToBlob(dataUrl: string): Blob {
 /** ينشئ نسخة v2؛ ملفات PDF اختيارية لتقليل حجم النسخة عند الحاجة. */
 export async function exportBackup(includeBookFiles = false): Promise<string> {
   const tables: Record<string, unknown[]> = {};
-  for (const name of BACKUP_TABLES) tables[name] = await db.table(name).toArray();
+  for (const name of BACKUP_TABLES) {
+    const rows = await db.table(name).toArray();
+    // Timer deadlines are device-local transient state and must not migrate in backups.
+    tables[name] = name === 'settings'
+      ? rows.map((row) => {
+          const { timerSnapshot: _timerSnapshot, ...settings } = row as Record<string, unknown>;
+          return settings;
+        })
+      : rows;
+  }
 
   // Metadata is always included so a backup without PDFs still restores the user's library.
   tables.books = await db.books.toArray();
@@ -136,7 +145,15 @@ export async function importBackup(file: BackupFile): Promise<void> {
       const table = db.table(name);
       await table.clear();
       const rows = file.tables[name];
-      if (rows.length > 0) await table.bulkPut(rows);
+      if (rows.length > 0) {
+        const safeRows = name === 'settings'
+          ? rows.map((row) => {
+              const { timerSnapshot: _timerSnapshot, ...settings } = row as Record<string, unknown>;
+              return settings;
+            })
+          : rows;
+        await table.bulkPut(safeRows);
+      }
     }
 
     if (includesBookMetadata) {
