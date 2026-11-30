@@ -18,7 +18,7 @@ const duration = (n: number) => String(Math.floor(n / 60)).padStart(2, '0') + ':
 export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose: () => void }) {
   const settings = useApp(s => s.settings);
   const updateSettings = useApp(s => s.updateSettings);
-  const { messages } = useChat();
+  const { messages, extraUsagePending, continueWithExtraUsage, cancelExtraUsage } = useChat();
   const [active, setActive] = useState(false);
   const [phase, setPhase] = useState<Phase>('idle');
   const [error, setError] = useState<string | null>(null);
@@ -103,6 +103,11 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
     const before = chat.messages.length;
     await chat.send(heard);
     if (!activeRef.current) return;
+    if (useChat.getState().extraUsagePending) {
+      setError('وصلت إلى حد الاستخدام المجاني. اختر المتابعة بموافقتك أو الإلغاء؛ لن أستخدم الرصيد الإضافي تلقائياً.');
+      setPhase('error');
+      return;
+    }
     const added = useChat.getState().messages.slice(before);
     const reply = [...added].reverse().find(item => item.role === 'assistant');
     if (!reply) {
@@ -115,7 +120,7 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
     speak(reply.content, {
       onEnd: () => { if (!activeRef.current) return; if (micMutedRef.current) setPhase('paused'); else startListeningRef.current(); },
       onError: message => { if (activeRef.current) { setError(message); setPhase('error'); } },
-    }, { gender: settings.voiceGender ?? 'any', style: settings.voiceStyle ?? 'soft' });
+    }, { gender: settings.voiceGender ?? 'any', style: settings.voiceStyle ?? 'soft', rate: settings.voiceRate ?? 1 });
   };
 
   const startCall = async () => {
@@ -295,6 +300,30 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
         </main>
 
         <footer className="shrink-0 border-t border-white/10 pb-2 pt-3">
+          {extraUsagePending && (
+            <div className="mb-3 rounded-xl border border-amber-200/25 bg-amber-300/10 p-3">
+              <p className="text-sm font-bold text-amber-100">انتهى حد الاستخدام المجاني</p>
+              <p className="mt-1 text-xs leading-5 text-amber-100/70">يتطلب إكمال الرد موافقتك على استخدام الرصيد الإضافي.</p>
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                <button type="button" className="rounded-lg bg-amber-200 px-3 py-2 text-xs font-bold text-slate-950" onClick={async () => {
+                  const before = useChat.getState().messages.length;
+                  await continueWithExtraUsage();
+                  const state = useChat.getState();
+                  if (state.error) { setError(state.error); setPhase('error'); return; }
+                  const reply = [...state.messages.slice(before)].reverse().find(item => item.role === 'assistant');
+                  if (!reply) { setError('لم يصل رد من دليل بعد الموافقة.'); setPhase('error'); return; }
+                  setError(null);
+                  if (speakerMutedRef.current) { setPhase('idle'); return; }
+                  setPhase('speaking');
+                  speak(reply.content, {
+                    onEnd: () => { if (!activeRef.current) return; if (micMutedRef.current) setPhase('paused'); else startListeningRef.current(); },
+                    onError: message => { if (activeRef.current) { setError(message); setPhase('error'); } },
+                  }, { gender: settings.voiceGender ?? 'any', style: settings.voiceStyle ?? 'soft', rate: settings.voiceRate ?? 1 });
+                }}>الموافقة والمتابعة</button>
+                <button type="button" className="rounded-lg border border-white/15 px-3 py-2 text-xs font-bold text-white" onClick={() => { cancelExtraUsage(); setError('تم إيقاف الطلب دون استخدام الرصيد الإضافي.'); setPhase('idle'); }}>إلغاء</button>
+              </div>
+            </div>
+          )}
           {error && <div role="alert" className="mb-3 rounded-xl border border-red-300/20 bg-red-400/10 px-3 py-2.5 text-center text-xs leading-6 text-red-100">{error}</div>}
           {active && phase === 'error' && !micMuted && <button type="button" onClick={() => startListeningRef.current()} className="mb-3 flex w-full items-center justify-center gap-2 rounded-xl border border-sky-200/25 bg-sky-300/10 px-4 py-2.5 text-sm font-bold text-sky-100"><Mic size={16} /> إعادة الاستماع</button>}
           {active && phase === 'speaking' && !speakerMuted && <button type="button" onClick={interrupt} className="mb-3 flex w-full items-center justify-center gap-2 rounded-xl border border-cyan-200/25 bg-cyan-300/10 px-4 py-2.5 text-sm font-bold text-cyan-100"><Mic size={16} /> قاطع دليل وتحدث</button>}
