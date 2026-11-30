@@ -119,9 +119,9 @@ export default function SettingsPage() {
               <label className="space-y-1 text-xs text-muted">
                 <span>نوع الصوت</span>
                 <select className="input" value={settings.voiceGender ?? 'any'} onChange={(e) => void update({ voiceGender: e.target.value as VoiceGender })}>
-                  <option value="any">تلقائي</option>
-                  <option value="female">أنثى</option>
-                  <option value="male">ذكر</option>
+                  <option value="any">تلقائي حسب الجهاز</option>
+                  <option value="female">نسائي هادئ وفخم</option>
+                  <option value="male">رجالي هادئ وفخم</option>
                 </select>
               </label>
               <label className="space-y-1 text-xs text-muted">
