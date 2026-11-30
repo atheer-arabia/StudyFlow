@@ -59,6 +59,13 @@ export default function Assistant({ onCallOpen }: { onCallOpen: () => void }) {
 
   useEffect(() => {
     void useChat.getState().load();
+    try {
+      const prefill = localStorage.getItem('masar-assistant-prefill');
+      if (prefill) {
+        setText(prefill);
+        localStorage.removeItem('masar-assistant-prefill');
+      }
+    } catch { /* التخزين المحلي غير متاح؛ يمكن لصق النص يدويًا. */ }
   }, []);
 
   // نوقف القراءة والاستماع عند مغادرة الصفحة
