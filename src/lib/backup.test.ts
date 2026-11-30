@@ -59,6 +59,39 @@ describe('backup', () => {
     expect((await db.books.get(bookId))?.fileName).toBe('sample.pdf');
   });
 
+  it('always restores book metadata even when PDF files are excluded', async () => {
+    const bookId = await db.books.add({
+      subjectId: null, title: 'كتاب بلا مرفق', unit: 'الوحدة الأولى', lesson: 'الدرس الأول',
+      fileName: 'book.pdf', size: 100, addedAt: 10,
+    });
+    await db.bookFiles.put({ bookId, blob: new Blob(['%PDF-test'], { type: 'application/pdf' }) });
+
+    const backup = parseBackup(await exportBackup(false));
+    expect(backup.version).toBe(3);
+    expect(backup.tables.books).toHaveLength(1);
+    expect(backup.bookFiles).toBeUndefined();
+
+    await db.books.clear();
+    await db.bookFiles.clear();
+    await importBackup(backup);
+
+    expect((await db.books.get(bookId))?.title).toBe('كتاب بلا مرفق');
+    expect(await db.bookFiles.count()).toBe(0);
+  });
+
+  it('preserves matching local PDFs when restoring a metadata-only backup', async () => {
+    const bookId = await db.books.add({
+      subjectId: null, title: 'كتاب محلي', unit: '', lesson: '',
+      fileName: 'local.pdf', size: 9, addedAt: 20,
+    });
+    await db.bookFiles.put({ bookId, blob: new Blob(['%PDF-local'], { type: 'application/pdf' }) });
+
+    await useApp.getState().importBackupText(await exportBackup(false));
+
+    expect(await db.books.get(bookId)).toBeTruthy();
+    expect(await db.bookFiles.get(bookId)).toBeTruthy();
+  });
+
   it('keeps MASAR MEDICAL records out of backups and preserves them on restore', async () => {
     await db.medicalCards.add({
       cardKey: 'medical-card-private', college: 'Medicine', year: '1', subject: 'Anatomy',
