@@ -95,8 +95,8 @@ export const useChat = create<ChatState>((set, get) => ({
 
   send: async (text) => {
     const content = text.trim();
-    const requestGeneration = ++chatRequestGeneration;
     if (!content || get().loading) return;
+    const requestGeneration = ++chatRequestGeneration;
     const messages = [...get().messages, { role: 'user' as const, content }];
     set({ messages, loading: true, error: null, extraUsagePending: false });
     // Save the unanswered prompt locally before any network request; retry survives app closure.
@@ -192,8 +192,11 @@ export const useChat = create<ChatState>((set, get) => ({
 
   load: async () => {
     if (get().messages.length > 0) return;
+    const requestGeneration = chatRequestGeneration;
     const log = await db.chatLogs.get('main').catch(() => undefined);
-    if (log && get().messages.length === 0) set({ messages: log.messages });
+    if (requestGeneration === chatRequestGeneration && log && get().messages.length === 0) {
+      set({ messages: log.messages });
+    }
   },
 }));
 
