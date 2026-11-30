@@ -9,7 +9,7 @@ import { toDateKey } from '../lib/utils';
 
 type NativeNotificationPermission = { granted: boolean };
 const NativeNotificationPermission = registerPlugin<{ checkNotificationsPermission(): Promise<NativeNotificationPermission>; requestNotificationsPermission(): Promise<NativeNotificationPermission>; }>('NotificationPermission');
-const NativeStudyAlarms = registerPlugin<{ scheduleDailyAlarms(options: { alarms: Alarm[] }): Promise<{ scheduled: number }>; cancelAllAlarms(): Promise<void>; checkExactAlarmPermission(): Promise<{ granted: boolean }>; requestExactAlarmPermission(): Promise<{ granted: boolean }>; scheduleTimerCompletion(options: { endAt: number; title: string; body: string }): Promise<void>; cancelTimerCompletion(): Promise<void>; }>('StudyAlarmScheduler');
+const NativeStudyAlarms = registerPlugin<{ scheduleDailyAlarms(options: { alarms: Alarm[] }): Promise<{ scheduled: number }>; cancelAllAlarms(): Promise<void>; checkExactAlarmPermission(): Promise<{ granted: boolean }>; requestExactAlarmPermission(): Promise<{ granted: boolean }>; scheduleTimerCompletion(options: { endAt: number; title: string; body: string }): Promise<void>; cancelTimerCompletion(): Promise<void>; showTestNotification(options: { title: string; body: string }): Promise<void>; }>('StudyAlarmScheduler');
 
 const SNOOZE_MS = 5 * 60_000;
 const MAX_ALARMS = 8;
@@ -119,7 +119,11 @@ export default function Alarms() {
         onClick={() => {
           primeAudio();
           if (soundEnabled) speak('هذا اختبار لمنبّه مسار. الصوت يعمل بشكل صحيح.', {}, { gender: voiceGender, style: voiceStyle, rate: voiceRate });
-          void notify('اختبار منبّه مسار', 'تم إرسال إشعار تجريبي من التطبيق.');
+          if (Capacitor.isNativePlatform()) {
+            void NativeStudyAlarms.showTestNotification({ title: 'اختبار منبّه مسار', body: 'تم إرسال إشعار تجريبي من التطبيق.' }).catch(() => {});
+          } else {
+            void notify('اختبار منبّه مسار', 'تم إرسال إشعار تجريبي من التطبيق.');
+          }
         }}
       >
         <BellRing size={16} /> اختبار المنبّه والصوت
