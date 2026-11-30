@@ -744,6 +744,12 @@ async function handlePost(request: Request): Promise<Response> {
   const videoAsk = typeof body === 'object' && body !== null && (body as { videoAsk?: unknown }).videoAsk === true;
   if (videoAsk && !attachment) return json({ error: 'أرفق نص ترجمة الفيديو أولاً.' }, 400);
 
+  const consentToken = typeof body === 'object' && body !== null
+    && typeof (body as { extraUsageConsentToken?: unknown }).extraUsageConsentToken === 'string'
+    ? (body as { extraUsageConsentToken: string }).extraUsageConsentToken
+    : '';
+  let extraUsageConsent = false;
+
   const limited = await overLimit(clientIp(request));
   if (limited === null) {
     return json({ error: 'تعذّر التحقق من حدّ الاستخدام حالياً. حاول لاحقاً.' }, 503);
@@ -773,11 +779,6 @@ async function handlePost(request: Request): Promise<Response> {
     ? '\n\nيمكنك استخدام أداة البحث على الويب عند الحاجة إلى معلومة حديثة أو تحقق من مصدر. لا تبحث عن كل سؤال؛ قرر بحسب الحاجة. عند استخدام البحث، اذكر المصادر بروابط واضحة، وافصل بين ما وجدته في المصادر وما هو شرحك، ولا تخترع نتائج أو روابط.'
     : '');
 
-  const consentToken = typeof body === 'object' && body !== null
-    && typeof (body as { extraUsageConsentToken?: unknown }).extraUsageConsentToken === 'string'
-    ? (body as { extraUsageConsentToken: string }).extraUsageConsentToken
-    : '';
-  let extraUsageConsent = false;
   const started = Date.now();
   let upstream: Response | null = null;
 
