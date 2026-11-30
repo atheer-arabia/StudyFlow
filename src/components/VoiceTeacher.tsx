@@ -16,7 +16,7 @@ const COPY: Record<Phase, { title: string; hint: string }> = {
 const duration = (n: number) => String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
 
 export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const settings = useApp(s => s.settings);
+  const settings = useApp(s => s.settings);\n  const updateSettings = useApp(s => s.updateSettings);
   const { messages } = useChat();
   const [active, setActive] = useState(false);
   const [phase, setPhase] = useState<Phase>('idle');
@@ -264,6 +264,14 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
           </div>
           <h1 className="text-2xl font-bold">دليل</h1>
           <p className="mt-1 text-xs text-sky-100/50">مساعدك الذكي في مسار</p>
+          <div className="mt-3 w-full max-w-xs">
+            <p className="mb-2 text-center text-[11px] font-semibold text-sky-100/60">اختر صوت دليل</p>
+            <div className="grid grid-cols-2 gap-2">
+              <button type="button" aria-pressed={settings.voiceGender === 'male'} onClick={() => void updateSettings({ voiceGender: 'male' })} className={'rounded-xl border px-2 py-2.5 text-xs font-bold transition ' + (settings.voiceGender === 'male' ? 'border-sky-200/50 bg-sky-300/20 text-white' : 'border-white/10 bg-white/[0.04] text-sky-100/65')}>صوت رجالي</button>
+              <button type="button" aria-pressed={settings.voiceGender === 'female'} onClick={() => void updateSettings({ voiceGender: 'female' })} className={'rounded-xl border px-2 py-2.5 text-xs font-bold transition ' + (settings.voiceGender === 'female' ? 'border-sky-200/50 bg-sky-300/20 text-white' : 'border-white/10 bg-white/[0.04] text-sky-100/65')}>صوت نسائي</button>
+            </div>
+            <p className="mt-1.5 text-center text-[10px] text-sky-100/35">يُطبّق الاختيار على الرد التالي</p>
+          </div>
           <div className="mt-4 flex w-full max-w-xs items-center justify-center gap-2 rounded-full border border-sky-200/15 bg-sky-200/[0.07] px-4 py-3" role="status" aria-live="polite">
             <span className={'h-2 w-2 rounded-full ' + (active ? 'bg-sky-300' : 'bg-white/30')} />
             <span className="text-sm font-bold">{copy.title}</span>
