@@ -25,6 +25,20 @@ describe('backup', () => {
     expect(useApp.getState().subjects.length).toBeGreaterThan(0);
   });
 
+  it('does not export or restore a device-local running timer deadline', async () => {
+    await db.settings.update('app', {
+      timerSnapshot: {
+        mode: 'focus', running: true, endAt: Date.now() + 60_000,
+        remainingMs: 60_000, subjectId: null, cycles: 2,
+      },
+    });
+    const backup = parseBackup(await exportBackup());
+    expect((backup.tables.settings[0] as Record<string, unknown>).timerSnapshot).toBeUndefined();
+
+    await importBackup(backup);
+    expect((await db.settings.get('app'))?.timerSnapshot).toBeUndefined();
+  });
+
   it('optionally restores PDF book files when they are included', async () => {
     const bookId = await db.books.add({
       subjectId: null, title: 'كتاب تجريبي', unit: '', lesson: '',
