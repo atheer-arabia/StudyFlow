@@ -24,6 +24,10 @@ export default function UniversityGuide() {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
   const [governorate, setGovernorate] = useState('all');
+  const [literaryTotal, setLiteraryTotal] = useState('');
+  const parsedLiteraryTotal = literaryTotal.trim() === '' ? null : Number(literaryTotal);
+  const literaryTotalValid = parsedLiteraryTotal !== null && Number.isFinite(parsedLiteraryTotal) && parsedLiteraryTotal >= 0 && parsedLiteraryTotal <= 2200;
+  const literaryPercentage = literaryTotalValid ? (parsedLiteraryTotal! / 2200) * 100 : null;
 
   const governorates = useMemo(
     () => Array.from(new Set(seed.records.map((item) => item.governorate))).sort((a, b) => a.localeCompare(b, 'ar')),
@@ -117,11 +121,22 @@ export default function UniversityGuide() {
         <div className="rounded-2xl border border-dashed border-line p-8 text-center text-sm text-muted">لا توجد مؤسسات مطابقة. جرّب تغيير البحث أو عوامل التصفية.</div>
       )}
 
+      <section className="card space-y-3 !p-4">
+        <h2 className="font-bold">تحويل المجموع الأدبي إلى نسبة مئوية</h2>
+        <p className="text-xs leading-6 text-muted">وفق إعلان الوزارة رقم 3 لعام 2026، يُحسب المجموع التفاضلي من 2200 بعد حذف علامة اللغة الأجنبية الأدنى، ثم يُحوّل إلى معدل مئوي. أدخل المجموع بعد تطبيق الحذف؛ هذه الأداة تحوّل المجموع فقط ولا تتنبأ بالقبول.</p>
+        <label className="block text-xs font-semibold" htmlFor="literary-total">المجموع التفاضلي بعد حذف اللغة الأجنبية الأدنى (من 2200)</label>
+        <input id="literary-total" className="input" type="number" min="0" max="2200" step="0.01" inputMode="decimal" value={literaryTotal} onChange={(event) => setLiteraryTotal(event.target.value)} placeholder="مثال: 1650" />
+        {literaryTotal.trim() !== '' && !literaryTotalValid && <p className="text-xs text-red-500">أدخل رقمًا بين 0 و2200.</p>}
+        {literaryPercentage !== null && <div className="rounded-xl border border-line bg-card/60 p-3"><span className="text-xs text-muted">النسبة المئوية المحسوبة</span><strong className="mt-1 block text-2xl tabular-nums">{literaryPercentage.toFixed(2)}%</strong></div>}
+        <p className="text-[11px] leading-5 text-muted">يجب استخدام علامة اللغة الأجنبية الأعلى للتفاضل في أقسام اللغات، وقد تفرض رغبات أخرى علامات اختصاصية أو اختبارات مسبقة. لا تُعد النسبة وحدها إثباتًا للأهلية أو القبول.</p>
+      </section>
+
       <section className="card space-y-2 !p-4">
         <h2 className="font-bold">المفاضلة 2026–2027</h2>
         <p className="text-xs leading-6 text-muted">صدرت إعلانات المفاضلة العامة للعام 2026–2027، ومنها إعلان مستقل للفرع الأدبي وإعلان للجامعات الخاصة. يجري تجهيز استخراج الجداول وربط كل حد قبول بنوع المفاضلة والفرع والسنة؛ لا تُعرض أرقام قبول غير مدققة في هذه المرحلة.</p>
         <div className="flex flex-wrap gap-3 text-xs">
-          <a className="font-semibold text-accent underline" href="https://t.me/s/SyMOHEASR/13291" target="_blank" rel="noreferrer">إعلان الوزارة على تلغرام</a>
+          <a className="font-semibold text-accent underline" href="https://t.me/s/SyMOHEASR/13291" target="_blank" rel="noreferrer">إعلانات الوزارة على تلغرام</a>
+          <a className="font-semibold text-accent underline" href="https://mohe.gov.sy/img/uploads1/news_pdf_20260930160044_651_0.pdf" target="_blank" rel="noreferrer">شروط الفرع الأدبي PDF</a>
           <a className="font-semibold text-accent underline" href="https://mohe.gov.sy/img/uploads1/news_pdf_20260930160200_651_0.pdf" target="_blank" rel="noreferrer">حدود الفرع الأدبي PDF الرسمي</a>
           <a className="font-semibold text-accent underline" href="https://uni.sy/uploads/pdf/2027/uni.sy-ad4.pdf" target="_blank" rel="noreferrer">نسخة بديلة للمعاينة</a>
           <a className="font-semibold text-accent underline" href="https://mohe.gov.sy/ar/media-center/details/651" target="_blank" rel="noreferrer">بوابة الوزارة</a>
