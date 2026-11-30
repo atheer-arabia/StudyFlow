@@ -130,6 +130,20 @@ export default function EducationalScanner() {
     }
   };
 
+  const chooseFile = () => {
+    if (!inputRef.current) return;
+    inputRef.current.accept = 'image/*,application/pdf,.pdf';
+    inputRef.current.removeAttribute('capture');
+    inputRef.current.click();
+  };
+
+  const capturePhoto = () => {
+    if (!inputRef.current) return;
+    inputRef.current.accept = 'image/*';
+    inputRef.current.setAttribute('capture', 'environment');
+    inputRef.current.click();
+  };
+
   const copyText = async () => {
     try {
       await navigator.clipboard.writeText(text);
@@ -148,10 +162,10 @@ export default function EducationalScanner() {
           <div><h2 className="font-bold">مسح صفحة أو كتاب</h2><p className="text-xs text-muted">يدعم الصور وملفات PDF، مع التعرف على العربية والإنجليزية.</p></div>
         </div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          <button type="button" className="btn btn-primary w-full" onClick={() => inputRef.current?.click()} disabled={status === 'loading'}>
+          <button type="button" className="btn btn-primary w-full" onClick={chooseFile} disabled={status === 'loading'}>
             <FileImage size={17} /> اختيار صورة أو PDF
           </button>
-          <button type="button" className="btn btn-secondary w-full" onClick={() => { if (inputRef.current) { inputRef.current.accept = 'image/*'; inputRef.current.setAttribute('capture', 'environment'); inputRef.current.click(); } }} disabled={status === 'loading'}>
+          <button type="button" className="btn btn-secondary w-full" onClick={capturePhoto} disabled={status === 'loading'}>
             <Camera size={17} /> تصوير بالكاميرا
           </button>
         </div>
@@ -179,7 +193,7 @@ export default function EducationalScanner() {
           <textarea className="input min-h-64 w-full resize-y leading-7" value={text} onChange={(event) => setText(event.target.value)} placeholder="سيظهر النص المستخرج هنا…" />
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn btn-primary flex-1" onClick={() => void copyText()} disabled={!text.trim()}><Clipboard size={16} /> نسخ النص</button>
-            <button type="button" className="btn btn-secondary flex-1" onClick={() => { window.location.hash = '#/assistant'; }} disabled={!text.trim()}>متابعة مع دليل</button>
+            <button type="button" className="btn btn-secondary flex-1" onClick={() => { try { localStorage.setItem('masar-assistant-prefill', 'حلّل هذا النص المستخرج من صفحة تعليمية. صحّح أخطاء التعرف الضوئي الواضحة، ثم اشرح الأفكار الأساسية دون إضافة معلومات غير موجودة:\n\n' + text); window.location.hash = '#/assistant?from=scanner'; } catch { setError('تعذّر تمرير النص تلقائيًا. انسخه ثم افتح دليل والصقه في المحادثة.'); } }} disabled={!text.trim()}>متابعة مع دليل</button>
           </div>
           {stage === 'نُسخ النص إلى الحافظة' && <p className="text-xs text-ok" role="status">{stage}</p>}
         </section>
