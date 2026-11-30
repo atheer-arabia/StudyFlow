@@ -35,6 +35,7 @@ const Quiz = lazy(() => import('./pages/Quiz'));
 const Assistant = lazy(() => import('./pages/Assistant'));
 const YouTubeStudy = lazy(() => import('./pages/YouTubeStudy'));
 const Stats = lazy(() => import('./pages/Stats'));
+const Mastery = lazy(() => import('./pages/Mastery'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const Bac = lazy(() => import('./pages/Bac'));
 const Library = lazy(() => import('./pages/Library'));
@@ -50,6 +51,9 @@ const MindMap = lazy(() => import('./pages/MindMap'));
 const Help = lazy(() => import('./pages/Help'));
 const Today = lazy(() => import('./pages/Today'));
 const University = lazy(() => import('./pages/University'));
+const UniversityGuide = lazy(() => import('./pages/UniversityGuide'));
+const EducationalScanner = lazy(() => import('./pages/EducationalScanner'));
+const ListenLessons = lazy(() => import('./pages/ListenLessons'));
 const Medical = lazy(() => import('./pages/Medical'));
 const PronunciationCoach = lazy(() => import('./pages/PronunciationCoach'));
 
@@ -65,10 +69,14 @@ const PAGE_HINTS: Partial<Record<Route, string>> = {
   review: 'ابدأ بالعناصر المستحقة وسجّل ما تذكرته لتتحدد المراجعة التالية.',
   cards: 'افتح البطاقة وحاول تذكر الإجابة قبل إظهار الوجه الآخر.',
   stats: 'تعرض الإحصاءات ما سجلته فعلياً من جلسات وإجابات.',
+  mastery: 'خريطة إتقان مبنية على إجاباتك وبطاقاتك والدروس المسجلة.',
   assistant: 'اكتب سؤالك أو أرفق ملفاً. إذا فتحت المساعد من صفحة أخرى فسيعرف سياقها.',
   youtube: 'أدخل رابط فيديو، ثم أضف نص الترجمة لتسأل دليل عن محتواه.',
   today: 'هذه لوحة مختصرة تجمع مهامك ومراجعاتك ووقت تركيزك لهذا اليوم.',
   university: 'مساحة مخصصة لتنظيم مقرراتك ومحاضراتك وتكليفاتك وامتحاناتك الجامعية.',
+  'university-guide': 'ابحث عن الجامعات والمعاهد السورية وراجع مصادر بياناتها وحالة التحقق منها.',
+  scanner: 'حوّل صور الصفحات وملفات PDF إلى نص قابل للبحث والنسخ باستخدام التعرف الضوئي على الحروف.',
+  'listen-lessons': 'استمع إلى نصوص دروسك وكتبك بصوت عربي، مع التحكم بالتقدم والسرعة.',
   medical: 'قسم طبي متخصص لطلاب الطب البشري وطب الأسنان والصيدلة والتمريض.',
   pronunciation: 'تدرّب على مخارج الحروف العربية، واستمع إلى النماذج وكرّر بصوتك.'
 };
@@ -76,6 +84,9 @@ const PAGE_HINTS: Partial<Record<Route, string>> = {
 const SEARCH_PAGES: { route: Route; label: string; keywords: string }[] = [
   { route: 'home', label: 'الرئيسية', keywords: 'ملخص تقدم اليوم' },
   { route: 'university', label: 'مساحة طلاب الجامعة', keywords: 'جامعة مقررات محاضرات تكليفات أبحاث معدل تدريب تخرج' },
+  { route: 'university-guide', label: 'المرشد الجامعي السوري', keywords: 'دليل الجامعات السورية حكومية خاصة معاهد مفاضلة تخصصات قبول' },
+  { route: 'scanner', label: 'الماسح التعليمي الذكي', keywords: 'مسح ضوئي OCR صورة ورقة PDF استخراج نص تصوير صفحات' },
+  { route: 'listen-lessons', label: 'الاستماع إلى الدروس', keywords: 'قراءة صوتية استمع للدرس تحويل النص إلى كلام صوت عربي كتب PDF' },
   { route: 'medical', label: 'MASAR MEDICAL', keywords: 'طب بشري أسنان صيدلة تمريض مصطلحات طبية محاضرات سريري' },
   { route: 'pronunciation', label: 'مدرّب مخارج الحروف', keywords: 'النطق مخارج الحروف تدريب صوت قراءة فصحى' }, 
   { route: 'today', label: 'يومي الدراسي', keywords: 'مهام اليوم مراجعات مستحقة وقت التركيز' },
@@ -92,6 +103,7 @@ const SEARCH_PAGES: { route: Route; label: string; keywords: string }[] = [
   { route: 'simulator', label: 'محاكي الامتحان', keywords: 'امتحان تجريبي وقت' },
   { route: 'calc', label: 'حاسبة العلامات', keywords: 'معدل درجات' },
   { route: 'stats', label: 'الإحصاءات', keywords: 'نقاط ضعف دقة تقدم' },
+  { route: 'mastery', label: 'خريطة إتقان الدروس', keywords: 'إتقان نقاط ضعف تقدم المواد مراجعة' },
   { route: 'reports', label: 'التقارير', keywords: 'ملخص دراسة' },
   { route: 'achievements', label: 'الإنجازات', keywords: 'أوسمة تحفيز' },
   { route: 'assistant', label: 'دليل', keywords: 'مساعد ذكي شرح سؤال' },
@@ -127,6 +139,7 @@ const PAGES: Record<Route, ComponentType<any>> = {
   assistant: Assistant,
   youtube: YouTubeStudy,
   stats: Stats,
+  mastery: Mastery,
   settings: SettingsPage,
   bac: Bac,
   library: Library,
@@ -143,6 +156,9 @@ const PAGES: Record<Route, ComponentType<any>> = {
   help: Help,
   today: Today,
   university: University,
+  'university-guide': UniversityGuide,
+  scanner: EducationalScanner,
+  'listen-lessons': ListenLessons,
   medical: Medical,
   pronunciation: PronunciationCoach,
 };

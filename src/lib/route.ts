@@ -9,6 +9,7 @@ export const ROUTES = [
   'assistant',
   'youtube',
   'stats',
+  'mastery',
   'settings',
   'bac',
   'library',
@@ -25,6 +26,9 @@ export const ROUTES = [
   'help',
   'today',
   'university',
+  'university-guide',
+  'scanner',
+  'listen-lessons',
   'medical',
   'pronunciation',
 ] as const;

@@ -47,7 +47,8 @@ export default function Assistant({ onCallOpen }: { onCallOpen: () => void }) {
     bac: 'البكالوريا', more: 'كل الميزات', library: 'مكتبة الكتب', mindmap: 'الخرائط الذهنية',
     review: 'المراجعة الذكية', cards: 'البطاقات التعليمية', exams: 'الامتحانات',
     quiz: 'بنك الأسئلة', simulator: 'محاكي الامتحان', calc: 'حاسبة العلامات',
-    stats: 'الإحصاءات', reports: 'التقارير', achievements: 'الإنجازات',
+    stats: 'الإحصاءات', mastery: 'خريطة إتقان الدروس', reports: 'التقارير', achievements: 'الإنجازات',
+    scanner: 'الماسح التعليمي الذكي', 'listen-lessons': 'الاستماع إلى الدروس', 'university-guide': 'المرشد الجامعي السوري',
     settings: 'الإعدادات', curriculum: 'خطة إنهاء المنهاج',
   };
   const sourcePage = sourceRoute ? pageNames[sourceRoute] : undefined;
@@ -59,6 +60,13 @@ export default function Assistant({ onCallOpen }: { onCallOpen: () => void }) {
 
   useEffect(() => {
     void useChat.getState().load();
+    try {
+      const prefill = localStorage.getItem('masar-assistant-prefill');
+      if (prefill) {
+        setText(prefill);
+        localStorage.removeItem('masar-assistant-prefill');
+      }
+    } catch { /* التخزين المحلي غير متاح؛ يمكن لصق النص يدويًا. */ }
   }, []);
 
   // نوقف القراءة والاستماع عند مغادرة الصفحة
