@@ -19,7 +19,7 @@ on:
 
 concurrency:
   group: atheer-masar-android-debug-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 permissions:
   contents: read
