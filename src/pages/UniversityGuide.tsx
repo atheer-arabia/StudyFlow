@@ -4,13 +4,14 @@ import { PageTitle } from '../components/ui';
 import seed from '../data/syrian-university-guide.seed.json';
 
 type Institution = (typeof seed.records)[number];
-type Filter = 'all' | 'public_university' | 'private_university' | 'higher_institute' | 'specialized_college';
+type Filter = 'all' | 'public_university' | 'private_university' | 'higher_institute' | 'technical_institute' | 'specialized_college';
 
 const FILTERS: { value: Filter; label: string }[] = [
   { value: 'all', label: 'الكل' },
   { value: 'public_university', label: 'حكومية' },
   { value: 'private_university', label: 'خاصة' },
   { value: 'higher_institute', label: 'معاهد عليا' },
+  { value: 'technical_institute', label: 'معاهد تقانية' },
   { value: 'specialized_college', label: 'كليات متخصصة' },
 ];
 
