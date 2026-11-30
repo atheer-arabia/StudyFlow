@@ -262,8 +262,8 @@ export function contextFrom(
     attempts: a.attempts,
     goalMin: a.settings.dailyGoalMin,
     today,
-    branch: a.settings.branch,
-    grade: a.settings.grade,
+    branch: a.settings.branch ?? undefined,
+    grade: a.settings.grade ?? undefined,
   };
 }
 
