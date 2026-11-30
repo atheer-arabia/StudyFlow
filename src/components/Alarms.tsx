@@ -22,6 +22,10 @@ export default function Alarms() {
   const [perm, setPerm] = useState<NotificationPermission | 'none'>(() =>
     typeof Notification === 'undefined' ? 'none' : Notification.permission,
   );
+  const soundEnabled = useApp((s) => s.settings.sound);
+  const voiceGender = useApp((s) => s.settings.voiceGender) ?? 'any';
+  const voiceStyle = useApp((s) => s.settings.voiceStyle) ?? 'soft';
+  const voiceRate = useApp((s) => s.settings.voiceRate) ?? 1);
 
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
@@ -82,6 +86,17 @@ export default function Alarms() {
           <Plus size={16} /> إضافة المنبّه
         </button>
       </form>
+      <button
+        type="button"
+        className="btn btn-ghost w-full"
+        onClick={() => {
+          primeAudio();
+          if (soundEnabled) speak('هذا اختبار لمنبّه مسار. الصوت يعمل بشكل صحيح.', {}, { gender: voiceGender, style: voiceStyle, rate: voiceRate });
+          void notify('اختبار منبّه مسار', 'تم إرسال إشعار تجريبي من التطبيق.');
+        }}
+      >
+        <BellRing size={16} /> اختبار المنبّه والصوت
+      </button>
 
       {alarms.length > 0 && (
         <ul className="space-y-2">
@@ -134,17 +149,26 @@ export function AlarmRinger() {
   const alarmsRef = useRef(alarms);
   alarmsRef.current = alarms;
   const snoozeTimer = useRef<number | null>(null);
+  const ringingRef = useRef<Alarm | null>(null);
+
+  useEffect(() => {
+    ringingRef.current = ringing;
+  }, [ringing]);
 
   // فحص كل 5 ثوانٍ
   useEffect(() => {
     const id = window.setInterval(() => {
+      if (ringingRef.current) return;
       const list = alarmsRef.current ?? [];
       const today = toDateKey();
       const due = dueAlarms(list, new Date(), today);
       if (due.length === 0) return;
-      void updateSettings({ alarms: list.map((a) => (due.some((d) => d.id === a.id) ? { ...a, lastFired: today } : a)) });
-      setRinging(due[0]);
-      void notify('حان وقت الدراسة', due[0].label);
+      const next = due[0];
+      // نعالج منبهاً واحداً في كل مرة حتى لا تُسقط المنبهات المتزامنة بعضها.
+      ringingRef.current = next;
+      void updateSettings({ alarms: list.map((a) => (a.id === next.id ? { ...a, lastFired: today } : a)) });
+      setRinging(next);
+      void notify('حان وقت الدراسة', next.label);
     }, 5000);
     return () => window.clearInterval(id);
   }, [updateSettings]);
@@ -174,6 +198,7 @@ export function AlarmRinger() {
 
   const snooze = () => {
     const a = ringing;
+    ringingRef.current = null;
     setRinging(null);
     if (snoozeTimer.current) window.clearTimeout(snoozeTimer.current);
     snoozeTimer.current = window.setTimeout(() => setRinging(a), SNOOZE_MS);
@@ -191,7 +216,7 @@ export function AlarmRinger() {
           <button type="button" className="btn btn-ghost" onClick={snooze}>
             تأجيل 5 دقائق
           </button>
-          <button type="button" className="btn btn-primary" onClick={() => setRinging(null)}>
+          <button type="button" className="btn btn-primary" onClick={() => { ringingRef.current = null; setRinging(null); }}>
             إيقاف المنبّه
           </button>
         </div>
