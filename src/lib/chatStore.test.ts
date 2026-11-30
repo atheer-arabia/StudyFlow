@@ -60,6 +60,25 @@ describe('chat extra-usage consent', () => {
     expect(await db.chatLogs.get('main')).toBeUndefined();
   });
 
+  it('does not restore a saved conversation after the user clears it during loading', async () => {
+    let resolveRead: (value: { key: string; messages: { role: 'user' | 'assistant'; content: string }[]; at: number } | undefined) => void = () => undefined;
+    const getSpy = vi.spyOn(db.chatLogs, 'get').mockImplementation(() => new Promise((resolve) => {
+      resolveRead = resolve as typeof resolveRead;
+    }));
+
+    const loading = useChat.getState().load();
+    useChat.getState().clear();
+    resolveRead({
+      key: 'main',
+      messages: [{ role: 'user', content: 'محادثة قديمة' }],
+      at: Date.now(),
+    });
+    await loading;
+
+    expect(useChat.getState().messages).toEqual([]);
+    getSpy.mockRestore();
+  });
+
   it('does nothing when there is no pending consent request', () => {
     useChat.setState({
       messages: [{ role: 'user', content: 'سؤال عادي' }],
