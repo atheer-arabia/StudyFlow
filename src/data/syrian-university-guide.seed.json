@@ -577,9 +577,9 @@
       "programAccreditationsVerified": false
     },
     {
-      "id": "priv-theology",
+      "id": "college-theology",
       "name": "كلية اللاهوت",
-      "institutionType": "private_university",
+      "institutionType": "specialized_college",
       "governorate": "دمشق",
       "recognitionStatus": "pending_current_reverification",
       "sourceId": "mohe-circular-110-2025",
