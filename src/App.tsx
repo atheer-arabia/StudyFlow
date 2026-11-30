@@ -35,6 +35,7 @@ const Quiz = lazy(() => import('./pages/Quiz'));
 const Assistant = lazy(() => import('./pages/Assistant'));
 const YouTubeStudy = lazy(() => import('./pages/YouTubeStudy'));
 const Stats = lazy(() => import('./pages/Stats'));
+const Mastery = lazy(() => import('./pages/Mastery'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const Bac = lazy(() => import('./pages/Bac'));
 const Library = lazy(() => import('./pages/Library'));
@@ -68,6 +69,7 @@ const PAGE_HINTS: Partial<Record<Route, string>> = {
   review: 'ابدأ بالعناصر المستحقة وسجّل ما تذكرته لتتحدد المراجعة التالية.',
   cards: 'افتح البطاقة وحاول تذكر الإجابة قبل إظهار الوجه الآخر.',
   stats: 'تعرض الإحصاءات ما سجلته فعلياً من جلسات وإجابات.',
+  mastery: 'خريطة إتقان مبنية على إجاباتك وبطاقاتك والدروس المسجلة.',
   assistant: 'اكتب سؤالك أو أرفق ملفاً. إذا فتحت المساعد من صفحة أخرى فسيعرف سياقها.',
   youtube: 'أدخل رابط فيديو، ثم أضف نص الترجمة لتسأل دليل عن محتواه.',
   today: 'هذه لوحة مختصرة تجمع مهامك ومراجعاتك ووقت تركيزك لهذا اليوم.',
@@ -101,6 +103,7 @@ const SEARCH_PAGES: { route: Route; label: string; keywords: string }[] = [
   { route: 'simulator', label: 'محاكي الامتحان', keywords: 'امتحان تجريبي وقت' },
   { route: 'calc', label: 'حاسبة العلامات', keywords: 'معدل درجات' },
   { route: 'stats', label: 'الإحصاءات', keywords: 'نقاط ضعف دقة تقدم' },
+  { route: 'mastery', label: 'خريطة إتقان الدروس', keywords: 'إتقان نقاط ضعف تقدم المواد مراجعة' },
   { route: 'reports', label: 'التقارير', keywords: 'ملخص دراسة' },
   { route: 'achievements', label: 'الإنجازات', keywords: 'أوسمة تحفيز' },
   { route: 'assistant', label: 'دليل', keywords: 'مساعد ذكي شرح سؤال' },
@@ -136,6 +139,7 @@ const PAGES: Record<Route, ComponentType<any>> = {
   assistant: Assistant,
   youtube: YouTubeStudy,
   stats: Stats,
+  mastery: Mastery,
   settings: SettingsPage,
   bac: Bac,
   library: Library,
