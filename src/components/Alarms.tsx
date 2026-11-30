@@ -25,7 +25,7 @@ export default function Alarms() {
   const soundEnabled = useApp((s) => s.settings.sound);
   const voiceGender = useApp((s) => s.settings.voiceGender) ?? 'any';
   const voiceStyle = useApp((s) => s.settings.voiceStyle) ?? 'soft';
-  const voiceRate = useApp((s) => s.settings.voiceRate) ?? 1);
+  const voiceRate = useApp((s) => s.settings.voiceRate) ?? 1;
 
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
