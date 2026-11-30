@@ -116,7 +116,7 @@ public class StudyAlarmReceiver extends BroadcastReceiver {
         Notification.Builder builder = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
             ? new Notification.Builder(context, CHANNEL_ID)
             : new Notification.Builder(context);
-        builder.setSmallIcon(R.drawable.ic_launcher_legacy)
+        builder.setSmallIcon(R.drawable.ic_stat_masar)
             .setContentTitle(title)
             .setContentText(label)
             .setContentIntent(content)
