@@ -152,7 +152,7 @@ export default function TimerPage() {
                 const kind = e.target.value as SoundKind;
                 void updateSettings({ soundKind: kind });
                 primeAudio();
-                playSound(kind);
+                playSound(kind, { gender: settings.voiceGender ?? 'any', style: settings.voiceStyle ?? 'soft', rate: settings.voiceRate ?? 1 });
               }}
             >
               {SOUNDS.map((s) => (
@@ -167,7 +167,7 @@ export default function TimerPage() {
               aria-label="تجربة الصوت"
               onClick={() => {
                 primeAudio();
-                playSound(settings.soundKind);
+                playSound(settings.soundKind, { gender: settings.voiceGender ?? 'any', style: settings.voiceStyle ?? 'soft', rate: settings.voiceRate ?? 1 });
               }}
             >
               <Volume2 size={16} />

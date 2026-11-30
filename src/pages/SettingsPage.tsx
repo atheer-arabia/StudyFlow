@@ -18,6 +18,7 @@ export default function SettingsPage() {
 
   const [name, setName] = useState('');
   const [color, setColor] = useState(SUBJECT_COLORS[0]);
+  const [includeBookFiles, setIncludeBookFiles] = useState(false);
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -59,7 +60,7 @@ export default function SettingsPage() {
 
   const doExport = async () => {
     try {
-      const blob = new Blob([await exportBackup()], { type: 'application/json' });
+      const blob = new Blob([await exportBackup(includeBookFiles)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -69,7 +70,7 @@ export default function SettingsPage() {
       a.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       void update({ lastBackup: Date.now() });
-      setBackupMsg({ kind: 'ok', text: 'تم تجهيز النسخة الاحتياطية للتنزيل' });
+      setBackupMsg({ kind: 'ok', text: includeBookFiles ? 'تم تجهيز النسخة الاحتياطية مع ملفات الكتب PDF.' : 'تم تجهيز نسخة بيانات الدراسة. لم تُضمّن ملفات PDF.' });
     } catch {
       setBackupMsg({ kind: 'err', text: 'تعذّر إنشاء النسخة الاحتياطية. حاول مجددًا.' });
     }
@@ -79,7 +80,7 @@ export default function SettingsPage() {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
-    if (!window.confirm('سيتم استبدال بياناتك الحالية بمحتوى النسخة (الكتب لا تتأثر). متابعة؟')) return;
+    if (!window.confirm('سيتم استبدال بيانات الدراسة. إذا تضمنت النسخة ملفات كتب PDF فستُستعاد أيضاً، وإلا فستبقى ملفات الكتب الحالية كما هي. متابعة؟')) return;
     try {
       await importBackupText(await file.text());
       setBackupMsg({ kind: 'ok', text: 'تمت استعادة النسخة' });
@@ -94,7 +95,7 @@ export default function SettingsPage() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-4">
-      <PageTitle title="الإعدادات" subtitle="تُحفظ جميع بياناتك على هذا الجهاز فقط" />
+      <PageTitle title="الإعدادات" subtitle="تحكّم بتجربة الدراسة والصوت والبيانات والخصوصية." />
 
       <section className="card space-y-4">
         <h2 className="font-bold">المؤقت والهدف</h2>
@@ -114,14 +115,14 @@ export default function SettingsPage() {
           />
         </label>
         <div className="space-y-3 rounded-xl border border-line/70 bg-base/40 p-3">
-            <p className="text-sm font-semibold">الصوت البشري للتنبيهات وقراءة المساعد</p>
+            <p className="text-sm font-semibold">أصوات مسار ودليل</p>
             <div className="grid grid-cols-2 gap-2">
               <label className="space-y-1 text-xs text-muted">
                 <span>نوع الصوت</span>
                 <select className="input" value={settings.voiceGender ?? 'any'} onChange={(e) => void update({ voiceGender: e.target.value as VoiceGender })}>
-                  <option value="any">تلقائي</option>
-                  <option value="female">أنثى</option>
-                  <option value="male">ذكر</option>
+                  <option value="any">تلقائي حسب الجهاز</option>
+                  <option value="female">نسائي هادئ وفخم</option>
+                  <option value="male">رجالي هادئ وفخم</option>
                 </select>
               </label>
               <label className="space-y-1 text-xs text-muted">
@@ -144,7 +145,7 @@ export default function SettingsPage() {
             <button type="button" className="btn btn-ghost w-full" onClick={() => speak('مرحباً! هذا اختبار للصوت البشري في منصة مسار.', {}, { gender: settings.voiceGender ?? 'any', style: settings.voiceStyle ?? 'soft', rate: settings.voiceRate ?? 1 })}>
               <Volume2 size={16} /> تجربة الصوت المختار
             </button>
-            <p className="text-[11px] leading-relaxed text-muted">تختلف الأصوات المتاحة حسب الجهاز والمتصفح. قد لا يتوفر صوت عربي ذكر أو أنثى على كل جهاز؛ عندها يُستخدم أقرب صوت عربي متاح.</p>
+            <p className="text-[11px] leading-relaxed text-muted">يختار مسار صوتاً عربياً من الأصوات المثبتة على جهازك عند توفر بيانات تحدد نوعه. إذا لم يوفّر محرّك الجهاز صوتاً مناسباً، فقد يستخدم الصوت العربي الافتراضي؛ لذلك قد تختلف النتيجة بين الأجهزة.</p>
         </div>
         <div className="flex items-center justify-between gap-3 text-sm">
           <span>المظهر</span>
@@ -218,6 +219,16 @@ export default function SettingsPage() {
       </section>
 
       <section className="card space-y-3">
+        <h2 className="font-bold">الخصوصية ومعالجة البيانات</h2>
+        <p className="text-sm leading-7 text-muted">
+          تُحفظ بيانات الدراسة الأساسية وملفات الكتب محلياً على جهازك، ولا توجد حالياً مزامنة سحابية أو حسابات مستخدمين. لكن عند إرسال سؤال أو ملف أو صورة إلى دليل، تُرسل المواد التي اخترت مشاركتها إلى خادم الخدمة ومزوّد الذكاء الاصطناعي لمعالجة الطلب وإنتاج الرد؛ لذلك لا يصح اعتبار محادثات دليل محلية بالكامل.
+        </p>
+        <p className="text-xs leading-6 text-muted">
+          لا ترفع كلمات مرور أو معلومات شخصية حساسة أو بيانات مرضى حقيقية. حذف بيانات التطبيق من الجهاز لا يعني حذف أي نسخة قد تكون خضعت لمعالجة لدى مزوّد الخدمة؛ راجع سياسة الخصوصية المعتمدة للخدمة قبل مشاركة محتوى حساس.
+        </p>
+      </section>
+
+      <section className="card space-y-3">
         <h2 className="font-bold">البيانات دون إنترنت</h2>
         <p className="text-sm text-muted">
           التطبيق وبياناتك وكتبك المحمّلة تعمل دون إنترنت بعد أول تحميل. لا تتوفر مزامنة سحابية حاليًا ولا توجد حسابات مستخدمين؛ لذا استخدم النسخة الاحتياطية لنقل بياناتك بين الأجهزة.
@@ -234,6 +245,10 @@ export default function SettingsPage() {
           </button>
         )}
         {persisted === true && <p className="text-xs text-ok">تم تفعيل حماية التخزين من الحذف التلقائي.</p>}
+        <label className="flex items-start gap-3 rounded-xl border border-line/70 bg-base/40 p-3 text-sm">
+          <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[rgb(var(--accent))]" checked={includeBookFiles} onChange={(event) => setIncludeBookFiles(event.target.checked)} />
+          <span><strong className="block">تضمين ملفات الكتب PDF</strong><span className="mt-1 block text-xs leading-5 text-muted">اختياري. قد يزيد حجم النسخة كثيراً بحسب عدد الكتب وحجمها.</span></span>
+        </label>
         <div className="flex flex-wrap gap-2">
           <button type="button" className="btn btn-ghost" onClick={() => void doExport()}>
             <Download size={16} /> تصدير نسخة احتياطية
@@ -243,7 +258,7 @@ export default function SettingsPage() {
           </button>
           <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={doImport} />
         </div>
-        <p className="text-xs text-muted">لا تتضمن النسخة الاحتياطية ملفات الكتب بصيغة PDF؛ لذا أعد إضافتها على الجهاز الجديد.</p>
+        <p className="text-xs leading-5 text-muted">تدعم النسخ الجديدة استعادة بيانات الدراسة، ويمكنها تضمين ملفات PDF عند تفعيل الخيار أعلاه. النسخ القديمة تظل مدعومة.</p>
         {backupMsg && (
           <p role="status" className={`text-sm ${backupMsg.kind === 'ok' ? 'text-ok' : 'text-bad'}`}>
             {backupMsg.text}

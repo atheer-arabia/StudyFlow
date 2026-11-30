@@ -367,7 +367,7 @@ export const useApp = create<AppState>((set, get) => {
         await db.subjects.add({ name, color: SUBJECT_COLORS[n % SUBJECT_COLORS.length] });
         n++;
       }
-      await get().updateSettings({ branch, grade });
+      await get().updateSettings({ branch, grade, profileConfirmed: true });
       await loadAll();
     },
 

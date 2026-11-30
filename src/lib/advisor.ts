@@ -250,7 +250,7 @@ export function contextFrom(
     tasks: readonly Task[];
     sessions: readonly StudySession[];
     attempts: readonly Attempt[];
-    settings: { dailyGoalMin: number; branch?: 'scientific' | 'literary'; grade?: number };
+    settings: { dailyGoalMin: number; branch?: 'scientific' | 'literary' | null; grade?: number | null };
   },
   today: string,
 ): AdvisorContext {
@@ -262,8 +262,8 @@ export function contextFrom(
     attempts: a.attempts,
     goalMin: a.settings.dailyGoalMin,
     today,
-    branch: a.settings.branch,
-    grade: a.settings.grade,
+    branch: a.settings.branch ?? undefined,
+    grade: a.settings.grade ?? undefined,
   };
 }
 

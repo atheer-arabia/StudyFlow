@@ -12,7 +12,8 @@ export default function Calculator() {
   const setMark = useApp((s) => s.setMark);
   const updateSettings = useApp((s) => s.updateSettings);
 
-  const list = useMemo(() => branchSubjects(subjects, settings.branch), [subjects, settings.branch]);
+  const branch = settings.branch ?? 'literary';
+  const list = useMemo(() => branchSubjects(subjects, branch), [subjects, branch]);
   const marks: Mark[] = useMemo(
     () =>
       list.map((s) => storedMarks.find((m) => m.subjectId === s.id) ?? { subjectId: s.id, mark: null, max: DEFAULT_MAX }),
@@ -27,7 +28,7 @@ export default function Calculator() {
     <div className="mx-auto max-w-2xl space-y-4">
       <PageTitle
         title="حاسبة العلامات"
-        subtitle={`مواد ${BRANCHES[settings.branch].label}. غيّر الفرع من قسم البكالوريا`}
+        subtitle={`مواد ${BRANCHES[branch].label}. غيّر الفرع من قسم البكالوريا`}
       />
 
       <section className="card space-y-3">

@@ -77,8 +77,9 @@ export interface Settings {
   /** سرعة قراءة المساعد الصوتي */
   voiceRate?: 1 | 1.25 | 1.5;
   /** فرع البكالوريا المختار */
-  branch: Branch;
-  grade: Grade;
+  branch: Branch | null;
+  grade: Grade | null;
+  profileConfirmed?: boolean;
   /** فواصل المراجعة المتدرجة بالأيام */
   reviewIntervals: number[];
   /** النسبة المئوية المستهدفة في حاسبة العلامات */
