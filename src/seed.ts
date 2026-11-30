@@ -52,7 +52,7 @@ const SAMPLE_QUESTIONS: SampleQuestion[] = [
     answerIndex: 1,
     explanation: 'ضمير الغائب المفرد (she) يأخذ -s/-es في المضارع البسيط.',
   },
-;
+];
 
 /** يملأ قاعدة البيانات عند أول تشغيل فقط. */
 export async function seedIfNeeded(): Promise<void> {
