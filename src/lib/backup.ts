@@ -93,7 +93,7 @@ export async function importBackup(file: BackupFile): Promise<void> {
   const includesBooks = file.version === 2 && Array.isArray(file.tables.books) && Array.isArray(file.bookFiles);
   const tableNames: string[] = includesBooks ? [...BACKUP_TABLES, 'books'] : [...BACKUP_TABLES];
   const transactionTables = tableNames.map((name) => db.table(name));
-  if (includesBooks) transactionTables.push(db.bookFiles);
+  if (includesBooks) transactionTables.push(db.bookFiles as unknown as (typeof transactionTables)[number]);
 
   await db.transaction('rw', transactionTables, async () => {
     for (const name of tableNames) {
