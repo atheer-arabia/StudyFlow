@@ -28,6 +28,12 @@ export interface BackupFile {
   bookFiles?: BackupBookFile[];
 }
 
+function withoutTimerSnapshot(row: unknown): unknown {
+  if (!row || typeof row !== 'object' || Array.isArray(row)) return row;
+  const { timerSnapshot: _timerSnapshot, ...settings } = row as Record<string, unknown>;
+  return settings;
+}
+
 async function blobToDataUrl(blob: Blob): Promise<string> {
   if (typeof blob.arrayBuffer === 'function') {
     const bytes = new Uint8Array(await blob.arrayBuffer());
@@ -62,12 +68,7 @@ export async function exportBackup(includeBookFiles = false): Promise<string> {
   for (const name of BACKUP_TABLES) {
     const rows = await db.table(name).toArray();
     // Timer deadlines are device-local transient state and must not migrate in backups.
-    tables[name] = name === 'settings'
-      ? rows.map((row) => {
-          const { timerSnapshot: _timerSnapshot, ...settings } = row as Record<string, unknown>;
-          return settings;
-        })
-      : rows;
+    tables[name] = name === 'settings' ? rows.map(withoutTimerSnapshot) : rows;
   }
 
   // Metadata is always included so a backup without PDFs still restores the user's library.
@@ -146,12 +147,7 @@ export async function importBackup(file: BackupFile): Promise<void> {
       await table.clear();
       const rows = file.tables[name];
       if (rows.length > 0) {
-        const safeRows = name === 'settings'
-          ? rows.map((row) => {
-              const { timerSnapshot: _timerSnapshot, ...settings } = row as Record<string, unknown>;
-              return settings;
-            })
-          : rows;
+        const safeRows = name === 'settings' ? rows.map(withoutTimerSnapshot) : rows;
         await table.bulkPut(safeRows);
       }
     }
