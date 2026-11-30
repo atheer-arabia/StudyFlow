@@ -38,9 +38,9 @@ function blobToDataUrl(blob: Blob): Promise<string> {
 }
 
 function dataUrlToBlob(dataUrl: string): Blob {
-  const match = /^data:([^;,]+)?;base64,([A-Za-z0-9+/=\\s]+)$/.exec(dataUrl);
+  const match = /^data:([^;,]+)?;base64,([A-Za-z0-9+/=\s]+)$/.exec(dataUrl);
   if (!match) throw new Error('ملف PDF داخل النسخة الاحتياطية غير صالح');
-  const binary = atob(match[2].replace(/\\s/g, ''));
+  const binary = atob(match[2].replace(/\s/g, ''));
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
   return new Blob([bytes], { type: match[1] || 'application/pdf' });
