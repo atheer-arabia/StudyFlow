@@ -4,13 +4,14 @@ import { PageTitle } from '../components/ui';
 import seed from '../data/syrian-university-guide.seed.json';
 
 type Institution = (typeof seed.records)[number];
-type Filter = 'all' | 'public_university' | 'private_university' | 'higher_institute';
+type Filter = 'all' | 'public_university' | 'private_university' | 'higher_institute' | 'specialized_college';
 
 const FILTERS: { value: Filter; label: string }[] = [
   { value: 'all', label: 'الكل' },
   { value: 'public_university', label: 'حكومية' },
   { value: 'private_university', label: 'خاصة' },
   { value: 'higher_institute', label: 'معاهد عليا' },
+  { value: 'specialized_college', label: 'كليات متخصصة' },
 ];
 
 const TYPE_LABEL: Record<Institution['institutionType'], string> = {
@@ -18,6 +19,7 @@ const TYPE_LABEL: Record<Institution['institutionType'], string> = {
   private_university: 'جامعة خاصة',
   higher_institute: 'معهد عالٍ',
   technical_institute: 'معهد تقاني',
+  specialized_college: 'كلية متخصصة',
 };
 
 export default function UniversityGuide() {
@@ -50,13 +52,14 @@ export default function UniversityGuide() {
     public: seed.records.filter((item) => item.institutionType === 'public_university').length,
     private: seed.records.filter((item) => item.institutionType === 'private_university').length,
     institutes: seed.records.filter((item) => item.institutionType === 'higher_institute').length,
+    colleges: seed.records.filter((item) => item.institutionType === 'specialized_college').length,
   }), []);
 
   return (
     <div className="mx-auto max-w-5xl space-y-5" dir="rtl">
       <PageTitle
         title="المرشد الجامعي السوري"
-        subtitle="دليل أولي للجامعات والمعاهد السورية، مع فصل بيانات المؤسسات عن بيانات الاختصاصات والمفاضلات."
+        subtitle="دليل أولي للجامعات والمعاهد والكليات المتخصصة السورية، مع فصل بيانات المؤسسات عن بيانات الاختصاصات والمفاضلات."
       />
 
       <section className="rounded-3xl border border-accent/20 bg-gradient-to-l from-accent/15 via-card to-accent2/10 p-5 sm:p-7">
@@ -67,10 +70,11 @@ export default function UniversityGuide() {
             <p className="mt-2 text-sm leading-7 text-muted">ابحث عن مؤسسة تعليم عالٍ حسب الاسم أو المحافظة، ثم انتقل لاحقاً إلى الاختصاصات وشروط القبول والمفاضلات الموثقة.</p>
           </div>
         </div>
-        <div className="mt-5 grid grid-cols-3 gap-2">
+        <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
           <div className="rounded-2xl border border-line/70 bg-card/70 p-3 text-center"><strong className="block text-2xl">{counts.public}</strong><span className="text-[11px] text-muted">حكومية</span></div>
           <div className="rounded-2xl border border-line/70 bg-card/70 p-3 text-center"><strong className="block text-2xl">{counts.private}</strong><span className="text-[11px] text-muted">خاصة</span></div>
           <div className="rounded-2xl border border-line/70 bg-card/70 p-3 text-center"><strong className="block text-2xl">{counts.institutes}</strong><span className="text-[11px] text-muted">معاهد عليا</span></div>
+          <div className="rounded-2xl border border-line/70 bg-card/70 p-3 text-center"><strong className="block text-2xl">{counts.colleges}</strong><span className="text-[11px] text-muted">كليات متخصصة</span></div>
         </div>
       </section>
 
@@ -155,10 +159,7 @@ export default function UniversityGuide() {
         <p className="text-xs leading-6 text-muted">صدرت إعلانات المفاضلة العامة للعام 2026–2027، ومنها إعلان مستقل للفرع الأدبي وإعلان للجامعات الخاصة. يجري تجهيز استخراج الجداول وربط كل حد قبول بنوع المفاضلة والفرع والسنة؛ لا تُعرض أرقام قبول غير مدققة في هذه المرحلة.</p>
         <div className="flex flex-wrap gap-3 text-xs">
           <a className="font-semibold text-accent underline" href="https://t.me/s/SyMOHEASR/13291" target="_blank" rel="noreferrer">إعلانات الوزارة على تلغرام</a>
-          <a className="font-semibold text-accent underline" href="https://mohe.gov.sy/img/uploads1/news_pdf_20260930160044_651_0.pdf" target="_blank" rel="noreferrer">شروط الفرع الأدبي PDF</a>
-          <a className="font-semibold text-accent underline" href="https://mohe.gov.sy/img/uploads1/news_pdf_20260930160200_651_0.pdf" target="_blank" rel="noreferrer">حدود الفرع الأدبي PDF الرسمي</a>
-          <a className="font-semibold text-accent underline" href="https://uni.sy/uploads/pdf/2027/uni.sy-ad4.pdf" target="_blank" rel="noreferrer">نسخة بديلة للمعاينة</a>
-          <a className="font-semibold text-accent underline" href="https://mohe.gov.sy/ar/media-center/details/651" target="_blank" rel="noreferrer">بوابة الوزارة</a>
+          <a className="font-semibold text-accent underline" href="https://mohe.gov.sy" target="_blank" rel="noreferrer">موقع وزارة التعليم العالي <ExternalLink size={12} className="inline" /></a>
         </div>
       </section>
     </div>
