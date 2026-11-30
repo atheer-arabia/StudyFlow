@@ -44,6 +44,8 @@ export default function UniversityGuide() {
     });
   }, [filter, governorate, query]);
 
+  const verifiedThresholds = seed.admissionThresholds.filter((item) => item.verifiedFromVisualPdf);
+
   const counts = useMemo(() => ({
     public: seed.records.filter((item) => item.institutionType === 'public_university').length,
     private: seed.records.filter((item) => item.institutionType === 'private_university').length,
@@ -129,6 +131,23 @@ export default function UniversityGuide() {
         {literaryTotal.trim() !== '' && !literaryTotalValid && <p className="text-xs text-red-500">أدخل رقمًا بين 0 و2200.</p>}
         {literaryPercentage !== null && <div className="rounded-xl border border-line bg-card/60 p-3"><span className="text-xs text-muted">النسبة المئوية المحسوبة</span><strong className="mt-1 block text-2xl tabular-nums">{literaryPercentage.toFixed(2)}%</strong></div>}
         <p className="text-[11px] leading-5 text-muted">يجب استخدام علامة اللغة الأجنبية الأعلى للتفاضل في أقسام اللغات، وقد تفرض رغبات أخرى علامات اختصاصية أو اختبارات مسبقة. لا تُعد النسبة وحدها إثباتًا للأهلية أو القبول.</p>
+      </section>
+
+      <section className="card space-y-3 !p-4">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="font-bold">حدود قبول مختارة — الفرع الأدبي 2026–2027</h2>
+          <span className="chip">{verifiedThresholds.length} سجلات مدققة</span>
+        </div>
+        <p className="text-xs leading-6 text-muted">هذه الصفوف نُقلت يدويًا من الصفحة الرابعة في إعلان رقم 4. تعرض الحدود الدنيا المعلنة للمفاضلة العامة والموازي ومفاضلة الهيئة التدريسية عند وجودها؛ لا تعني ضمان القبول، ولا تشمل كل الاختصاصات بعد.</p>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[560px] text-right text-xs">
+            <thead><tr className="border-b border-line text-muted"><th className="p-2">الاختصاص</th><th className="p-2">المدينة</th><th className="p-2">عام</th><th className="p-2">موازي</th><th className="p-2">هيئة تدريسية</th></tr></thead>
+            <tbody>
+              {verifiedThresholds.map((item) => <tr key={item.id} className="border-b border-line/70"><td className="p-2 font-medium">{item.programName}</td><td className="p-2">{item.city}</td><td className="p-2 tabular-nums">{item.minimumPercent}%</td><td className="p-2 tabular-nums">{item.parallelMinimumPercent}%</td><td className="p-2 tabular-nums">{item.teachingStaffMinimumPercent}%</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <a className="text-xs font-semibold text-accent underline" href="https://uni.sy/uploads/pdf/2027/uni.sy-ad4.pdf" target="_blank" rel="noreferrer">مراجعة إعلان رقم 4 — الصفحة الرابعة</a>
       </section>
 
       <section className="card space-y-2 !p-4">
