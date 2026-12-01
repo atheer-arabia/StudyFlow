@@ -596,17 +596,17 @@ body {
 }
 .masar-brand-parent span { color: rgb(var(--accent2)); font-size: .55rem; }
 .masar-brand-hero {
-  border-color: rgb(218 183 112 / .38);
+  border-color: rgb(96 165 250 / .38);
   background:
-    radial-gradient(ellipse at 12% 5%, rgb(218 183 112 / .19), transparent 43%),
+    radial-gradient(ellipse at 12% 5%, rgb(59 130 246 / .19), transparent 43%),
     radial-gradient(ellipse at 92% 95%, rgb(47 75 105 / .48), transparent 48%),
     linear-gradient(135deg, #0c1421 0%, #17263a 56%, #202c3d 100%);
   box-shadow: 0 22px 58px rgb(8 15 25 / .2), inset 0 1px 0 rgb(255 255 255 / .1);
 }
 .masar-brand-hero .text-sky-100,
 .masar-brand-hero .text-sky-200\/80 { color: #93c5fd !important; }
-.masar-brand-hero .border-sky-400\/20 { border-color: rgb(218 183 112 / .3) !important; }
-.masar-brand-hero .bg-white\/10 { background: rgb(218 183 112 / .12) !important; }
+.masar-brand-hero .border-sky-400\/20 { border-color: rgb(96 165 250 / .3) !important; }
+.masar-brand-hero .bg-white\/10 { background: rgb(59 130 246 / .12) !important; }
 .masar-brand-hero .text-slate-200 { color: #d4dbe5 !important; }
 .atheer-ecosystem {
   border-color: rgb(218 183 112 / .34);
@@ -620,7 +620,7 @@ body {
 .atheer-ecosystem .border-sky-300\/30,
 .atheer-ecosystem .border-sky-200\/25 { border-color: rgb(218 183 112 / .34) !important; }
 .atheer-ecosystem .bg-sky-400\/15,
-.atheer-ecosystem .bg-sky-100\/10 { background-color: rgb(218 183 112 / .12) !important; }
+.atheer-ecosystem .bg-sky-100\/10 { background-color: rgb(59 130 246 / .12) !important; }
 .atheer-ecosystem .text-violet-100,
 .atheer-ecosystem .text-violet-200 { color: #d8c39a !important; }
 .dashboard-hero {
@@ -647,11 +647,11 @@ body {
 }
 .btn-primary {
   border-color: rgb(var(--accent2) / .62);
-  background: linear-gradient(125deg, #2563eb, #60a5fa);
-  color: #171b23;
-  box-shadow: 0 7px 18px rgb(151 111 48 / .2);
+  background: linear-gradient(125deg, #1d4ed8, #3b82f6);
+  color: #ffffff;
+  box-shadow: 0 7px 18px rgb(37 99 235 / .22);
 }
-.btn-primary:hover { background: linear-gradient(125deg, #1d4ed8, #93c5fd); }
+.btn-primary:hover { background: linear-gradient(125deg, #1e40af, #2563eb); }
 .btn-ghost:hover, .input:focus {
   border-color: rgb(var(--accent2) / .65);
 }
@@ -699,12 +699,12 @@ aside nav a[aria-current='page'] {
 }
 body {
   background-image:
-    radial-gradient(58rem 34rem at 100% -12%, rgb(194 153 78 / .11), transparent 58%),
+    radial-gradient(58rem 34rem at 100% -12%, rgb(59 130 246 / .11), transparent 58%),
     radial-gradient(48rem 30rem at 0% 100%, rgb(36 58 84 / .07), transparent 60%);
 }
 .dark body {
   background-image:
-    radial-gradient(58rem 34rem at 100% -12%, rgb(199 158 83 / .12), transparent 58%),
+    radial-gradient(58rem 34rem at 100% -12%, rgb(96 165 250 / .12), transparent 58%),
     radial-gradient(48rem 30rem at 0% 100%, rgb(36 58 84 / .2), transparent 60%);
 }
 .app-sidebar {
@@ -763,11 +763,11 @@ body {
 }
 .btn-primary {
   border: 1px solid rgb(var(--accent2) / .65);
-  background: linear-gradient(125deg, #2563eb, #60a5fa);
-  color: #171d27;
-  box-shadow: 0 8px 20px rgb(151 111 48 / .2);
+  background: linear-gradient(125deg, #1d4ed8, #3b82f6);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgb(37 99 235 / .22);
 }
-.btn-primary:hover { background: linear-gradient(125deg, #1d4ed8, #93c5fd); }
+.btn-primary:hover { background: linear-gradient(125deg, #1e40af, #2563eb); }
 .feature-icon {
   --feature-rgb: 59 130 246 !important;
   border-color: rgb(var(--accent2) / .3);
