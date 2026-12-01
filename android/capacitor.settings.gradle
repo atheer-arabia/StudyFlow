@@ -11,5 +11,5 @@ project(':capacitor-community-text-to-speech').projectDir = new File('../node_mo
 include ':capacitor-browser'
 project(':capacitor-browser').projectDir = new File('../node_modules/@capacitor/browser/android')
 
-include ':vayora-native-audio-capture'
-project(':vayora-native-audio-capture').projectDir = new File('../native-audio-capture/android')
+include ':atheer-masar-audio-capture'
+project(':atheer-masar-audio-capture').projectDir = new File('../native-audio-capture/android')

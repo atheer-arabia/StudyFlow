@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "ATHEER TECH",
+  "short_name": "ATHEER",
+  "description": "ATHEER TECH — Digital products and intelligent experiences.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#090a0c",
+  "theme_color": "#090a0c",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

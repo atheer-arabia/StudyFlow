@@ -28,7 +28,7 @@
     "redis": "^5.8.3",
     "tsx": "^4.20.6",
     "@capacitor/browser": "^6.0.4",
-    "@vayora/native-audio-capture": "file:./native-audio-capture"
+    "@atheer/masar-audio-capture": "file:./native-audio-capture"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.0",
