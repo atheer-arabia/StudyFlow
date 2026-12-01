@@ -1,11 +1,11 @@
-name: Build AUREVON Android APK
+name: Build ATHEER Android APK
 
 on:
   push:
     branches: [main]
     paths:
-      - 'aurevon-android/**'
-      - '.github/workflows/build-aurevon-apk.yml'
+      - 'atheer-android/**'
+      - '.github/workflows/build-atheer-apk.yml'
   workflow_dispatch:
 
 permissions:
@@ -35,7 +35,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build debug APK
-        working-directory: aurevon-android
+        working-directory: atheer-android
         run: |
           gradle --version
           gradle assembleDebug --no-daemon
@@ -43,7 +43,7 @@ jobs:
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
-          name: AUREVON-Android-APK
-          path: aurevon-android/app/build/outputs/apk/debug/app-debug.apk
+          name: ATHEER-Android-APK
+          path: atheer-android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30

@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* هوية VAYORA: أبيض وفضي للوضع الفاتح، وأسود وفضي للوضع الداكن */
+/* هوية MASAR: أزرق هادئ وتباين واضح لواجهة تعليمية مريحة */
 :root {
   color-scheme: light;
   --base: 247 248 250;
@@ -200,7 +200,7 @@ aside nav a[aria-current='page']::before {
 }
 
 
-/* VAYORA icon system — consistent premium line icons across the entire app */
+/* MASAR icon system — consistent premium line icons across the entire app */
 .lucide {
   flex: 0 0 auto;
   stroke-width: 1.85;
@@ -361,7 +361,7 @@ input, select, textarea {
   .app-main { animation: none; }
 }
 
-/* VAYORA feature icon identities — color-coded, consistent and theme-aware */
+/* MASAR feature icon identities — color-coded, consistent and theme-aware */
 .feature-icon {
   display: inline-grid;
   width: 2.9rem;
@@ -459,7 +459,7 @@ button:active, a.btn:active {
 button:disabled {
   cursor: not-allowed;
 }
-.avora-launcher-trigger {
+.daleel-launcher-trigger {
   display: inline-flex;
   min-height: 3.1rem;
   align-items: center;
@@ -474,7 +474,7 @@ button:disabled {
   font-weight: 850;
   letter-spacing: 0.04em;
 }
-.avora-launcher-trigger-icon {
+.daleel-launcher-trigger-icon {
   display: grid;
   width: 2.1rem;
   height: 2.1rem;
@@ -483,11 +483,11 @@ button:disabled {
   background: linear-gradient(145deg, rgb(var(--accent)), rgb(var(--accent2)));
   color: rgb(var(--onaccent));
 }
-.avora-launcher-menu {
+.daleel-launcher-menu {
   border-color: rgb(var(--line) / 0.9);
-  animation: avora-menu-in 150ms ease both;
+  animation: daleel-menu-in 150ms ease both;
 }
-.avora-launcher-option {
+.daleel-launcher-option {
   display: flex;
   min-height: 3.5rem;
   align-items: center;
@@ -498,10 +498,10 @@ button:disabled {
   text-align: right;
   transition: background 150ms ease, transform 150ms ease;
 }
-.avora-launcher-option:hover {
+.daleel-launcher-option:hover {
   background: rgb(var(--accent) / 0.09);
 }
-.avora-launcher-option-icon {
+.daleel-launcher-option-icon {
   display: grid;
   width: 2.35rem;
   height: 2.35rem;
@@ -512,20 +512,20 @@ button:disabled {
   background: rgb(var(--base) / 0.85);
   color: rgb(var(--accent2));
 }
-.avora-launcher-option strong,
-.avora-launcher-option small {
+.daleel-launcher-option strong,
+.daleel-launcher-option small {
   display: block;
 }
-.avora-launcher-option strong {
+.daleel-launcher-option strong {
   font-size: 0.78rem;
   font-weight: 800;
 }
-.avora-launcher-option small {
+.daleel-launcher-option small {
   margin-top: 0.15rem;
   color: rgb(var(--muted));
   font-size: 0.68rem;
 }
-@keyframes avora-menu-in {
+@keyframes daleel-menu-in {
   from { opacity: 0; transform: translateY(5px) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
@@ -533,11 +533,11 @@ button:disabled {
   .btn { min-height: 2.65rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .avora-launcher-menu { animation: none; }
+  .daleel-launcher-menu { animation: none; }
 }
 
 
-/* ── VAYORA × AUREVON: luxury technology design system ── */
+/* ── MASAR × ATHEER: luxury technology design system ── */
 :root {
   --base: 246 247 249;
   --card: 255 255 255;
@@ -578,24 +578,24 @@ body {
   background: rgb(var(--card) / .94);
   border-color: rgb(var(--accent2) / .2);
 }
-.vayora-brand { min-width: 0; text-decoration: none; }
-.vayora-brand-mark {
+.masar-brand { min-width: 0; text-decoration: none; }
+.masar-brand-mark {
   display: grid; width: 2.8rem; height: 2.8rem; flex: 0 0 auto;
   place-items: center; border: 1px solid rgb(var(--accent2) / .42);
   border-radius: 1rem; background: linear-gradient(145deg, rgb(20 30 46), rgb(37 48 65));
   box-shadow: 0 5px 16px rgb(18 28 42 / .2), inset 0 1px 0 rgb(255 255 255 / .18);
 }
-.vayora-brand-name {
+.masar-brand-name {
   color: rgb(var(--main)); font-size: 1.08rem; font-weight: 950;
   letter-spacing: .13em; line-height: 1.1;
 }
-.vayora-brand-parent {
+.masar-brand-parent {
   display: inline-flex; align-items: center; gap: .3rem;
   color: rgb(var(--accent)); font-size: .52rem; font-weight: 900;
   letter-spacing: .16em;
 }
-.vayora-brand-parent span { color: rgb(var(--accent2)); font-size: .55rem; }
-.vayora-brand-hero {
+.masar-brand-parent span { color: rgb(var(--accent2)); font-size: .55rem; }
+.masar-brand-hero {
   border-color: rgb(218 183 112 / .38);
   background:
     radial-gradient(ellipse at 12% 5%, rgb(218 183 112 / .19), transparent 43%),
@@ -603,26 +603,26 @@ body {
     linear-gradient(135deg, #0c1421 0%, #17263a 56%, #202c3d 100%);
   box-shadow: 0 22px 58px rgb(8 15 25 / .2), inset 0 1px 0 rgb(255 255 255 / .1);
 }
-.vayora-brand-hero .text-sky-100,
-.vayora-brand-hero .text-sky-200\/80 { color: #e5c98e !important; }
-.vayora-brand-hero .border-sky-400\/20 { border-color: rgb(218 183 112 / .3) !important; }
-.vayora-brand-hero .bg-white\/10 { background: rgb(218 183 112 / .12) !important; }
-.vayora-brand-hero .text-slate-200 { color: #d4dbe5 !important; }
-.aurevon-ecosystem {
+.masar-brand-hero .text-sky-100,
+.masar-brand-hero .text-sky-200\/80 { color: #e5c98e !important; }
+.masar-brand-hero .border-sky-400\/20 { border-color: rgb(218 183 112 / .3) !important; }
+.masar-brand-hero .bg-white\/10 { background: rgb(218 183 112 / .12) !important; }
+.masar-brand-hero .text-slate-200 { color: #d4dbe5 !important; }
+.atheer-ecosystem {
   border-color: rgb(218 183 112 / .34);
   background:
     radial-gradient(ellipse at 8% 0%, rgb(218 183 112 / .14), transparent 42%),
     radial-gradient(ellipse at 100% 100%, rgb(43 65 92 / .42), transparent 45%),
     linear-gradient(135deg, #0a1220, #142338 58%, #1c293b);
 }
-.aurevon-ecosystem .text-sky-100,
-.aurevon-ecosystem .text-sky-200\/80 { color: #e5c98e !important; }
-.aurevon-ecosystem .border-sky-300\/30,
-.aurevon-ecosystem .border-sky-200\/25 { border-color: rgb(218 183 112 / .34) !important; }
-.aurevon-ecosystem .bg-sky-400\/15,
-.aurevon-ecosystem .bg-sky-100\/10 { background-color: rgb(218 183 112 / .12) !important; }
-.aurevon-ecosystem .text-violet-100,
-.aurevon-ecosystem .text-violet-200 { color: #d8c39a !important; }
+.atheer-ecosystem .text-sky-100,
+.atheer-ecosystem .text-sky-200\/80 { color: #e5c98e !important; }
+.atheer-ecosystem .border-sky-300\/30,
+.atheer-ecosystem .border-sky-200\/25 { border-color: rgb(218 183 112 / .34) !important; }
+.atheer-ecosystem .bg-sky-400\/15,
+.atheer-ecosystem .bg-sky-100\/10 { background-color: rgb(218 183 112 / .12) !important; }
+.atheer-ecosystem .text-violet-100,
+.atheer-ecosystem .text-violet-200 { color: #d8c39a !important; }
 .dashboard-hero {
   border-color: rgb(var(--accent2) / .28);
   background:
@@ -661,22 +661,22 @@ aside nav a[aria-current='page'] {
   color: rgb(var(--accent));
 }
 .app-mobile-nav a[aria-current='page'] { color: rgb(var(--accent)); }
-.avora-launcher-trigger {
+.daleel-launcher-trigger {
   border-color: rgb(var(--accent2) / .55);
   background: linear-gradient(135deg, rgb(var(--card)), rgb(var(--base)));
 }
-.avora-launcher-trigger-icon {
+.daleel-launcher-trigger-icon {
   background: linear-gradient(145deg, #b58b4c, #e0c38a);
 }
 .card { box-shadow: 0 9px 28px rgb(16 25 39 / .045), inset 0 1px 0 rgb(255 255 255 / .18); }
 .dark .card { box-shadow: 0 10px 30px rgb(0 0 0 / .16), inset 0 1px 0 rgb(255 255 255 / .035); }
 @media (max-width: 767px) {
-  .vayora-brand-mark { width: 2.55rem; height: 2.55rem; border-radius: .9rem; }
-  .vayora-brand-name { font-size: 1rem; }
+  .masar-brand-mark { width: 2.55rem; height: 2.55rem; border-radius: .9rem; }
+  .masar-brand-name { font-size: 1rem; }
 }
 
 
-/* ── VAYORA premium interface refinement ── */
+/* ── MASAR premium interface refinement ── */
 :root {
   --base: 247 247 249;
   --card: 255 255 255;
@@ -723,12 +723,12 @@ body {
 .app-mobile-nav {
   box-shadow: 0 -12px 34px rgb(8 15 25 / .09);
 }
-.vayora-brand-mark {
+.masar-brand-mark {
   border-color: rgb(var(--accent2) / .55);
   background: linear-gradient(145deg, #111d2e, #24364d);
   box-shadow: 0 7px 20px rgb(9 16 27 / .22), inset 0 1px 0 rgb(255 255 255 / .2);
 }
-.vayora-brand-name { letter-spacing: .16em; }
+.masar-brand-name { letter-spacing: .16em; }
 .dashboard-hero {
   border-color: rgb(var(--accent2) / .34);
   background:

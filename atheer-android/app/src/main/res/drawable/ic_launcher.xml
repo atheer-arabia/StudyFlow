@@ -6,7 +6,7 @@
 
     <path android:fillColor="#050608" android:pathData="M0,0h108v108h-108z"/>
 
-    <!-- Framed geometric signature inspired by the supplied AUREVON mark -->
+    <!-- Framed geometric signature inspired by the supplied ATHEER mark -->
     <path
         android:fillColor="#00000000"
         android:strokeColor="#DCE3EC"

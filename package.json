@@ -1,5 +1,5 @@
 {
-  "name": "vayora",
+  "name": "masar",
   "private": true,
   "version": "1.0.4",
   "type": "module",
@@ -28,7 +28,7 @@
     "redis": "^5.8.3",
     "tsx": "^4.20.6",
     "@capacitor/browser": "^6.0.4",
-    "@vayora/native-audio-capture": "file:./native-audio-capture"
+    "@masar/native-audio-capture": "file:./native-audio-capture"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.0",

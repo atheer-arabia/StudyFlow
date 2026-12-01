@@ -1,4 +1,4 @@
-name: Build VAYORA Test APK
+name: Build MASAR Test APK
 
 on:
   workflow_dispatch:
@@ -13,7 +13,7 @@ jobs:
   build-debug:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out VAYORA development branch
+      - name: Check out MASAR development branch
         uses: actions/checkout@v4
         with:
           ref: titan-enhancements
@@ -69,7 +69,7 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: VAYORA-TITAN-Test-APK
+          name: MASAR-TITAN-Test-APK
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 30
