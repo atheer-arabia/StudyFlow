@@ -5,11 +5,11 @@
 /* هوية MASAR: أزرق هادئ وتباين واضح لواجهة تعليمية مريحة */
 :root {
   color-scheme: light;
-  --base: 247 248 250;
+  --base: 243 247 255;
   --card: 255 255 255;
-  --main: 27 29 33;
-  --muted: 103 108 117;
-  --line: 218 221 226;
+  --main: 18 35 61;
+  --muted: 93 112 140;
+  --line: 211 225 243;
   --accent: 37 99 235;
   --accent2: 59 130 246;
   --accent3: 147 197 253;
@@ -20,11 +20,11 @@
 
 .dark {
   color-scheme: dark;
-  --base: 6 7 9;
-  --card: 17 18 21;
-  --main: 238 240 243;
-  --muted: 157 161 168;
-  --line: 62 65 71;
+  --base: 8 16 31;
+  --card: 15 28 49;
+  --main: 235 244 255;
+  --muted: 155 178 207;
+  --line: 39 62 91;
   --accent: 59 130 246;
   --accent2: 96 165 250;
   --accent3: 191 219 254;
@@ -678,21 +678,21 @@ aside nav a[aria-current='page'] {
 
 /* ── MASAR premium interface refinement ── */
 :root {
-  --base: 247 247 249;
+  --base: 243 247 255;
   --card: 255 255 255;
-  --main: 22 29 41;
-  --muted: 105 114 128;
-  --line: 222 225 231;
+  --main: 18 35 61;
+  --muted: 93 112 140;
+  --line: 211 225 243;
   --accent: 37 99 235;
   --accent2: 59 130 246;
   --accent3: 147 197 253;
 }
 .dark {
-  --base: 9 14 23;
-  --card: 17 25 37;
-  --main: 240 243 248;
-  --muted: 161 171 185;
-  --line: 48 61 78;
+  --base: 8 16 31;
+  --card: 15 28 49;
+  --main: 235 244 255;
+  --muted: 155 178 207;
+  --line: 39 62 91;
   --accent: 59 130 246;
   --accent2: 96 165 250;
   --accent3: 191 219 254;
