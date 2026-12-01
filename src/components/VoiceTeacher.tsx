@@ -21,8 +21,10 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
   const stopListenRef = useRef<(() => void) | null>(null);
   const startListeningRef = useRef<() => void>(() => {});
   const previousStyleRef = useRef<ReturnType<typeof useChat.getState>['style'] | null>(null);
+  const startAttemptRef = useRef(0);
 
   const stopTeacher = () => {
+    startAttemptRef.current += 1;
     activeRef.current = false;
     setActive(false);
     setPhase('idle');
@@ -124,9 +126,13 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
       setError('الصوت غير مدعوم في هذه البيئة. حدّث التطبيق أو افتح المنصة بمتصفح Chrome حديث.');
       return;
     }
+    const attempt = ++startAttemptRef.current;
     try {
       setError(null);
       await prepareVoice();
+      // Closing the dialog or starting a newer attempt while permissions are pending
+      // must not resurrect a call after the user has cancelled it.
+      if (attempt !== startAttemptRef.current || activeRef.current) return;
       previousStyleRef.current = useChat.getState().style;
       useChat.getState().setStyle('voice_teacher');
       activeRef.current = true;
@@ -140,11 +146,14 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
         onError: message => { setError(message); stopTeacher(); },
       }, { gender: settings.voiceGender ?? 'any', style: settings.voiceStyle ?? 'soft' });
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'تعذّر تهيئة الميكروفون والصوت. تحقق من أذونات التطبيق.');
+      if (attempt === startAttemptRef.current && !activeRef.current) {
+        setError(cause instanceof Error ? cause.message : 'تعذّر تهيئة الميكروفون والصوت. تحقق من أذونات التطبيق.');
+      }
     }
   };
 
   useEffect(() => () => {
+    startAttemptRef.current += 1;
     activeRef.current = false;
     stopListenRef.current?.();
     stopSpeaking();
