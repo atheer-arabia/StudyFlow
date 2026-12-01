@@ -21,10 +21,10 @@ import { BRANCHES, BRANCH_LIST, GRADES, branchSubjects, missingBranchSubjects } 
 import type { Branch, Grade } from '../db';
 
 const FEATURES: { href: string; label: string; desc: string; Icon: LucideIcon }[] = [
-  { href: '#/library', label: 'مكتبة الكتب', desc: 'كتب PDF حسب المادة والوحدة والدرس', Icon: BookOpen },
-  { href: '#/youtube', label: 'فيديوهات YouTube', desc: 'شاهد الدروس واسأل DALIL عن محتواها', Icon: Youtube },
-  { href: '#/quiz', label: 'بنك الأسئلة والاختبارات', desc: 'دورات سابقة واختبارات بتصحيح فوري', Icon: ListChecks },
-  { href: '#/curriculum', label: 'خطة إنهاء المنهاج', desc: 'المنجز والمتبقي ونسبة كل مادة', Icon: CalendarCheck },
+  { href: '#/library', label: 'مكتبة الكتب', desc: 'أضف كتب PDF الخاصة بك وصنّفها حسب المادة والوحدة والدرس', Icon: BookOpen },
+  { href: '#/youtube', label: 'فيديوهات YouTube', desc: 'شاهد الفيديو والتقط صوته أو أرفق ترجمته لسؤال دليل', Icon: Youtube },
+  { href: '#/quiz', label: 'بنك الأسئلة والاختبارات', desc: 'أسئلة تدريبية، استيراد بنكك، وتصحيح فوري', Icon: ListChecks },
+  { href: '#/curriculum', label: 'خطة إنهاء المنهاج', desc: 'أدخل دروس المنهاج وتابع المنجز والمتبقي لكل مادة', Icon: CalendarCheck },
   { href: '#/review', label: 'المراجعة الذكية', desc: 'تذكير بالدروس بمواعيد متدرجة', Icon: Repeat },
   { href: '#/cards', label: 'البطاقات التعليمية', desc: 'سؤال وجواب للتعريفات والتواريخ', Icon: Layers },
   { href: '#/simulator', label: 'محاكي الامتحان', desc: 'نموذج بوقت محدد ونتيجة مفصلة', Icon: TimerIcon },
