@@ -5,10 +5,10 @@
       <stop offset=".55" stop-color="#17283D"/>
       <stop offset="1" stop-color="#26364B"/>
     </linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#F4E4B8"/>
-      <stop offset=".48" stop-color="#D8B36C"/>
-      <stop offset="1" stop-color="#9E7136"/>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#DBEAFE"/>
+      <stop offset=".48" stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
     </linearGradient>
     <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#FFFFFF" stop-opacity=".3"/>
@@ -19,10 +19,10 @@
     </filter>
   </defs>
   <rect width="512" height="512" rx="116" fill="url(#bg)"/>
-  <rect x="10" y="10" width="492" height="492" rx="108" fill="none" stroke="#D8B36C" stroke-opacity=".22" stroke-width="3"/>
-  <path d="M256 62 414 153v206l-158 91L98 359V153Z" fill="none" stroke="#D8B36C" stroke-opacity=".18" stroke-width="23" stroke-linejoin="round" filter="url(#shadow)"/>
-  <path d="M256 62 414 153v206l-158 91L98 359V153Z" fill="none" stroke="url(#gold)" stroke-width="15" stroke-linejoin="round"/>
-  <path d="m166 190 90 155 90-155M210 267h92" fill="none" stroke="url(#gold)" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="256" cy="143" r="12" fill="#F4E4B8"/>
+  <rect x="10" y="10" width="492" height="492" rx="108" fill="none" stroke="#60A5FA" stroke-opacity=".22" stroke-width="3"/>
+  <path d="M256 62 414 153v206l-158 91L98 359V153Z" fill="none" stroke="#60A5FA" stroke-opacity=".18" stroke-width="23" stroke-linejoin="round" filter="url(#shadow)"/>
+  <path d="M256 62 414 153v206l-158 91L98 359V153Z" fill="none" stroke="url(#blue)" stroke-width="15" stroke-linejoin="round"/>
+  <path d="m166 190 90 155 90-155M210 267h92" fill="none" stroke="url(#blue)" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="256" cy="143" r="12" fill="#DBEAFE"/>
   <path d="M120 154Q256 35 392 154" fill="none" stroke="url(#shine)" stroke-width="4" stroke-linecap="round"/>
 </svg>
