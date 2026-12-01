@@ -4,12 +4,14 @@ on:
   push:
     branches:
       - main
-      - feat/masar-atheer-skova-identity
+      - release/masar-1.0-rc1
+      - chore/atheer-masar-rebrand
       - titan-enhancements
   pull_request:
     branches:
       - main
-      - feat/masar-atheer-skova-identity
+      - release/masar-1.0-rc1
+      - chore/atheer-masar-rebrand
       - titan-enhancements
 
 permissions:
