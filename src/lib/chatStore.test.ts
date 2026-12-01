@@ -4,7 +4,7 @@ import { buildConversationContext, type ChatMsg } from './chatStore';
 describe('buildConversationContext', () => {
   it('returns an empty context when all messages fit in the recent window', () => {
     const messages: ChatMsg[] = Array.from({ length: 12 }, (_, index) => ({
-      role: index % 2 === 0 ? 'user' : 'assistant',
+      role: index % 2 === 0 ? ('user' as const) : ('assistant' as const),
       content: `رسالة ${index}`,
     }));
     expect(buildConversationContext(messages)).toBe('');
