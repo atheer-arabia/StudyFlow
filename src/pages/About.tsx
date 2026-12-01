@@ -33,8 +33,8 @@ function ProductIdentity() {
       <div className="pointer-events-none absolute -bottom-24 -right-16 h-64 w-64 rounded-full bg-violet-400/10 blur-3xl" />
       <div className="relative text-center">
         <p className="text-[10px] font-black tracking-[0.28em] text-sky-200/80" dir="ltr">ATHEER · PRODUCT FAMILY</p>
-        <h2 className="mt-2 text-2xl font-black sm:text-3xl">ATHEER تنتج MASAR ودليل</h2>
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-300">ATHEER هي الجهة المنتجة لكلٍّ من MASAR ودليل. مسار هي المنصة التعليمية، ودليل هو المساعد الذكي والذكاء الاصطناعي المخصص للعمل داخلها.</p>
+        <h2 className="mt-2 text-2xl font-black sm:text-3xl">ATHEER تطوّر MASAR، ودليل هو مساعده الذكي</h2>
+        <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-300">ATHEER هي المنظومة التقنية. مسار (MASAR) تطبيق تعليمي تابع لها، ودليل هو المساعد الذكي الرسمي داخل مسار.</p>
       </div>
 
       <div className="relative grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -42,7 +42,7 @@ function ProductIdentity() {
           <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-slate-300/20 bg-slate-200/10 text-slate-100 shadow-lg"><Building2 size={26} /></span>
           <p className="mt-4 text-xl font-black tracking-[0.13em]" dir="ltr">ATHEER</p>
           <p className="mt-1 text-sm font-bold text-slate-200">أثير · الشركة المنتجة</p>
-          <p className="mt-3 text-xs leading-6 text-slate-300">الجهة المنتجة والمطوّرة لمنتجاتها الرقمية، ومنها MASAR ودليل.</p>
+          <p className="mt-3 text-xs leading-6 text-slate-300">المنظومة التقنية التي تطوّر تطبيقات ذكية تساعد الناس في حياتهم اليومية.</p>
           <span className="mt-4 inline-flex rounded-full border border-slate-300/20 bg-white/5 px-3 py-1 text-[10px] font-bold text-slate-200">الرؤية والتطوير</span>
         </article>
         <article className="rounded-2xl border border-sky-300/30 bg-gradient-to-b from-sky-400/15 to-sky-950/20 p-4 text-center shadow-xl shadow-sky-950/20">
@@ -65,8 +65,8 @@ function ProductIdentity() {
         <div className="mb-4 flex items-center justify-center gap-2 text-xs font-bold text-sky-100"><Layers3 size={15} /> كيف ترتبط المنتجات؟</div>
         <div className="grid gap-2 sm:grid-cols-3">
           <div className="rounded-xl bg-white/[0.06] p-3 text-center"><p className="text-xs font-black text-slate-100">01 · ATHEER</p><p className="mt-1 text-[11px] leading-5 text-slate-300">تنتج وتطوّر المنتجات</p></div>
-          <div className="rounded-xl bg-white/[0.06] p-3 text-center"><p className="text-xs font-black text-sky-100">02 · MASAR</p><p className="mt-1 text-[11px] leading-5 text-slate-300">المنصة التعليمية المتكاملة</p></div>
-          <div className="rounded-xl bg-white/[0.06] p-3 text-center"><p className="text-xs font-black text-violet-100">03 · دليل</p><p className="mt-1 text-[11px] leading-5 text-slate-300">المساعد الذكي المخصص لمسار</p></div>
+          <div className="rounded-xl bg-white/[0.06] p-3 text-center"><p className="text-xs font-black text-sky-100">02 · MASAR</p><p className="mt-1 text-[11px] leading-5 text-slate-300">التطبيق التعليمي</p></div>
+          <div className="rounded-xl bg-white/[0.06] p-3 text-center"><p className="text-xs font-black text-violet-100">03 · دليل</p><p className="mt-1 text-[11px] leading-5 text-slate-300">المساعد الذكي الرسمي داخل مسار</p></div>
         </div>
         <p className="mt-4 text-center text-sm font-extrabold tracking-wide">ATHEER تطوّر · MASAR تنظّم التعلّم · دليل يرافق الطالب</p>
         <p className="mt-1 text-center text-[10px] text-slate-400">مسار هو التطبيق التعليمي من ATHEER، ودليل هو مساعده الذكي الرسمي.</p>
@@ -109,7 +109,7 @@ export default function About() {
           <h2 className="mt-3 text-lg font-extrabold">مساحة واحدة لرحلتك التعليمية</h2>
           <p className="mt-2 text-sm leading-7 text-muted">من تنظيم الوقت إلى فهم الدروس، ومن التدريب إلى قياس التقدم؛ صُممت MASAR لتجمع احتياجات التعلم اليومية ضمن تجربة سهلة ومتناسقة.</p>
         </section>
-        <p className="text-center text-xs font-semibold text-muted">ATHEER · PRODUCER OF MASAR & دليل</p>
+        <p className="text-center text-xs font-semibold text-muted">ATHEER · MASAR · DALEEL</p>
       </div>
     </div>
   );

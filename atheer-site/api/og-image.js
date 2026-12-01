@@ -2,7 +2,7 @@ const escapeXml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&":
 const clean = (value, fallback, max) => String(value || fallback).replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max) || fallback;
 module.exports = (req, res) => {
   const title = clean(req.query.title, "ATHEER TECH", 90);
-  const description = clean(req.query.description, "Digital products, intelligent learning experiences and thoughtful engineering.", 180);
+  const description = clean(req.query.description, "التقنية بذكاء، والحياة ببساطة.", 180);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#24282d"/><stop offset=".55" stop-color="#0b0d10"/><stop offset="1" stop-color="#17191c"/></linearGradient><radialGradient id="glow"><stop stop-color="#d4af37" stop-opacity=".22"/><stop offset="1" stop-color="#d4af37" stop-opacity="0"/></radialGradient></defs>
   <rect width="1200" height="630" fill="url(#bg)"/><circle cx="930" cy="230" r="430" fill="url(#glow)"/>

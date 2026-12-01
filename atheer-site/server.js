@@ -24,7 +24,7 @@ function makeOgImage(title, description) {
 function renderHtml(data, req, parsedUrl) {
   let html = data.toString("utf8");
   const title = cleanText(parsedUrl.searchParams.get("share_title"), "ATHEER TECH — منتجات رقمية وتجارب ذكية", 90);
-  const description = cleanText(parsedUrl.searchParams.get("share_description"), "نحوّل الأفكار إلى منتجات رقمية وتجارب تعليمية ذكية تجمع بين الاستراتيجية والتصميم والهندسة.", 180);
+  const description = cleanText(parsedUrl.searchParams.get("share_description"), "أثير منظومة تقنية تطوّر تطبيقات ذكية تساعد الناس في تفاصيل حياتهم اليومية.", 180);
   let origin = "https://aurevon-tech-site.vercel.app";
   try { origin = new URL("https://" + String(req.headers.host || "aurevon-tech-site.vercel.app").replace(/[^a-zA-Z0-9.:-]/g, "")).origin; } catch {}
   const imageUrl = origin + "/og-image.svg?title=" + encodeURIComponent(title) + "&description=" + encodeURIComponent(description);
