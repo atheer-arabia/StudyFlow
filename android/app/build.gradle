@@ -4,7 +4,7 @@ android {
     namespace "com.mhmooud.studyflow"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.mhmooud.studyflow"
+        applicationId "com.atheer.masar"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 6
