@@ -35,8 +35,8 @@ if(labCopy)labCopy.addEventListener("click",async()=>{if(!latestLabText)return;t
 /* Live ATHEER API playground: only endpoints implemented by this server are listed. */
 const apiDefinitions={
  health:{method:"GET",path:"/api/system/health",accept:"application/json"},
- og:{method:"GET",path:"/api/og-image?title=ATHEER%20TECH&description=Digital%20products%20and%20intelligent%20experiences",accept:"image/svg+xml"},
- share:{method:"GET",path:"/api/share?share_title=ATHEER%20TECH&share_description=Digital%20products%20and%20intelligent%20experiences",accept:"text/html"}
+ og:{method:"GET",path:"/api/og-image?title=ATHEER&description=Technology%20with%20intelligence%2C%20life%20with%20simplicity",accept:"image/svg+xml"},
+ share:{method:"GET",path:"/api/share?share_title=ATHEER&share_description=Technology%20with%20intelligence%2C%20life%20with%20simplicity",accept:"text/html"}
 };
 let selectedApi="health";
 const apiCode=document.getElementById("api-code");
