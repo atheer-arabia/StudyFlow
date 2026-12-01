@@ -74,12 +74,12 @@ jobs:
           APK="android/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
           BADGING="$($ANDROID_HOME/build-tools/35.0.0/aapt dump badging "$APK")"
-          echo "$BADGING" | grep -F "package: name='com.atheer.masar' versionCode='6' versionName='1.0.4'"
+          echo "$BADGING" | grep -F "package: name='com.atheer.masar' versionCode='6' versionName='1.0.0'"
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: MASAR-1.0.4-Test-APK
+          name: MASAR-1.0.0-Test-APK
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 30
