@@ -51,7 +51,7 @@ export default function Assistant({ onCallOpen }: { onCallOpen: () => void }) {
   };
   const sourcePage = sourceRoute ? pageNames[sourceRoute] : undefined;
   const contextualSend = (message: string) => send(sourcePage
-    ? `سياق الصفحة الحالية: أنا أستخدم صفحة «${sourcePage}» في تطبيق Study Flow. اجعل مساعدتك مرتبطة بهذه الصفحة وأزرارها ووظيفتها، ولا تفترض بيانات غير ظاهرة.
+    ? `سياق الصفحة الحالية: أنا أستخدم صفحة «${sourcePage}» في تطبيق مسار (MASAR). اجعل مساعدتك مرتبطة بهذه الصفحة وأزرارها ووظيفتها، ولا تفترض بيانات غير ظاهرة.
 
 سؤالي: ${message}`
     : message);
@@ -195,7 +195,7 @@ export default function Assistant({ onCallOpen }: { onCallOpen: () => void }) {
   return (
     <div className="mx-auto flex max-w-2xl flex-col">
       <PageTitle
-        title="دليل AI"
+        title="دليل"
         subtitle="خطة مراجعة تلقائية، وأسئلة عن دروسك"
         action={
           messages.length > 0 ? (
@@ -269,7 +269,7 @@ export default function Assistant({ onCallOpen }: { onCallOpen: () => void }) {
           <div className="space-y-3 py-4 text-center">
             <Bot className="mx-auto text-accent" size={36} />
             <p className="text-sm text-muted">
-              {attachment ? 'تم إرفاق الملف. اسأل عنه أو اختر مما يلي:' : 'مرحباً! أنا دليل AI، مساعدك الدراسي. جرّب أحد هذه الأسئلة:'}
+              {attachment ? 'تم إرفاق الملف. اسأل عنه أو اختر مما يلي:' : 'مرحباً! أنا دليل، مساعدك الدراسي. جرّب أحد هذه الأسئلة:'}
             </p>
             <div className="flex flex-col gap-2">
               {(attachment ? FILE_SUGGESTIONS : SUGGESTIONS).map((s) => (
@@ -338,9 +338,9 @@ export default function Assistant({ onCallOpen }: { onCallOpen: () => void }) {
           <section role="dialog" aria-modal="true" aria-labelledby="daleel-extra-title" className="w-full max-w-md rounded-2xl border border-line bg-card p-5 shadow-2xl">
             <div className="mb-3 flex items-center gap-3">
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent/10 text-accent"><Bot size={22} /></span>
-              <h2 id="daleel-extra-title" className="text-lg font-bold">استمرار استخدام دليل AI</h2>
+              <h2 id="daleel-extra-title" className="text-lg font-bold">استمرار استخدام دليل</h2>
             </div>
-            <p className="text-sm leading-7 text-muted">انتهى رصيدك المجاني الحالي. هل توافق على تفعيل الاستخدام الإضافي لمتابعة العمل مع دليل AI؟</p>
+            <p className="text-sm leading-7 text-muted">انتهى رصيدك المجاني الحالي. هل توافق على تفعيل الاستخدام الإضافي لمتابعة العمل مع دليل؟</p>
             <p className="mt-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs leading-6">قد تترتب تكلفة إضافية على هذا الخيار. لن يتم تفعيله دون موافقتك.</p>
             <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
               <button type="button" className="btn btn-primary" onClick={() => void continueWithExtraUsage()}>نعم، أوافق</button>
