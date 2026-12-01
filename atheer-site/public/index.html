@@ -1945,7 +1945,7 @@ header.scrolled .mark{transform:scale(.92);transform-origin:center}
 </section>
 <section class="premium-section" id="developers" aria-labelledby="developers-title">
  <div class="wrap">
-  <div class="premium-head"><div><div class="kicker">LIVE API PLAYGROUND</div><h2 id="developers-title"><span class="lang-ar">بوابة المطورين</span><span class="lang-en">Developer Portal</span></h2><p><span class="lang-ar">اختبر نقاط الاتصال المنشورة فعلياً على خادم ATHEER، وشاهد رمز HTTP ونوع المحتوى والاستجابة الخام. لا تُعرض الأمثلة غير المنشورة كواجهات حية.</span><span class="lang-en">Test endpoints actually deployed on the ATHEER server and inspect the HTTP status, content type and raw response. Undeployed examples are never presented as live APIs.</span></p></div><span class="demo-tag">LIVE SERVER REQUESTS</span></div>
+  <div class="premium-head"><div><div class="kicker">LIVE API PLAYGROUND</div><h2 id="developers-title"><span class="lang-ar">الأدوات التقنية</span><span class="lang-en">Developer Portal</span></h2><p><span class="lang-ar">اختبر نقاط الاتصال المنشورة فعلياً على خادم ATHEER، وشاهد رمز HTTP ونوع المحتوى والاستجابة الخام. لا تُعرض الأمثلة غير المنشورة كواجهات حية.</span><span class="lang-en">Test endpoints actually deployed on the ATHEER server and inspect the HTTP status, content type and raw response. Undeployed examples are never presented as live APIs.</span></p></div><span class="demo-tag">LIVE SERVER REQUESTS</span></div>
   <div class="premium-shell">
    <div class="developer-grid">
     <div class="api-list" role="group" aria-label="Available live API endpoints">
@@ -1976,7 +1976,7 @@ Accept: application/json</pre>
     <label class="atheer-estimator-wide"><span class="lang-ar">مستوى تكامل الذكاء الاصطناعي</span><span class="lang-en">AI integration scope</span><select id="atheer-estimator-ai"><option value="none">None / لا يوجد</option><option value="basic">Basic / أساسي</option><option value="advanced">Advanced / متقدم</option></select></label>
     <button class="btn primary atheer-estimator-submit" type="submit"><span class="lang-ar">إنشاء الملخص ↗</span><span class="lang-en">Generate brief ↗</span></button>
    </form>
-   <div class="atheer-estimator-output" id="atheer-estimator-output" aria-live="polite"><div class="kicker">EXECUTIVE SUMMARY</div><p><span class="lang-ar">حدّد احتياجك والوظائف التي تتوقعها لبناء تصور أولي لفكرتك.</span><span class="lang-en">Choose the need and features to outline your app idea.</span></p></div>
+   <div class="atheer-estimator-output" id="atheer-estimator-output" aria-live="polite"><div class="kicker">APP IDEA SUMMARY</div><p><span class="lang-ar">حدّد احتياجك والوظائف التي تتوقعها لبناء تصور أولي لفكرتك.</span><span class="lang-en">Choose the need and features to outline your app idea.</span></p></div>
   </div>
   <p class="atheer-disclaimer"><span class="lang-ar">هذا المخطط أداة أولية لتنظيم الفكرة، وليس عرض سعر أو وعداً بموعد تنفيذ.</span><span class="lang-en">This planner is a simple way to organize an idea, not a price quote or delivery promise.</span></p>
  </div>
@@ -2079,7 +2079,7 @@ const applyLanguage=(next)=>{
  document.documentElement.dir=next==="ar"?"rtl":"ltr";
  const estimatorType=document.getElementById("atheer-estimator-type");
  const estimatorAi=document.getElementById("atheer-estimator-ai");
- if(estimatorType){const labels=next==="ar"?["موقع إلكتروني","تطبيق ويب","تطبيق هاتف","منصة متكاملة"]:["Website","Web application","Mobile application","Integrated platform"];[...estimatorType.options].forEach((option,index)=>option.textContent=labels[index]);}
+ if(estimatorType){const labels=next==="ar"?["تطبيق للحياة اليومية","تطبيق تعليمي","أداة إنتاجية","مساعد ذكي"]:["Everyday life app","Learning app","Productivity tool","Smart assistant"];[...estimatorType.options].forEach((option,index)=>option.textContent=labels[index]);}
  if(estimatorAi){const labels=next==="ar"?["دون تكامل","تكامل أساسي","تكامل متقدم"]:["No AI integration","Basic AI integration","Advanced AI integration"];[...estimatorAi.options].forEach((option,index)=>option.textContent=labels[index]);}
  const commandSearchInput=document.getElementById("atheer-command-search");
  if(commandSearchInput)commandSearchInput.placeholder=next==="ar"?"ابحث عن قسم أو إجراء…":"Search sections or actions…";
@@ -2098,7 +2098,7 @@ const applyLanguage=(next)=>{
  const description=next==="ar"?"أثير | التقنية بذكاء، والحياة ببساطة. تطبيقات عملية للحياة اليومية، ومنها منصة مسار التعليمية.":"ATHEER | Technology with intelligence, life with simplicity. Practical everyday apps, including the MASAR learning platform.";
  document.querySelector('meta[name="description"]').content=description;
  document.querySelector('meta[property="og:locale"]').content=next==="ar"?"ar_AR":"en_US";
- document.querySelector('meta[property="og:title"]').content=next==="ar"?"ATHEER — منتجات رقمية وتجارب ذكية":"ATHEER — Technology with intelligence, life with simplicity";
+ document.querySelector('meta[property="og:title"]').content=next==="ar"?"ATHEER — تطبيقات ذكية للحياة اليومية":"ATHEER — Technology with intelligence, life with simplicity";
  document.querySelector('meta[property="og:description"]').content=description;
  try{localStorage.setItem("atheer-language",next);}catch(error){}
 };
