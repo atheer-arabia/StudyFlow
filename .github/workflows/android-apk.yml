@@ -55,7 +55,7 @@ jobs:
       - name: Set up Android SDK, NDK and CMake
         uses: android-actions/setup-android@v3
         with:
-          packages: "platform-tools platforms;android-35 build-tools;35.0.0 ndk;27.2.12479018 cmake;3.22.1"
+          packages: "platform-tools platforms;android-34 build-tools;35.0.0 ndk;27.2.12479018 cmake;3.22.1"
 
       - name: Prepare Android release signing
         shell: bash
@@ -117,7 +117,7 @@ jobs:
       - name: Upload signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: MASAR-1.0.4-Signed-APK
+          name: MASAR-1.0.0-Signed-APK
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
