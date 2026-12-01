@@ -1,5 +1,5 @@
-const CACHE_NAME = "aurevon-shell-v2";
-const CORE_ASSETS = ["/", "/offline.html", "/favicon.svg", "/aurevon-enhancements.js", "/manifest.webmanifest"];
+const CACHE_NAME = "atheer-shell-v2";
+const CORE_ASSETS = ["/", "/offline.html", "/favicon.svg", "/atheer-enhancements.js", "/manifest.webmanifest"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting()));
 });
