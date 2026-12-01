@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Bot, CalendarClock, Check, Circle, Flame, Gauge, ListChecks, Repeat, ShieldCheck, Target } from 'lucide-react';
+import { Bot, CalendarClock, Check, Circle, Flame, Gauge, ListChecks, Repeat, ShieldCheck, Target, Timer, ListTodo, BookOpen, ClipboardCheck } from 'lucide-react';
 import { useApp } from '../store';
 import { PageTitle, ProgressRing } from '../components/ui';
 import { computeStreak, minutesByDay } from '../lib/stats';
@@ -101,6 +101,34 @@ export default function Dashboard() {
             <p className="text-sm font-bold leading-relaxed">{dailyPhrase(today)}</p>
             <p className="mt-1 text-xs text-muted">{SLOGAN}</p>
           </div>
+        </div>
+      </section>
+
+      <section className="dashboard-quick-section" aria-labelledby="dashboard-quick-title">
+        <div className="mb-3 flex items-end justify-between gap-3">
+          <div>
+            <h2 id="dashboard-quick-title" className="text-base font-extrabold">ابدأ من هنا</h2>
+            <p className="mt-1 text-xs text-muted">أهم أدواتك اليومية، في مكان واحد.</p>
+          </div>
+          <span className="text-xs font-semibold text-muted">وصول سريع</span>
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <a href="#/timer" className="dashboard-quick-link dashboard-quick-primary">
+            <span className="dashboard-quick-icon"><Timer size={21} /></span>
+            <span className="min-w-0"><strong>جلسة تركيز</strong><small>ابدأ مؤقت الدراسة</small></span>
+          </a>
+          <a href="#/today" className="dashboard-quick-link">
+            <span className="dashboard-quick-icon"><ListTodo size={21} /></span>
+            <span className="min-w-0"><strong>مهام اليوم</strong><small>تابع إنجازك اليومي</small></span>
+          </a>
+          <a href="#/curriculum" className="dashboard-quick-link">
+            <span className="dashboard-quick-icon"><BookOpen size={21} /></span>
+            <span className="min-w-0"><strong>المواد الدراسية</strong><small>تابع دروسك ومحتواك</small></span>
+          </a>
+          <a href="#/quiz" className="dashboard-quick-link">
+            <span className="dashboard-quick-icon"><ClipboardCheck size={21} /></span>
+            <span className="min-w-0"><strong>اختبر نفسك</strong><small>راجع معلوماتك بالأسئلة</small></span>
+          </a>
         </div>
       </section>
 
