@@ -93,7 +93,7 @@ jobs:
           fi
 
       - name: Verify native plugin is included in Android project
-        run: grep -q "masar-native-audio-capture" android/app/capacitor.build.gradle
+        run: grep -q "atheer-masar-audio-capture" android/app/capacitor.build.gradle
 
       - name: Build signed release APK
         env:
@@ -117,7 +117,7 @@ jobs:
       - name: Upload signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: MASAR-Aureon-Dawn-1.0.4-Signed-APK
+          name: MASAR-1.0.4-Signed-APK
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30

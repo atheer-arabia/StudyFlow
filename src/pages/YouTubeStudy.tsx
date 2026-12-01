@@ -6,7 +6,7 @@ import { PageTitle } from '../components/ui';
 import { askVideo, requestQuiz } from '../lib/chatStore';
 import { parseGeneratedQuiz, type ExportedQuestion } from '../lib/questionsIO';
 import { listen } from '../lib/voice';
-import { NativeAudioCapture } from '@masar/native-audio-capture';
+import { NativeAudioCapture } from '@atheer/masar-audio-capture';
 import { db } from '../db';
 
 function youtubeId(value: string): string | null {
