@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - feat/atheer-masar-identity-refresh
       - feat/vayora-aurevon-skova-identity
       - titan-enhancements
   pull_request:
