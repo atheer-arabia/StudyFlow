@@ -1,4 +1,4 @@
-package com.vayora.audiocapture;
+package com.masar.audiocapture;
 
 import android.Manifest;
 import android.app.Activity;
@@ -45,7 +45,7 @@ public class NativeAudioCapturePlugin extends Plugin {
     private static final String MODEL_SHA256 = "422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898";
 
     static {
-        System.loadLibrary("vayora_whisper");
+        System.loadLibrary("masar_whisper");
     }
 
     private static native long nativeInit(String modelPath);
@@ -154,7 +154,7 @@ public class NativeAudioCapturePlugin extends Plugin {
                     }
                     call.reject("تعذّر تشغيل Whisper أو التقاط صوت الفيديو: " + error.getMessage());
                 }
-            }, "VayoraWhisperInit").start();
+            }, "MasarWhisperInit").start();
         } catch (Exception error) {
             stopCapture();
             call.reject("تعذّر بدء التقاط صوت الفيديو: " + error.getMessage());
@@ -230,7 +230,7 @@ public class NativeAudioCapturePlugin extends Plugin {
         recorder.startRecording();
         if (recorder.getRecordingState() != AudioRecord.RECORDSTATE_RECORDING) throw new IllegalStateException("لم يبدأ التقاط صوت النظام.");
         running = true;
-        captureThread = new Thread(() -> captureLoop(sessionId), "VayoraPlaybackCapture");
+        captureThread = new Thread(() -> captureLoop(sessionId), "MasarPlaybackCapture");
         captureThread.start();
     }
 
@@ -329,7 +329,7 @@ public class NativeAudioCapturePlugin extends Plugin {
                         }
                     }
                 }
-            }, "VayoraWhisperCleanup").start();
+            }, "MasarWhisperCleanup").start();
         } else if (whisperContext != 0L) {
             nativeFree(whisperContext);
             whisperContext = 0L;
