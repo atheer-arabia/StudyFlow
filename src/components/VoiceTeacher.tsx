@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Phone, PhoneOff, AudioLines, Mic, Volume2 } from 'lucide-react';
+import { Phone, PhoneOff, AudioLines, Mic, MicOff, Volume2, VolumeX } from 'lucide-react';
 import { useChat } from '../lib/chatStore';
 import { useApp } from '../store';
 import { canListen, canSpeak, listen, prepareVoice, speak, stopSpeaking } from '../lib/voice';
@@ -12,7 +12,11 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
   const [active, setActive] = useState(false);
   const [phase, setPhase] = useState<Phase>('idle');
   const [error, setError] = useState<string | null>(null);
+  const [speakerMuted, setSpeakerMuted] = useState(false);
+  const [micMuted, setMicMuted] = useState(false);
   const activeRef = useRef(false);
+  const speakerMutedRef = useRef(false);
+  const ignoreListenEndRef = useRef(false);
   const transcriptRef = useRef('');
   const stopListenRef = useRef<(() => void) | null>(null);
   const startListeningRef = useRef<() => void>(() => {});
@@ -22,6 +26,10 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
     activeRef.current = false;
     setActive(false);
     setPhase('idle');
+    setSpeakerMuted(false);
+    speakerMutedRef.current = false;
+    setMicMuted(false);
+    ignoreListenEndRef.current = true;
     stopListenRef.current?.();
     stopListenRef.current = null;
     stopSpeaking();
@@ -44,6 +52,10 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
       stopTeacher();
       return;
     }
+    if (speakerMutedRef.current) {
+      startListeningRef.current();
+      return;
+    }
     setPhase('speaking');
     speak(last.content, {
       onEnd: () => { if (activeRef.current) startListeningRef.current(); else setPhase('idle'); },
@@ -56,10 +68,13 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
     transcriptRef.current = '';
     setError(null);
     setPhase('listening');
+    setMicMuted(false);
+    ignoreListenEndRef.current = false;
     stopListenRef.current = listen({
       onText: text => { transcriptRef.current = text; },
       onEnd: () => {
         stopListenRef.current = null;
+        if (ignoreListenEndRef.current) { ignoreListenEndRef.current = false; return; }
         if (!activeRef.current) return;
         const heard = transcriptRef.current.trim();
         if (!heard) {
@@ -76,6 +91,33 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
 
   const closeCall = () => { stopTeacher(); onClose(); };
 
+  const toggleMicrophone = () => {
+    if (!activeRef.current) return;
+    if (phase === 'listening') {
+      ignoreListenEndRef.current = true;
+      transcriptRef.current = '';
+      stopListenRef.current?.();
+      stopListenRef.current = null;
+      setMicMuted(true);
+      setPhase('idle');
+      return;
+    }
+    if (phase === 'speaking') stopSpeaking();
+    // Pressing the microphone while Daleel speaks interrupts playback immediately
+    // and starts a fresh recognition turn without ending the call.
+    startListeningRef.current();
+  };
+
+  const toggleSpeaker = () => {
+    const next = !speakerMutedRef.current;
+    speakerMutedRef.current = next;
+    setSpeakerMuted(next);
+    if (next && phase === 'speaking') {
+      stopSpeaking();
+      startListeningRef.current();
+    }
+  };
+
   const toggle = async () => {
     if (activeRef.current) { stopTeacher(); return; }
     if (!canListen() || !canSpeak()) {
@@ -88,9 +130,12 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
       previousStyleRef.current = useChat.getState().style;
       useChat.getState().setStyle('voice_teacher');
       activeRef.current = true;
+      speakerMutedRef.current = false;
+      setSpeakerMuted(false);
+      setMicMuted(false);
       setActive(true);
       setPhase('speaking');
-      speak('أنا المعلم الذكي دليل', {
+      speak('أنا دليل، المساعد الذكي الرسمي داخل مسار، التابع لمنظومة أثير.', {
         onEnd: () => { if (activeRef.current) startListeningRef.current(); },
         onError: message => { setError(message); stopTeacher(); },
       }, { gender: settings.voiceGender ?? 'any', style: settings.voiceStyle ?? 'soft' });
@@ -119,8 +164,8 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
         <header className="flex w-full items-center justify-between">
           <button type="button" onClick={closeCall} aria-label="إغلاق شاشة المكالمة" className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/5 text-white/75 transition hover:bg-white/10">×</button>
           <div className="text-center">
-            <p className="text-sm font-bold tracking-wide">دليل AI</p>
-            <p className="mt-0.5 text-[11px] text-white/45">أنا المعلم الذكي دليل</p>
+            <p className="text-sm font-bold tracking-wide">دليل</p>
+            <p className="mt-0.5 text-[11px] text-white/45">المساعد الصوتي الرسمي لمسار</p>
           </div>
           <span className="h-10 w-10" />
         </header>
@@ -132,7 +177,7 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
               <AudioLines size={44} className={active ? 'text-slate-100' : 'text-slate-300'} />
             </span>
           </div>
-          <h2 className="text-2xl font-bold">دليل AI</h2>
+          <h2 className="text-2xl font-bold">دليل</h2>
           <p className={`mt-3 rounded-full border px-4 py-2 text-sm ${active ? 'border-emerald-400/20 bg-emerald-400/10 text-emerald-200' : 'border-white/10 bg-white/5 text-white/60'}`} role="status">
             {active ? status : 'جاهز لبدء المكالمة'}
           </p>
