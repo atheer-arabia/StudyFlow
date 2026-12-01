@@ -353,7 +353,7 @@ function Brand() {
       </span>
       <span className="flex flex-col leading-tight">
         <span className="masar-brand-name" dir="ltr">MASAR</span>
-        <span className="text-[10px] text-muted">فايورا · منصة تعليمية ذكية</span>
+        <span className="text-[10px] text-muted">منصة تعليمية ذكية</span>
         <span className="masar-brand-parent mt-1" dir="ltr"><span aria-hidden="true">◆</span> ATHEER | أثير</span>
       </span>
     </a>
