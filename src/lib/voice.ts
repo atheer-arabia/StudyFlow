@@ -195,11 +195,17 @@ export function listen(h: ListenHandlers): () => void {
       try {
         partialHandle = await SpeechRecognition.addListener('partialResults', event => {
           const text = event.matches?.[0]?.trim();
-          if (text) h.onText(text);
+          if (text && !stopped) h.onText(text);
         });
+        if (stopped) { await partialHandle.remove(); return; }
         stateHandle = await SpeechRecognition.addListener('listeningState', event => {
           if (event.status === 'stopped') finish();
         });
+        if (stopped) {
+          await partialHandle.remove();
+          await stateHandle.remove();
+          return;
+        }
         await SpeechRecognition.start({ language: h.lang ?? 'ar-SA', maxResults: 1, partialResults: true, popup: false });
       } catch {
         if (!stopped) {
@@ -219,15 +225,17 @@ export function listen(h: ListenHandlers): () => void {
   const Ctor = recognitionCtor();
   if (!Ctor) { h.onError('متصفحك لا يدعم الإملاء الصوتي.'); h.onEnd(); return () => {}; }
   const r = new Ctor();
+  let stopped = false;
   r.lang = h.lang ?? 'ar-SA';
   r.interimResults = true;
   r.continuous = false;
-  r.onresult = e => { let transcript = ''; for (let i = 0; i < e.results.length; i++) transcript += e.results[i][0].transcript; h.onText(transcript.trim()); };
+  r.onresult = e => { if (stopped) return; let transcript = ''; for (let i = 0; i < e.results.length; i++) transcript += e.results[i][0].transcript; h.onText(transcript.trim()); };
   r.onerror = e => {
     const code = e.error;
+    if (stopped) return;
     h.onError(code === 'not-allowed' || code === 'service-not-allowed' ? 'اسمح للمتصفح باستخدام الميكروفون من إعدادات الموقع.' : code === 'no-speech' ? 'لم أسمع شيئاً، حاول مرة أخرى.' : 'تعذّر التعرف على الصوت.');
   };
-  r.onend = () => h.onEnd();
-  try { r.start(); } catch { h.onError('تعذّر تشغيل الميكروفون.'); h.onEnd(); }
-  return () => { try { r.stop(); } catch { /* no-op */ } };
+  r.onend = () => { if (!stopped) h.onEnd(); };
+  try { r.start(); } catch { if (!stopped) { h.onError('تعذّر تشغيل الميكروفون.'); h.onEnd(); } }
+  return () => { stopped = true; try { r.stop(); } catch { /* no-op */ } };
 }
