@@ -156,7 +156,7 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
   const latestMessages = messages.slice(-4);
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-[#070910]/95 px-4 py-6 text-white backdrop-blur-xl" role="dialog" aria-modal="true" aria-label="مكالمة صوتية مع دليل AI">
+    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-[#070910]/95 px-4 py-6 text-white backdrop-blur-xl" role="dialog" aria-modal="true" aria-label="مكالمة صوتية مع دليل">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className={`absolute left-1/2 top-[28%] h-72 w-72 -translate-x-1/2 rounded-full blur-3xl transition-opacity duration-700 ${active ? 'bg-slate-300/15 opacity-100' : 'bg-slate-500/15 opacity-70'}`} />
       </div>
@@ -195,17 +195,17 @@ export default function VoiceTeacher({ open, onClose }: { open: boolean; onClose
         <div className="w-full pb-5">
           {error && <p role="alert" className="mb-4 rounded-xl border border-red-400/20 bg-red-400/10 px-3 py-2 text-center text-xs text-red-200">{error}</p>}
           <div className="flex items-center justify-center gap-8">
-            <div className="flex flex-col items-center gap-2">
-              <span className="grid h-12 w-12 place-items-center rounded-full bg-white/10 text-white/70"><Mic size={19} /></span>
-              <span className="text-[10px] text-white/45">الميكروفون</span>
-            </div>
+            <button type="button" onClick={toggleMicrophone} disabled={!active || phase === 'thinking'} aria-pressed={micMuted} aria-label={phase === 'listening' ? 'كتم الميكروفون' : phase === 'speaking' ? 'مقاطعة دليل والاستماع' : 'تشغيل الميكروفون'} className={`flex flex-col items-center gap-2 disabled:opacity-40 ${micMuted ? 'text-amber-200' : 'text-white/75'}`}>
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-white/10">{micMuted ? <MicOff size={19} /> : <Mic size={19} />}</span>
+              <span className="text-[10px] text-white/55">{phase === 'speaking' ? 'مقاطعة' : micMuted ? 'تشغيل الميكروفون' : phase === 'listening' ? 'كتم الميكروفون' : 'الميكروفون'}</span>
+            </button>
             <button type="button" onClick={active ? stopTeacher : () => void toggle()} className={`grid h-[76px] w-[76px] place-items-center rounded-full text-white shadow-xl transition active:scale-95 ${active ? 'bg-red-500 shadow-red-500/25 hover:bg-red-600' : 'bg-emerald-500 shadow-emerald-500/25 hover:bg-emerald-600'}`} aria-label={active ? 'إنهاء المكالمة' : 'بدء المكالمة'}>
               {active ? <PhoneOff size={29} /> : <Phone size={29} />}
             </button>
-            <div className="flex flex-col items-center gap-2">
-              <span className="grid h-12 w-12 place-items-center rounded-full bg-white/10 text-white/70"><Volume2 size={19} /></span>
-              <span className="text-[10px] text-white/45">الصوت</span>
-            </div>
+            <button type="button" onClick={toggleSpeaker} disabled={!active} aria-pressed={speakerMuted} aria-label={speakerMuted ? 'تشغيل صوت دليل' : 'كتم صوت دليل'} className={`flex flex-col items-center gap-2 disabled:opacity-40 ${speakerMuted ? 'text-amber-200' : 'text-white/75'}`}>
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-white/10">{speakerMuted ? <VolumeX size={19} /> : <Volume2 size={19} />}</span>
+              <span className="text-[10px] text-white/55">{speakerMuted ? 'تشغيل الصوت' : 'كتم الصوت'}</span>
+            </button>
           </div>
           <p className="mt-5 text-center text-[10px] leading-5 text-white/35">تحتاج المكالمة إلى إذن الميكروفون واتصال بالإنترنت. في Android يستخدم التطبيق خدمات الصوت الأصلية في الجهاز.</p>
         </div>
