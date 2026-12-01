@@ -3,7 +3,7 @@ name: Build MASAR Android Signed APK
 on:
   workflow_dispatch:
   push:
-    branches: ["main", "feat/vayora-aurevon-skova-identity", "golden-vayora-1"]
+    branches: ["main", "feat/vayora-aurevon-skova-identity", "golden-vayora-1", "feat/masar-blue-identity-v2"]
     paths:
       - "src/**"
       - "public/**"
