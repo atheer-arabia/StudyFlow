@@ -25,7 +25,7 @@ if(labGenerate&&labBrief&&labResult){
   const brief=labBrief.value.trim();
   const en=document.documentElement.lang==="en";
   if(!brief){labBrief.focus();labStatus.textContent=en?"ADD A SHORT PROJECT IDEA":"أضف وصفاً مختصراً للفكرة";return;}
-  const labels={platform:en?"Digital platform":"منصة رقمية",website:en?"Website":"موقع إلكتروني",learning:en?"Learning product":"منتج تعليمي",automation:en?"Automation":"أتمتة"};
+  const labels={daily:en?"Everyday life app":"تطبيق للحياة اليومية",learning:en?"Learning app":"تطبيق تعليمي",productivity:en?"Productivity tool":"أداة إنتاجية",assistant:en?"Smart assistant":"مساعد ذكي"};
   latestLabText=(en?"Project type: ":"نوع المشروع: ")+labels[labType.value]+"\n"+(en?"Initial brief: ":"وصف الفكرة: ")+brief+"\n"+(en?"Suggested next step: define target users, core workflow, success criteria and technical constraints.":"الخطوة التالية: تحديد المستخدمين المستهدفين، ومسار الاستخدام الأساسي، ومعايير النجاح، والقيود التقنية.");
   labResult.textContent=latestLabText;
   labStatus.textContent=en?"GENERATED LOCALLY · NOT AI":"تم الإنشاء محلياً · ليس ناتج ذكاء اصطناعي";
@@ -268,7 +268,7 @@ const commandBackdrop=document.getElementById("atheer-command-backdrop");
 const commandSearch=document.getElementById("atheer-command-search");
 const commandList=document.getElementById("atheer-command-list");
 const commandTargets=[
- ["home","الرئيسية","Home"],["about","عن الشركة","About"],["capabilities","مجالاتنا","Capabilities"],["product","المنتج","Product"],["playground","مساحة الدراسة","Study workspace"],["developers","بوابة المطورين","Developer portal"],["live-metrics","مؤشرات الأداء","Live metrics"],["ecosystem","المنظومة","Ecosystem"],["project-estimator","تقدير المشروع","Project estimator"],["process","منهج العمل","Process"],["vision","الرؤية","Vision"],["newsroom","التحديثات","Release notes"],["faq","الأسئلة","FAQ"],["contact","تواصل معنا","Contact"]
+ ["home","الرئيسية","Home"],["about","عن الشركة","About"],["capabilities","مجالاتنا","Capabilities"],["product","المنتج","Product"],["playground","مساحة الدراسة","Study workspace"],["developers","الأدوات التقنية","Technical tools"],["live-metrics","مؤشرات الأداء","Live metrics"],["ecosystem","المنظومة","Ecosystem"],["project-estimator","مخطط فكرة تطبيق","App idea planner"],["process","منهج العمل","Process"],["vision","الرؤية","Vision"],["newsroom","التحديثات","Release notes"],["faq","الأسئلة","FAQ"],["contact","تواصل معنا","Contact"]
 ];
 let commandPreviousFocus=null;
 const closeCommand=()=>{commandBackdrop?.classList.remove("open");document.body.style.overflow="";if(commandPreviousFocus?.focus)commandPreviousFocus.focus();};
@@ -346,26 +346,26 @@ estimatorForm?.addEventListener("submit",event=>{
  const type=document.getElementById("atheer-estimator-type").value;
  const screens=Math.max(1,Math.min(100,Number(document.getElementById("atheer-estimator-screens").value)||1));
  const ai=document.getElementById("atheer-estimator-ai").value;
- const base={website:1.5,webapp:3,mobile:4.5,platform:5.5}[type]||3;
+ const base={daily:1.5,learning:2.5,productivity:2,assistant:3}[type]||2;
  const complexity=Math.max(0,screens-5)*.18;
  const integration={none:0,basic:1,advanced:2.5}[ai]||0;
  const low=Math.max(1,Math.ceil((base+complexity+integration)*2)/2);
  const high=Math.ceil((base+complexity+integration+1.5)*2)/2;
- const names=en?{website:"Website",webapp:"Web application",mobile:"Mobile application",platform:"Integrated platform"}:{website:"موقع إلكتروني",webapp:"تطبيق ويب",mobile:"تطبيق هاتف",platform:"منصة متكاملة"};
+ const names=en?{daily:"Everyday life app",learning:"Learning app",productivity:"Productivity tool",assistant:"Smart assistant"}:{daily:"تطبيق للحياة اليومية",learning:"تطبيق تعليمي",productivity:"أداة إنتاجية",assistant:"مساعد ذكي"};
  const aiNames=en?{none:"No AI integration",basic:"Basic AI integration",advanced:"Advanced AI integration"}:{none:"دون تكامل ذكاء اصطناعي",basic:"تكامل ذكاء اصطناعي أساسي",advanced:"تكامل ذكاء اصطناعي متقدم"};
- const range=en?low+"–"+high+" weeks":low+"–"+high+" أسبوع";
- const title=en?"Initial project estimate":"التقدير الأولي للمشروع";
- const steps=en?["Confirm user journeys and acceptance criteria","Prepare UX/UI and technical architecture","Build, integrate and test the agreed scope","Run review, fixes and deployment preparation"]:["تأكيد مسارات المستخدم ومعايير القبول","إعداد تجربة المستخدم والواجهات والبنية التقنية","تطوير النطاق المتفق عليه ودمج الخدمات واختبارها","المراجعة ومعالجة الملاحظات والتحضير للإطلاق"];
- const summary=(en?"Project type: ":"نوع المشروع: ")+names[type]+"\n"+(en?"Screens / pages: ":"عدد الشاشات / الصفحات: ")+screens+"\n"+(en?"AI scope: ":"تكامل الذكاء الاصطناعي: ")+aiNames[ai];
+ const score=(low+high)/2;const range=en?(score<3?"Focused scope":score<5?"Medium scope":"Broad scope"):(score<3?"نطاق محدود":score<5?"نطاق متوسط":"نطاق واسع");
+ const title=en?"Initial app scope":"النطاق الأولي للتطبيق";
+ const steps=en?["Define the target user and the need to solve","Choose the three most important features","Sketch the main user journey and screens","Review data, privacy, and accessibility needs"]:["تحديد المستخدم المستهدف والاحتياج الذي نريد حله","اختيار أهم ثلاث وظائف للتطبيق","رسم مسار الاستخدام الأساسي والشاشات","مراجعة البيانات والخصوصية وسهولة الوصول"];
+ const summary=(en?"App category: ":"نوع التطبيق: ")+names[type]+"\n"+(en?"Expected screens: ":"عدد الشاشات المتوقع: ")+screens+"\n"+(en?"AI integration: ":"تكامل الذكاء الاصطناعي: ")+aiNames[ai];
  estimatorOutput.replaceChildren();
  const kicker=document.createElement("div");kicker.className="kicker";kicker.textContent="EXECUTIVE SUMMARY";
  const heading=document.createElement("h3");heading.textContent=title;
  const rangeNode=document.createElement("div");rangeNode.className="atheer-estimate-range";rangeNode.textContent=range;
  const desc=document.createElement("p");desc.textContent=summary;
  const list=document.createElement("ol");steps.forEach(step=>{const li=document.createElement("li");li.textContent=step;list.appendChild(li);});
- const note=document.createElement("p");note.textContent=en?"Rule-based planning range only. Discovery may change scope and schedule; no price or delivery commitment is implied.":"نطاق تخطيطي قائم على قواعد تقريبية فقط. قد تغيّر مرحلة التحليل النطاق والمدة؛ ولا يمثّل ذلك سعراً أو التزاماً بالتسليم.";
+ const note=document.createElement("p");note.textContent=en?"A lightweight planning guide only. It is not an estimate of cost or delivery time.":"أداة مساعدة لتنظيم الفكرة فقط، ولا تقدّر التكلفة أو مدة التنفيذ.";
  estimatorOutput.append(kicker,heading,rangeNode,desc,list,note);
- window.ATHEERToast?.(en?"Planning estimate generated":"تم إنشاء التقدير التخطيطي");
+ window.ATHEERToast?.(en?"App scope outlined":"تم تحديد نطاق الفكرة");
 });
 
 /* Copy the official ATHEER contact number on request. */
