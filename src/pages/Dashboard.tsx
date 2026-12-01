@@ -271,7 +271,7 @@ export default function Dashboard() {
             </div>
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t border-white/10 pt-3 text-[10px] font-semibold text-slate-200 sm:text-xs">
-            <span>ATHEER تقود</span><span className="text-slate-500">·</span><span>MASAR تجمع</span><span className="text-slate-500">·</span><span>دليل تساعد</span>
+            <span>ATHEER تقود</span><span className="text-slate-500">·</span><span>MASAR تجمع</span><span className="text-slate-500">·</span><span>دليل يساعد</span>
           </div>
           <p className="mt-2 text-center text-[10px] font-bold text-amber-200 transition group-hover:text-white">اكتشف كيف تعمل المنظومة معاً ←</p>
         </div>

@@ -16,7 +16,7 @@ import android.widget.ProgressBar;
 import android.graphics.Color;
 
 public class MainActivity extends Activity {
-    private static final String HOME_URL = "https://atheer-tech-site-mhm23.vercel.app/";
+    private static final String HOME_URL = "https://aurevon-tech-site-mhm23.vercel.app/";
     private WebView webView;
     private ProgressBar progressBar;
 
@@ -56,7 +56,7 @@ public class MainActivity extends Activity {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 String host = uri.getHost();
-                if (host != null && (host.equals("atheer-tech-site-mhm23.vercel.app") || host.endsWith(".vercel.app"))) {
+                if (host != null && (host.equals("aurevon-tech-site-mhm23.vercel.app") || host.endsWith(".vercel.app"))) {
                     return false;
                 }
                 if ("https".equals(uri.getScheme()) || "http".equals(uri.getScheme())) {

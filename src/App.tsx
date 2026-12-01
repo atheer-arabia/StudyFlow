@@ -159,8 +159,8 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchText, setSearchText] = useState('');
   const [hintVisible, setHintVisible] = useState(false);
-  const [daleelCallOpen, setدليلCallOpen] = useState(false);
-  const [daleelToolsOpen, setدليلToolsOpen] = useState(false);
+  const [daleelCallOpen, setDaleelCallOpen] = useState(false);
+  const [daleelToolsOpen, setDaleelToolsOpen] = useState(false);
   const route = useHashRoute();
   const online = useOnline();
   const visibleNav = NAV;
@@ -168,7 +168,7 @@ export default function App() {
   const searchResults = SEARCH_PAGES.filter((item) => (item.label + ' ' + item.keywords).toLowerCase().includes(searchText.trim().toLowerCase()));
 
   useEffect(() => {
-    setدليلToolsOpen(false);
+    setDaleelToolsOpen(false);
   }, [route]);
 
   useEffect(() => {
@@ -233,7 +233,7 @@ export default function App() {
             <div id="daleel-launcher-menu" className="daleel-launcher-menu flex min-w-[13.5rem] flex-col gap-1.5 rounded-2xl border border-line bg-card/95 p-2 shadow-2xl backdrop-blur-xl" role="group" aria-label="أدوات دليل">
               <button
                 type="button"
-                onClick={() => { setدليلToolsOpen(false); setدليلCallOpen(true); }}
+                onClick={() => { setDaleelToolsOpen(false); setDaleelCallOpen(true); }}
                 className="daleel-launcher-option"
               >
                 <span className="daleel-launcher-option-icon"><Phone size={17} /></span>
@@ -241,7 +241,7 @@ export default function App() {
               </button>
               <a
                 href="#/assistant"
-                onClick={() => setدليلToolsOpen(false)}
+                onClick={() => setDaleelToolsOpen(false)}
                 className="daleel-launcher-option"
               >
                 <span className="daleel-launcher-option-icon"><Bot size={17} /></span>
@@ -254,7 +254,7 @@ export default function App() {
             aria-label={daleelToolsOpen ? "إغلاق أدوات دليل" : "فتح أدوات دليل"}
             aria-expanded={daleelToolsOpen}
             aria-controls="daleel-launcher-menu"
-            onClick={() => setدليلToolsOpen((open) => !open)}
+            onClick={() => setDaleelToolsOpen((open) => !open)}
             className="daleel-launcher-trigger"
           >
             <span className="daleel-launcher-trigger-icon">{daleelToolsOpen ? <X size={19} /> : <Bot size={20} />}</span>
@@ -262,7 +262,7 @@ export default function App() {
             <ChevronDown size={15} className={daleelToolsOpen ? "rotate-180 transition-transform" : "transition-transform"} />
           </button>
         </div>
-      )}      <Suspense fallback={null}><VoiceTeacher open={daleelCallOpen} onClose={() => setدليلCallOpen(false)} /></Suspense>
+      )}      <Suspense fallback={null}><VoiceTeacher open={daleelCallOpen} onClose={() => setDaleelCallOpen(false)} /></Suspense>
       {/* الشريط الجانبي (شاشات كبيرة) */}
       <aside className="app-sidebar sticky top-0 hidden h-screen w-60 shrink-0 flex-col gap-1 overflow-y-auto p-4 md:flex">
         <Brand />
@@ -307,7 +307,7 @@ export default function App() {
               <button type="button" className="btn btn-ghost !px-2 !py-1 text-xs" onClick={() => { setHintVisible(false); try { localStorage.setItem('studyflow-hint-' + route, '1'); } catch { /* لا يؤثر على الاستخدام */ } }}>فهمت</button>
             </div>
           )}
-          <Suspense fallback={<div className="grid min-h-[40vh] place-items-center text-muted" role="status">جارٍ تحميل الصفحة…</div>}>{route === 'assistant' ? <Assistant onCallOpen={() => setدليلCallOpen(true)} /> : <Page />}</Suspense>
+          <Suspense fallback={<div className="grid min-h-[40vh] place-items-center text-muted" role="status">جارٍ تحميل الصفحة…</div>}>{route === 'assistant' ? <Assistant onCallOpen={() => setDaleelCallOpen(true)} /> : <Page />}</Suspense>
         </main>
 
         {/* شريط التنقل السفلي (جوال) */}
@@ -354,7 +354,7 @@ function Brand() {
       <span className="flex flex-col leading-tight">
         <span className="masar-brand-name" dir="ltr">MASAR</span>
         <span className="text-[10px] text-muted">مسار · منصة تعليمية ذكية</span>
-        <span className="masar-brand-parent mt-1" dir="ltr"><span aria-hidden="true">◆</span> ATHEER TECHNOLOGY</span>
+        <span className="masar-brand-parent mt-1" dir="ltr"><span aria-hidden="true">◆</span> ATHEER | أثير</span>
       </span>
     </a>
   );

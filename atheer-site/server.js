@@ -4,7 +4,7 @@ const path = require("node:path");
 const root = path.join(__dirname, "public");
 const types = { ".html":"text/html; charset=utf-8", ".svg":"image/svg+xml; charset=utf-8", ".txt":"text/plain; charset=utf-8", ".js":"text/javascript; charset=utf-8", ".css":"text/css; charset=utf-8", ".webmanifest":"application/manifest+json; charset=utf-8" };
 const port = Number(process.env.PORT) || 3000;
-const apiHandlers = { "/api/og-image": require("./api/og-image"), "/api/share": require("./api/share"), "/api/system/health": (req, res) => { if (req.method !== "GET") { res.setHeader("Allow", "GET"); res.setHeader("Content-Type", "application/json; charset=utf-8"); return res.status(405).send(JSON.stringify({ error: "method_not_allowed", allowed: ["GET"] })); } res.setHeader("Content-Type", "application/json; charset=utf-8"); res.setHeader("Cache-Control", "no-store"); res.setHeader("X-Content-Type-Options", "nosniff"); return res.status(200).send(JSON.stringify({ status: "healthy", service: "ATHEER TECH", timestamp: new Date().toISOString(), uptime_seconds: Math.floor(process.uptime()), runtime: process.version })); } };
+const apiHandlers = { "/api/og-image": require("./api/og-image"), "/api/share": require("./api/share"), "/api/system/health": (req, res) => { if (req.method !== "GET") { res.setHeader("Allow", "GET"); res.setHeader("Content-Type", "application/json; charset=utf-8"); return res.status(405).send(JSON.stringify({ error: "method_not_allowed", allowed: ["GET"] })); } res.setHeader("Content-Type", "application/json; charset=utf-8"); res.setHeader("Cache-Control", "no-store"); res.setHeader("X-Content-Type-Options", "nosniff"); return res.status(200).send(JSON.stringify({ status: "healthy", service: "ATHEER | أثير", timestamp: new Date().toISOString(), uptime_seconds: Math.floor(process.uptime()), runtime: process.version })); } };
 const escapeXml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;", "'":"&apos;" }[char]));
 const cleanText = (value, fallback, max) => String(value || fallback).replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max) || fallback;
 function makeOgImage(title, description) {
@@ -25,8 +25,8 @@ function renderHtml(data, req, parsedUrl) {
   let html = data.toString("utf8");
   const title = cleanText(parsedUrl.searchParams.get("share_title"), "ATHEER TECH — منتجات رقمية وتجارب ذكية", 90);
   const description = cleanText(parsedUrl.searchParams.get("share_description"), "نحوّل الأفكار إلى منتجات رقمية وتجارب تعليمية ذكية تجمع بين الاستراتيجية والتصميم والهندسة.", 180);
-  let origin = "https://atheer-tech-site.vercel.app";
-  try { origin = new URL("https://" + String(req.headers.host || "atheer-tech-site.vercel.app").replace(/[^a-zA-Z0-9.:-]/g, "")).origin; } catch {}
+  let origin = "https://aurevon-tech-site.vercel.app";
+  try { origin = new URL("https://" + String(req.headers.host || "aurevon-tech-site.vercel.app").replace(/[^a-zA-Z0-9.:-]/g, "")).origin; } catch {}
   const imageUrl = origin + "/og-image.svg?title=" + encodeURIComponent(title) + "&description=" + encodeURIComponent(description);
   const replaceMeta = (pattern, tag) => { html = html.replace(pattern, tag); };
   replaceMeta(/<meta property="og:title"[^>]*>/, '<meta property="og:title" content="' + escapeXml(title) + '">');

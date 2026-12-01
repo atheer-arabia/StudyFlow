@@ -575,6 +575,7 @@ const CONFIGURED_WEB_ORIGINS = new Set(
 const TRUSTED_WEB_HOSTS = new Set([
   'studyflow-preview-preview.up.railway.app',
   'study-flow-mhm23.vercel.app',
+  'aurevon-tech-site.vercel.app',
 ]);
 
 function isAllowedOrigin(origin: string, request?: Request): boolean {

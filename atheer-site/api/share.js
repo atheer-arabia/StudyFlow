@@ -2,8 +2,8 @@ const clean = (value, fallback, max) => String(value || fallback).replace(/[\u00
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;", "'":"&#39;" }[char]));
 module.exports = (req, res) => {
   const title = clean(req.query.title, "ATHEER TECH — منتجات رقمية وتجارب ذكية", 90);
-  const description = clean(req.query.description, "نحوّل الأفكار إلى منتجات رقمية وتجارب تعليمية ذكية تجمع بين الاستراتيجية والتصميم والهندسة.", 180);
-  const host = String(req.headers.host || "atheer-tech-site.vercel.app").replace(/[^a-zA-Z0-9.:-]/g, "");
+  const description = clean(req.query.description, "أثير منظومة تقنية تطوّر تطبيقات ذكية تساعد الناس في تفاصيل حياتهم اليومية.", 180);
+  const host = String(req.headers.host || "aurevon-tech-site.vercel.app").replace(/[^a-zA-Z0-9.:-]/g, "");
   const origin = (req.headers["x-forwarded-proto"] === "http" ? "http" : "https") + "://" + host;
   const image = origin + "/api/og-image?title=" + encodeURIComponent(title) + "&description=" + encodeURIComponent(description);
   const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

@@ -68,8 +68,8 @@ function ProductIdentity() {
           <div className="rounded-xl bg-white/[0.06] p-3 text-center"><p className="text-xs font-black text-sky-100">02 · MASAR</p><p className="mt-1 text-[11px] leading-5 text-slate-300">المنصة التعليمية المتكاملة</p></div>
           <div className="rounded-xl bg-white/[0.06] p-3 text-center"><p className="text-xs font-black text-violet-100">03 · دليل</p><p className="mt-1 text-[11px] leading-5 text-slate-300">المساعد الذكي المخصص لمسار</p></div>
         </div>
-        <p className="mt-4 text-center text-sm font-extrabold tracking-wide">ATHEER تنتج · MASAR تعلّم · دليل تساعد</p>
-        <p className="mt-1 text-center text-[10px] text-slate-400">منتجان من ATHEER؛ وتعمل دليل بوصفها المساعد الذكي المخصص داخل MASAR.</p>
+        <p className="mt-4 text-center text-sm font-extrabold tracking-wide">ATHEER تطوّر · MASAR تنظّم التعلّم · دليل يرافق الطالب</p>
+        <p className="mt-1 text-center text-[10px] text-slate-400">مسار هو التطبيق التعليمي من ATHEER، ودليل هو مساعده الذكي الرسمي.</p>
       </div>
 
       <div className="relative grid gap-3 sm:grid-cols-2">
