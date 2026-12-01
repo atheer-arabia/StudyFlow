@@ -105,7 +105,7 @@ export default function Library() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-4">
-      <PageTitle title="مكتبة الكتب المدرسية" subtitle="تُحفظ الكتب على جهازك ويمكنك فتحها دون اتصال بالإنترنت" />
+      <PageTitle title="مكتبة كتبك المدرسية" subtitle="أضف ملفات PDF الخاصة بك؛ تُحفظ على جهازك ويمكنك فتحها دون اتصال بالإنترنت" />
 
       <form onSubmit={submit} className="card space-y-3">
         <h2 className="font-bold">إضافة كتاب (PDF)</h2>
