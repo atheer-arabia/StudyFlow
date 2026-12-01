@@ -12,7 +12,7 @@ describe('buildConversationContext', () => {
 
   it('preserves excerpts from older turns while leaving the latest twelve in the message window', () => {
     const messages: ChatMsg[] = Array.from({ length: 16 }, (_, index) => ({
-      role: index % 2 === 0 ? 'user' : 'assistant',
+      role: index % 2 === 0 ? ('user' as const) : ('assistant' as const),
       content: `رسالة ${index}`,
     }));
     const context = buildConversationContext(messages);
@@ -24,7 +24,7 @@ describe('buildConversationContext', () => {
 
   it('bounds the serialized older context', () => {
     const messages: ChatMsg[] = Array.from({ length: 80 }, (_, index) => ({
-      role: index % 2 === 0 ? 'user' : 'assistant',
+      role: index % 2 === 0 ? ('user' as const) : ('assistant' as const),
       content: 'س'.repeat(1000) + index,
     }));
     expect(buildConversationContext(messages).length).toBeLessThanOrEqual(2800);
