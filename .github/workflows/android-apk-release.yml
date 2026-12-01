@@ -1,17 +1,6 @@
 name: Build ATHEER MASAR Signed Release APK
 
 on:
-  push:
-    branches: ["fix/masar-dalil-reliability"]
-    paths:
-      - ".github/workflows/android-apk-release.yml"
-      - "android/app/src/main/res/values/**"
-      - "android/app/src/main/res/values-en/**"
-      - "native-audio-capture/android/src/main/java/**"
-      - "android/app/src/main/AndroidManifest.xml"
-      - "android/app/src/main/java/**"
-      - "android/app/build.gradle"
-      - "capacitor.config.json"
   workflow_dispatch:
 
 permissions:
@@ -23,7 +12,7 @@ concurrency:
 
 jobs:
   build-signed-release:
-    if: github.ref == 'refs/heads/fix/masar-dalil-reliability'
+    if: github.ref == 'refs/heads/release/masar-1.0-rc1'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -39,6 +28,7 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          MASAR_RELEASE_CERT_SHA256: ${{ vars.MASAR_RELEASE_CERT_SHA256 }}
         run: |
           set -euo pipefail
           test -n "$ANDROID_KEYSTORE_BASE64"
@@ -58,6 +48,38 @@ jobs:
           echo "ANDROID_KEYSTORE_PASSWORD=$ANDROID_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_ALIAS=$ANDROID_KEY_ALIAS" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_PASSWORD=$ANDROID_KEY_PASSWORD" >> "$GITHUB_ENV"
+
+      - name: Fetch and verify bundled Whisper model
+        shell: bash
+        run: |
+          set -euo pipefail
+          MODEL_DIR="native-audio-capture/android/src/main/assets/models"
+          MODEL_PATH="$MODEL_DIR/ggml-base-q5_1.bin"
+          mkdir -p "$MODEL_DIR"
+          curl --fail --location --retry 3 --retry-delay 2 \
+            "https://huggingface.co/ggerganov/whisper.cpp/resolve/f281eb45af861ab5e5297d23694b7d46e090c02c/ggml-base-q5_1.bin" \
+            --output "$MODEL_PATH"
+          echo "422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898  $MODEL_PATH" | sha256sum --check -
+
+      - name: Validate production API endpoint
+        shell: bash
+        env:
+          MASAR_API_BASE_URL: ${{ vars.MASAR_API_BASE_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "$MASAR_API_BASE_URL" ]; then
+            echo "::error::Set the repository variable MASAR_API_BASE_URL to the dedicated production API URL before building a release."
+            exit 1
+          fi
+          case "$MASAR_API_BASE_URL" in
+            https://*) ;;
+            *) echo "::error::MASAR_API_BASE_URL must use HTTPS."; exit 1 ;;
+          esac
+          case "$MASAR_API_BASE_URL" in
+            *studyflow-preview-preview.up.railway.app*)
+              echo "::error::The preview API cannot be embedded in a release APK."; exit 1 ;;
+          esac
+          echo "Release API endpoint validated."
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -89,7 +111,7 @@ jobs:
 
       - name: Build web app for Android
         env:
-          VITE_API_BASE_URL: https://studyflow-preview-preview.up.railway.app
+          VITE_API_BASE_URL: ${{ vars.MASAR_API_BASE_URL }}
         run: npm run build
 
       - name: Sync Android project
@@ -111,16 +133,25 @@ jobs:
           APK="android/app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
           BADGING="$($ANDROID_HOME/build-tools/35.0.0/aapt dump badging "$APK")"
-          echo "$BADGING" | grep -F "package: name='com.atheer.masar' versionCode='4' versionName='1.0.2'"
+          echo "$BADGING" | grep -F "package: name='com.atheer.masar' versionCode='5' versionName='1.0'"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK" | tee "$RUNNER_TEMP/apk-signature.txt"
-          EXPECTED_CERT_SHA256="d00d230de1b0be4ea7d9ba308898bfc bc764562ee9bc59f2f1feb9cb98fec323"
-          EXPECTED_CERT_SHA256="${EXPECTED_CERT_SHA256// /}"
-          grep -F "Signer #1 certificate SHA-256 digest: $EXPECTED_CERT_SHA256" "$RUNNER_TEMP/apk-signature.txt"
+          EXPECTED_CERT_SHA256="${MASAR_RELEASE_CERT_SHA256:-}"
+          if [ -z "$EXPECTED_CERT_SHA256" ]; then
+            echo "::error::Set MASAR_RELEASE_CERT_SHA256 to the approved release certificate fingerprint."
+            exit 1
+          fi
+          EXPECTED_CERT_SHA256="$(printf '%s' "$EXPECTED_CERT_SHA256" | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
+          ACTUAL_CERT_SHA256="$(sed -n 's/.*certificate SHA-256 digest: //p' "$RUNNER_TEMP/apk-signature.txt" | head -n 1 | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
+          test -n "$ACTUAL_CERT_SHA256"
+          if [ "$ACTUAL_CERT_SHA256" != "$EXPECTED_CERT_SHA256" ]; then
+            echo "::error::The APK signing certificate does not match MASAR_RELEASE_CERT_SHA256."
+            exit 1
+          fi
 
       - name: Upload signed release APK
         uses: actions/upload-artifact@v4
         with:
-          name: MASAR-SIGNED-RELEASE-1.0.2
+          name: MASAR-SIGNED-RELEASE-1.0-RC1
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
