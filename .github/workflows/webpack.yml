@@ -16,6 +16,7 @@ on:
       - feat/syrian-university-guide
       - feat/masar-dalil-call-redesign
       - fix/masar-release-readiness
+      - release/masar-1.0-rc1
   pull_request:
     branches:
       - feat/masar-full-redesign-preview
