@@ -616,11 +616,11 @@ body {
     linear-gradient(135deg, #0a1220, #142338 58%, #1c293b);
 }
 .atheer-ecosystem .text-sky-100,
-.atheer-ecosystem .text-sky-200\/80 { color: #93c5fd !important; }
+.atheer-ecosystem .text-sky-200\/80 { color: #e5c98e !important; }
 .atheer-ecosystem .border-sky-300\/30,
 .atheer-ecosystem .border-sky-200\/25 { border-color: rgb(218 183 112 / .34) !important; }
 .atheer-ecosystem .bg-sky-400\/15,
-.atheer-ecosystem .bg-sky-100\/10 { background-color: rgb(59 130 246 / .12) !important; }
+.atheer-ecosystem .bg-sky-100\/10 { background-color: rgb(218 183 112 / .12) !important; }
 .atheer-ecosystem .text-violet-100,
 .atheer-ecosystem .text-violet-200 { color: #d8c39a !important; }
 .dashboard-hero {
