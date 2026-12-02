@@ -1342,3 +1342,171 @@ button:disabled {
     transition: none !important;
   }
 }
+
+
+/* ── MASAR water pigments: deeper blue, richer teal, visible watercolor wash ── */
+:root {
+  --water-blue: 35 133 177;
+  --water-deep: 24 78 132;
+  --water-highlight: 255 255 255;
+  --water-mist: 211 235 245;
+  --water-pigment: 20 112 157;
+}
+.dark {
+  --water-blue: 72 169 204;
+  --water-deep: 28 103 158;
+  --water-mist: 16 48 73;
+  --water-pigment: 25 126 169;
+}
+
+/* A more saturated atmospheric wash across the page, without reducing text contrast. */
+body {
+  background-image:
+    radial-gradient(ellipse 52rem 30rem at 92% -8%, rgb(var(--water-blue) / .19), transparent 68%),
+    radial-gradient(ellipse 44rem 30rem at -8% 42%, rgb(var(--water-pigment) / .105), transparent 70%),
+    radial-gradient(ellipse 54rem 34rem at 78% 112%, rgb(var(--water-deep) / .12), transparent 68%);
+}
+.dark body {
+  background-image:
+    radial-gradient(ellipse 56rem 34rem at 96% -10%, rgb(47 151 190 / .24), transparent 66%),
+    radial-gradient(ellipse 46rem 32rem at -8% 45%, rgb(23 105 158 / .2), transparent 68%),
+    radial-gradient(ellipse 58rem 36rem at 82% 112%, rgb(20 78 132 / .23), transparent 68%);
+}
+
+/* Card surfaces carry a clearer blue pigment at their edges and lower wash. */
+.card,
+.dashboard-stat,
+.dashboard-quick-link {
+  border-color: rgb(var(--water-blue) / .34);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgb(255 255 255 / .58), transparent 58%),
+    linear-gradient(145deg, rgb(var(--water-mist) / .82), rgb(var(--water-blue) / .12) 62%, rgb(var(--water-deep) / .075));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .72),
+    inset 0 -1px 0 rgb(var(--water-deep) / .055),
+    0 6px 18px rgb(var(--water-deep) / .085);
+}
+.dark .card,
+.dark .dashboard-stat,
+.dark .dashboard-quick-link {
+  border-color: rgb(var(--water-blue) / .36);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgb(112 190 214 / .16), transparent 58%),
+    linear-gradient(145deg, rgb(29 76 105 / .72), rgb(16 48 73 / .82) 62%, rgb(10 35 58 / .9));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .13),
+    inset 0 -1px 0 rgb(0 0 0 / .12),
+    0 7px 20px rgb(0 0 0 / .2);
+}
+
+/* The hero gets a distinct deep-water gradient while keeping its copy readable. */
+.dashboard-hero,
+.masar-brand-hero,
+.atheer-ecosystem {
+  border-color: rgb(80 178 207 / .48);
+  background:
+    radial-gradient(ellipse at 14% 4%, rgb(93 202 224 / .34), transparent 46%),
+    radial-gradient(ellipse at 94% 100%, rgb(24 91 150 / .48), transparent 52%),
+    linear-gradient(132deg, #08233d 0%, #10466a 52%, #12617a 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .2),
+    0 18px 42px rgb(10 63 96 / .2);
+}
+
+/* Richer watercolor tint for feature tiles and shortcut icons. */
+.feature-icon,
+.feature-icon-cyan, .feature-icon-blue, .feature-icon-violet, .feature-icon-teal,
+.feature-icon-indigo, .feature-icon-amber, .feature-icon-emerald, .feature-icon-orange,
+.feature-icon-sky, .feature-icon-yellow, .feature-icon-purple, .feature-icon-rose,
+.feature-icon-slate,
+.dashboard-quick-icon {
+  border-color: rgb(var(--water-blue) / .42) !important;
+  color: #155d83 !important;
+  background:
+    radial-gradient(circle at 24% 16%, rgb(255 255 255 / .82), transparent 48%),
+    linear-gradient(145deg, rgb(65 174 207 / .32), rgb(35 133 177 / .2) 58%, rgb(24 78 132 / .12)) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .82),
+    0 5px 13px rgb(var(--water-deep) / .12) !important;
+}
+.dark .feature-icon,
+.dark .feature-icon-cyan, .dark .feature-icon-blue, .dark .feature-icon-violet,
+.dark .feature-icon-teal, .dark .feature-icon-indigo, .dark .feature-icon-amber,
+.dark .feature-icon-emerald, .dark .feature-icon-orange, .dark .feature-icon-sky,
+.dark .feature-icon-yellow, .dark .feature-icon-purple, .dark .feature-icon-rose,
+.dark .feature-icon-slate,
+.dark .dashboard-quick-icon {
+  border-color: rgb(91 190 218 / .42) !important;
+  color: #c3edf6 !important;
+  background:
+    radial-gradient(circle at 24% 16%, rgb(255 255 255 / .2), transparent 48%),
+    linear-gradient(145deg, rgb(54 153 188 / .38), rgb(25 99 143 / .34) 58%, rgb(15 57 91 / .5)) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), 0 5px 14px rgb(0 0 0 / .2) !important;
+}
+
+/* Stronger waterline on the selected navigation destination. */
+aside nav a[aria-current='page'],
+.app-mobile-nav a[aria-current='page'] {
+  border-color: rgb(var(--water-blue) / .48);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / .5), transparent 58%),
+    linear-gradient(135deg, rgb(var(--water-blue) / .2), rgb(var(--water-deep) / .12));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .66), 0 4px 12px rgb(var(--water-deep) / .1);
+}
+.dark aside nav a[aria-current='page'],
+.dark .app-mobile-nav a[aria-current='page'] {
+  border-color: rgb(92 190 218 / .48);
+  background:
+    linear-gradient(180deg, rgb(112 190 214 / .2), transparent 58%),
+    linear-gradient(135deg, rgb(35 133 177 / .28), rgb(24 78 132 / .25));
+  color: #c3edf6;
+}
+
+/* Deeper, clearer primary controls; secondary controls remain translucent. */
+.btn-primary,
+button.btn-primary {
+  border-color: rgb(120 211 231 / .82);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / .3), transparent 38%),
+    linear-gradient(125deg, #287ca8 0%, #168eaa 48%, #174f85 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .48), inset 0 -1px 0 rgb(0 42 73 / .25), 0 7px 18px rgb(22 104 147 / .25);
+}
+.dark .btn-primary,
+.dark button.btn-primary {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / .24), transparent 38%),
+    linear-gradient(125deg, #287fa9 0%, #168ba8 48%, #174d7d 100%);
+}
+.btn-ghost,
+button.btn-ghost,
+a.btn-ghost {
+  border-color: rgb(var(--water-blue) / .32);
+  background: linear-gradient(180deg, rgb(255 255 255 / .48), rgb(var(--water-blue) / .12));
+}
+.dark .btn-ghost,
+.dark button.btn-ghost,
+.dark a.btn-ghost {
+  background: linear-gradient(180deg, rgb(var(--water-blue) / .18), rgb(var(--water-deep) / .2));
+}
+
+/* Inputs receive a subtle blue tint only; text and placeholders retain their contrast. */
+.input,
+input,
+select,
+textarea {
+  border-color: rgb(var(--water-blue) / .24);
+}
+.input:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: rgb(var(--water-blue) / .68);
+  box-shadow: 0 0 0 3px rgb(var(--water-blue) / .14);
+}
+.dark .input,
+.dark input,
+.dark select,
+.dark textarea {
+  border-color: rgb(var(--water-blue) / .28);
+  background-color: rgb(13 39 61 / .48);
+}
