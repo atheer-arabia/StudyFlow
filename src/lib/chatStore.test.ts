@@ -130,3 +130,28 @@ describe('chat extra-usage consent', () => {
     expect(useChat.getState().messages).toHaveLength(1);
   });
 });
+
+  
+import { buildConversationContext, type ChatMsg } from './chatStore';
+
+describe('Daleel conversation context', () => {
+  it('keeps bounded excerpts from older turns outside the latest twelve messages', () => {
+    const messages: ChatMsg[] = Array.from({ length: 16 }, (_, index) => ({
+      role: index % 2 === 0 ? 'user' as const : 'assistant' as const,
+      content: `رسالة ${index}`,
+    }));
+    const context = buildConversationContext(messages);
+    expect(context).toContain('رسالة 0');
+    expect(context).toContain('رسالة 3');
+    expect(context).not.toContain('رسالة 4');
+    expect(context).not.toContain('رسالة 15');
+  });
+
+  it('limits older context to 2800 characters', () => {
+    const messages: ChatMsg[] = Array.from({ length: 80 }, (_, index) => ({
+      role: index % 2 === 0 ? 'user' as const : 'assistant' as const,
+      content: 'س'.repeat(1000) + index,
+    }));
+    expect(buildConversationContext(messages).length).toBeLessThanOrEqual(2800);
+  });
+});
