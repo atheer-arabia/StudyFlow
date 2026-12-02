@@ -65,6 +65,15 @@ jobs:
       - name: Install Capacitor Android tooling
         run: npm install --no-save --package-lock=false @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
 
+      - name: TypeScript validation
+        run: npm run typecheck
+
+      - name: Unit and component tests
+        run: npm test
+
+      - name: Validate textbook content structure
+        run: npm run textbooks:validate
+
       - name: Build web app for Android
         env:
           VITE_API_BASE_URL: https://studyflow-preview-preview.up.railway.app
