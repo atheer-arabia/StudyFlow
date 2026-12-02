@@ -21,6 +21,7 @@ on:
     branches:
       - feat/masar-full-redesign-preview
       - main
+      - release/masar-1.0-integration
       - atheer-masar-brand-preview
       - fix/masar-dalil-reliability
       - fix/dalil-reliability-preview
@@ -63,6 +64,9 @@ jobs:
 
       - name: Unit tests
         run: npm test
+
+      - name: Validate textbook content
+        run: npm run textbooks:validate
 
       - name: Production build
         run: npm run build
