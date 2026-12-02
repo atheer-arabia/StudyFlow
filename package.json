@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "icons": "pwa-assets-generator",
-    "start:railway": "tsx server.ts"
+    "start:railway": "tsx server.ts",
+    "textbooks:validate": "node scripts/validate-textbook-content.mjs"
   },
   "dependencies": {
     "@capacitor/core": "^6.2.0",
@@ -29,7 +30,8 @@
     "tsx": "^4.20.6",
     "@capacitor/browser": "^6.0.4",
     "@vayora/native-audio-capture": "file:./native-audio-capture",
-    "tesseract.js": "^6.0.1"
+    "tesseract.js": "^6.0.1",
+    "katex": "^0.16.22"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.0",
