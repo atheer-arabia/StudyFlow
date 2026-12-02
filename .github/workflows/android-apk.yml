@@ -1,15 +1,17 @@
-name: Build MASAR Standalone Android APK
+name: Build MASAR Android Signed APK
 
 on:
   workflow_dispatch:
   push:
-    branches: ["golden-vayora-1"]
+    branches: ["release/masar-1.0-integration"]
     paths:
       - "src/**"
       - "public/**"
       - "api/**"
       - "index.html"
       - "package.json"
+      - "textbook-sources/**"
+      - "scripts/**"
       - "vite.config.ts"
       - "capacitor.config.json"
       - "android/**"
@@ -76,23 +78,23 @@ jobs:
 
       - name: Install and verify new MASAR release signing key
         env:
-          MASAR_ANDROID_KEYSTORE_BASE64: ${{ secrets.MASAR_ANDROID_KEYSTORE_BASE64 }}
-          MASAR_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.MASAR_ANDROID_KEYSTORE_PASSWORD }}
-          MASAR_ANDROID_KEY_ALIAS: ${{ secrets.MASAR_ANDROID_KEY_ALIAS }}
-          MASAR_ANDROID_KEY_PASSWORD: ${{ secrets.MASAR_ANDROID_KEY_PASSWORD }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         shell: bash
         run: |
           set -euo pipefail
-          for name in MASAR_ANDROID_KEYSTORE_BASE64 MASAR_ANDROID_KEYSTORE_PASSWORD MASAR_ANDROID_KEY_ALIAS MASAR_ANDROID_KEY_PASSWORD; do
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
             if [ -z "${!name:-}" ]; then
               echo "::error::Required new MASAR signing secret $name is missing. No APK was built."
               exit 1
             fi
           done
           KEYSTORE_PATH="$RUNNER_TEMP/masar-release.jks"
-          printf '%s' "$MASAR_ANDROID_KEYSTORE_BASE64" | tr -d '\r\n ' | base64 --decode > "$KEYSTORE_PATH"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '\r\n ' | base64 --decode > "$KEYSTORE_PATH"
           test -s "$KEYSTORE_PATH"
-          keytool -list -v -keystore "$KEYSTORE_PATH" -storepass "$MASAR_ANDROID_KEYSTORE_PASSWORD" -alias "$MASAR_ANDROID_KEY_ALIAS" > "$RUNNER_TEMP/masar-keystore-check.txt"
+          keytool -list -v -keystore "$KEYSTORE_PATH" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" > "$RUNNER_TEMP/masar-keystore-check.txt"
           ACTUAL_CERT_SHA="$(sed -n 's/^[[:space:]]*SHA256: //p' "$RUNNER_TEMP/masar-keystore-check.txt" | head -n 1 | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
           if [ -z "$ACTUAL_CERT_SHA" ]; then
             echo "::error::Could not read the signing certificate fingerprint from the MASAR keystore."
@@ -101,9 +103,9 @@ jobs:
           echo "ANDROID_CERT_SHA256=$ACTUAL_CERT_SHA" >> "$GITHUB_ENV"
           echo "Signing certificate SHA-256: $ACTUAL_CERT_SHA" >> "$GITHUB_STEP_SUMMARY"
           echo "ANDROID_KEYSTORE_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
-          echo "ANDROID_KEYSTORE_PASSWORD=$MASAR_ANDROID_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
-          echo "ANDROID_KEY_ALIAS=$MASAR_ANDROID_KEY_ALIAS" >> "$GITHUB_ENV"
-          echo "ANDROID_KEY_PASSWORD=$MASAR_ANDROID_KEY_PASSWORD" >> "$GITHUB_ENV"
+          echo "ANDROID_KEYSTORE_PASSWORD=$ANDROID_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_ALIAS=$ANDROID_KEY_ALIAS" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_PASSWORD=$ANDROID_KEY_PASSWORD" >> "$GITHUB_ENV"
 
       - name: Build signed release APK
         run: |
@@ -118,7 +120,7 @@ jobs:
           APK="android/app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
           BADGING="$($ANDROID_HOME/build-tools/35.0.0/aapt dump badging "$APK")"
-          echo "$BADGING" | grep -F "package: name='com.aurevon.masar' versionCode='1'"
+          echo "$BADGING" | grep -F "package: name='com.atheer.masar' versionCode='5' versionName='1.0'"
           CERTS="$(apksigner verify --print-certs "$APK")"
           echo "$CERTS"
           ACTUAL_CERT_SHA="$(printf '%s\n' "$CERTS" | sed -n 's/.*certificate SHA-256 digest: //p' | head -n 1 | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
@@ -130,7 +132,7 @@ jobs:
       - name: Upload verified standalone APK
         uses: actions/upload-artifact@v4
         with:
-          name: MASAR-Android-Standalone-v1
+          name: MASAR-1.0-Integration-Signed-APK
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
