@@ -161,9 +161,14 @@ function toBase64Url(bytes: Uint8Array): string {
 
 function fromBase64Url(value: string): Uint8Array | null {
   try {
+    // Accept only canonical, unpadded Base64URL. Without this round-trip
+    // check, distinct final characters can decode to identical bytes when
+    // their unused trailing bits differ (notably the last HMAC character).
+    if (!value || !/^[A-Za-z0-9_-]+$/.test(value) || value.length % 4 === 1) return null;
     const base64 = value.replace(/-/g, '+').replace(/_/g, '/');
     const binary = atob(base64 + '='.repeat((4 - base64.length % 4) % 4));
-    return Uint8Array.from(binary, (char) => char.charCodeAt(0));
+    const decoded = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+    return toBase64Url(decoded) === value ? decoded : null;
   } catch {
     return null;
   }

@@ -848,3 +848,665 @@ button, a[role="button"] { touch-action: manipulation; }
     transform: none !important;
   }
 }
+
+
+
+
+/* Dashboard hierarchy: compact daily launchpad and readable touch cards. */
+.dashboard-quick-section { margin-block: .15rem .35rem; }
+.dashboard-quick-link {
+  display: flex;
+  min-width: 0;
+  min-height: 5.35rem;
+  align-items: center;
+  gap: .75rem;
+  padding: .85rem .8rem;
+  border: 1px solid rgb(var(--water-blue) / .28);
+  border-radius: 1.2rem;
+  background: linear-gradient(145deg, rgb(255 255 255 / .72), rgb(var(--water-blue) / .09) 58%, rgb(var(--water-deep) / .055));
+  color: rgb(var(--main));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .72), 0 6px 18px rgb(var(--water-deep) / .065);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.dashboard-quick-link strong,
+.dashboard-quick-link small { display: block; }
+.dashboard-quick-link strong { overflow: hidden; font-size: .82rem; font-weight: 850; text-overflow: ellipsis; white-space: nowrap; }
+.dashboard-quick-link small { margin-top: .2rem; color: rgb(var(--muted)); font-size: .68rem; line-height: 1.45; }
+.dashboard-quick-icon {
+  display: grid;
+  width: 2.65rem;
+  height: 2.65rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgb(var(--water-blue) / .32);
+  border-radius: .95rem;
+  background: linear-gradient(155deg, rgb(255 255 255 / .78), rgb(var(--water-blue) / .17), rgb(var(--water-deep) / .08));
+  color: rgb(var(--accent));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .8), 0 4px 10px rgb(var(--water-deep) / .09);
+}
+.dashboard-quick-primary {
+  border-color: rgb(105 202 226 / .72);
+  background: linear-gradient(145deg, rgb(107 207 230 / .26), rgb(39 157 190 / .13) 58%, rgb(31 91 153 / .1));
+}
+.dashboard-quick-primary .dashboard-quick-icon {
+  background: linear-gradient(155deg, #8ce0ef, #279dbe 58%, #1f5b99);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .65), 0 5px 12px rgb(31 91 153 / .2);
+}
+.dark .dashboard-quick-link {
+  border-color: rgb(112 190 214 / .3);
+  background: linear-gradient(145deg, rgb(112 190 214 / .16), rgb(31 91 153 / .17));
+  color: rgb(var(--main));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .11), 0 7px 18px rgb(0 0 0 / .16);
+}
+.dark .dashboard-quick-primary {
+  border-color: rgb(126 222 240 / .55);
+  background: linear-gradient(145deg, rgb(85 189 215 / .25), rgb(31 91 153 / .22));
+}
+.dark .dashboard-quick-icon {
+  border-color: rgb(112 190 214 / .36);
+  background: linear-gradient(155deg, rgb(112 190 214 / .27), rgb(31 91 153 / .24));
+  color: #a8e7f3;
+}
+.dark .dashboard-quick-primary .dashboard-quick-icon {
+  background: linear-gradient(155deg, #55bdd7, #279dbe 58%, #1f5b99);
+  color: #fff;
+}
+@media (hover: hover) {
+  .dashboard-quick-link:hover {
+    transform: translateY(-2px);
+    border-color: rgb(var(--water-blue) / .58);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .75), 0 11px 24px rgb(var(--water-deep) / .13);
+  }
+}
+.dashboard-quick-link:active { transform: translateY(1px) scale(.99); }
+@media (max-width: 380px) {
+  .dashboard-quick-link { min-height: 5rem; gap: .55rem; padding: .7rem .6rem; }
+  .dashboard-quick-icon { width: 2.35rem; height: 2.35rem; }
+  .dashboard-quick-link strong { font-size: .76rem; }
+  .dashboard-quick-link small { font-size: .62rem; }
+}
+
+/* MASAR 1.1 — accessible water-glass interaction system */
+:root {
+  --water-blue: 39 157 190;
+  --water-deep: 31 91 153;
+  --water-highlight: 255 255 255;
+}
+
+/* Real interactive controls only: avoid changing form fields and menu rows. */
+.btn,
+button:not(.dalil-launcher-option):not(.dalil-launcher-trigger),
+a.btn,
+a[role="button"] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgb(var(--water-blue) / .38);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgb(255 255 255 / .38), rgb(var(--water-blue) / .16) 48%, rgb(var(--water-deep) / .12));
+  color: rgb(var(--main));
+  box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .62), inset 0 -1px 0 rgb(var(--water-deep) / .12), 0 5px 14px rgb(var(--water-deep) / .10);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, filter 180ms ease;
+}
+.btn::before,
+button:not(.dalil-launcher-option):not(.dalil-launcher-trigger)::before,
+a.btn::before,
+a[role="button"]::before {
+  position: absolute;
+  inset: 1px 1px auto;
+  z-index: 0;
+  height: 48%;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgb(255 255 255 / .42), rgb(255 255 255 / 0));
+  content: "";
+  pointer-events: none;
+}
+.btn > *,
+button:not(.dalil-launcher-option):not(.dalil-launcher-trigger) > *,
+a.btn > *,
+a[role="button"] > * {
+  position: relative;
+  z-index: 1;
+}
+.btn-primary,
+button.btn-primary {
+  border-color: rgb(120 218 238 / .78);
+  background: linear-gradient(180deg, #6bcfe6 0%, #279dbe 44%, #1f5b99 100%);
+  color: #fff;
+  text-shadow: 0 1px 1px rgb(0 39 74 / .24);
+  box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .68), inset 0 -2px 0 rgb(5 52 91 / .22), 0 7px 18px rgb(31 91 153 / .24);
+}
+.btn-ghost {
+  border-color: rgb(var(--water-blue) / .32);
+  background: linear-gradient(180deg, rgb(255 255 255 / .48), rgb(var(--water-blue) / .08));
+  color: rgb(var(--main));
+}
+.btn-danger,
+button.btn-danger {
+  border-color: rgb(var(--bad) / .42);
+  background: linear-gradient(180deg, rgb(255 255 255 / .3), rgb(var(--bad) / .13));
+  color: rgb(var(--bad));
+}
+.dark .btn,
+.dark button:not(.dalil-launcher-option):not(.dalil-launcher-trigger),
+.dark a.btn,
+.dark a[role="button"] {
+  border-color: rgb(112 190 214 / .36);
+  background: linear-gradient(180deg, rgb(112 190 214 / .24), rgb(31 91 153 / .22));
+  color: rgb(var(--main));
+  box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .2), inset 0 -1px 0 rgb(0 0 0 / .18), 0 6px 16px rgb(0 0 0 / .2);
+}
+.dark .btn-primary,
+.dark button.btn-primary {
+  border-color: rgb(126 222 240 / .66);
+  background: linear-gradient(180deg, #55bdd7 0%, #279dbe 45%, #1f5b99 100%);
+  color: #fff;
+}
+.dark .btn-ghost {
+  background: linear-gradient(180deg, rgb(112 190 214 / .2), rgb(31 91 153 / .13));
+  color: rgb(var(--main));
+}
+.dark .btn-danger,
+.dark button.btn-danger {
+  border-color: rgb(var(--bad) / .5);
+  background: linear-gradient(180deg, rgb(255 255 255 / .08), rgb(var(--bad) / .18));
+  color: rgb(var(--bad));
+}
+@media (hover: hover) {
+  .btn:hover,
+  button:not(:disabled):not(.dalil-launcher-option):not(.dalil-launcher-trigger):hover,
+  a.btn:hover,
+  a[role="button"]:hover {
+    filter: saturate(1.1) brightness(1.035);
+    transform: translateY(-1px);
+    box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .62), 0 9px 20px rgb(var(--water-deep) / .16);
+  }
+}
+.btn:active,
+button:not(:disabled):not(.dalil-launcher-option):not(.dalil-launcher-trigger):active,
+a.btn:active,
+a[role="button"]:active {
+  transform: translateY(1px) scale(.985);
+  box-shadow: inset 0 2px 5px rgb(0 35 65 / .16);
+}
+button:disabled,
+.btn:disabled {
+  cursor: not-allowed;
+  filter: grayscale(.22);
+  box-shadow: none;
+}
+
+/* Glass bottom navigation with five stable, thumb-reachable destinations. */
+.app-mobile-nav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .25rem;
+  padding: .45rem .5rem calc(.45rem + env(safe-area-inset-bottom));
+  border-top: 1px solid rgb(var(--water-blue) / .24);
+  background: linear-gradient(180deg, rgb(var(--card) / .86), rgb(var(--card) / .98));
+  box-shadow: 0 -10px 30px rgb(9 40 67 / .13), inset 0 1px 0 rgb(255 255 255 / .5);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+}
+.app-mobile-nav a {
+  min-width: 0;
+  min-height: 3.45rem;
+  gap: .25rem;
+  border: 1px solid transparent;
+  border-radius: .95rem;
+  padding: .45rem .15rem;
+  font-size: .68rem;
+  font-weight: 750;
+  line-height: 1.1;
+}
+.app-mobile-nav a[aria-current="page"] {
+  border-color: rgb(var(--water-blue) / .4);
+  background: linear-gradient(180deg, rgb(255 255 255 / .48), rgb(var(--water-blue) / .18));
+  color: rgb(var(--accent));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .64), 0 4px 12px rgb(var(--water-deep) / .1);
+}
+.dark .app-mobile-nav {
+  background: linear-gradient(180deg, rgb(16 36 60 / .9), rgb(8 21 37 / .98));
+  box-shadow: 0 -12px 30px rgb(0 0 0 / .28), inset 0 1px 0 rgb(255 255 255 / .08);
+}
+.dark .app-mobile-nav a[aria-current="page"] {
+  background: linear-gradient(180deg, rgb(112 190 214 / .26), rgb(31 91 153 / .22));
+  color: #a8e7f3;
+}
+.dalil-launcher-trigger {
+  border-color: rgb(112 218 238 / .68);
+  background: linear-gradient(180deg, #55bdd7, #1f5b99);
+  color: #fff;
+  box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .5), 0 9px 24px rgb(7 45 77 / .28);
+}
+.dalil-launcher-trigger-icon {
+  background: linear-gradient(180deg, #b7f0f6, #279dbe 58%, #1f5b99);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .58), 0 3px 8px rgb(0 45 78 / .22);
+}
+
+/* Keep touch targets usable and honor reduced-motion preferences. */
+@media (max-width: 767px) {
+  .btn, button:not(.dalil-launcher-option), a.btn, a[role="button"] { min-height: 2.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, button, a.btn, a[role="button"] { transition: none !important; }
+}
+
+
+/* ── MASAR water-glass refinement: softer pigments, quieter highlights ── */
+:root {
+  --water-blue: 54 139 174;
+  --water-deep: 37 91 135;
+  --water-highlight: 255 255 255;
+  --water-mist: 232 244 249;
+}
+.dark {
+  --water-blue: 92 174 199;
+  --water-deep: 39 105 151;
+  --water-highlight: 225 243 249;
+  --water-mist: 17 42 64;
+}
+
+/* A restrained, layered glass finish: less plastic shine, more depth. */
+.btn,
+button:not(.dalil-launcher-option):not(.dalil-launcher-trigger),
+a.btn,
+a[role="button"] {
+  border-color: rgb(var(--water-blue) / .28);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / .56), rgb(255 255 255 / .12) 42%, transparent 100%),
+    linear-gradient(145deg, rgb(var(--water-mist) / .9), rgb(var(--water-blue) / .105) 58%, rgb(var(--water-deep) / .075));
+  color: rgb(var(--main));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .72),
+    inset 0 -1px 0 rgb(var(--water-deep) / .07),
+    0 3px 10px rgb(var(--water-deep) / .075);
+  backdrop-filter: blur(18px) saturate(128%);
+  -webkit-backdrop-filter: blur(18px) saturate(128%);
+}
+.btn::before,
+button:not(.dalil-launcher-option):not(.dalil-launcher-trigger)::before,
+a.btn::before,
+a[role="button"]::before {
+  height: 34%;
+  opacity: .58;
+  background: linear-gradient(180deg, rgb(255 255 255 / .58), transparent);
+}
+.dark .btn,
+.dark button:not(.dalil-launcher-option):not(.dalil-launcher-trigger),
+.dark a.btn,
+.dark a[role="button"] {
+  border-color: rgb(var(--water-blue) / .32);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / .105), transparent 46%),
+    linear-gradient(145deg, rgb(42 91 122 / .52), rgb(22 57 86 / .72));
+  color: rgb(var(--main));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .16),
+    inset 0 -1px 0 rgb(0 0 0 / .16),
+    0 4px 12px rgb(0 0 0 / .16);
+}
+.dark .btn::before,
+.dark button:not(.dalil-launcher-option):not(.dalil-launcher-trigger)::before,
+.dark a.btn::before,
+.dark a[role="button"]::before {
+  background: linear-gradient(180deg, rgb(255 255 255 / .18), transparent);
+  opacity: .72;
+}
+
+/* Primary actions: deep, calm blue-teal with a subtle waterline highlight. */
+.btn-primary,
+button.btn-primary {
+  border-color: rgb(135 207 224 / .72);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / .28), transparent 42%),
+    linear-gradient(125deg, #397da8 0%, #318eaa 56%, #286c98 100%);
+  color: #fff;
+  text-shadow: 0 1px 1px rgb(11 49 75 / .2);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .42),
+    inset 0 -1px 0 rgb(8 53 82 / .2),
+    0 5px 14px rgb(35 100 139 / .2);
+}
+.btn-primary::before,
+button.btn-primary::before {
+  background: linear-gradient(180deg, rgb(255 255 255 / .34), transparent);
+  opacity: .72;
+}
+.dark .btn-primary,
+.dark button.btn-primary {
+  border-color: rgb(143 218 233 / .58);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / .22), transparent 42%),
+    linear-gradient(125deg, #367fa8 0%, #2c8eaa 56%, #245f89 100%);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .32),
+    inset 0 -1px 0 rgb(0 31 54 / .25),
+    0 6px 16px rgb(0 0 0 / .22);
+}
+
+/* Secondary and destructive actions keep their own semantic hierarchy. */
+.btn-ghost,
+button.btn-ghost,
+a.btn-ghost {
+  border-color: rgb(var(--water-blue) / .22);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / .52), transparent 70%),
+    rgb(var(--water-blue) / .055);
+  color: rgb(var(--main));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .62), 0 2px 8px rgb(var(--water-deep) / .045);
+}
+.dark .btn-ghost,
+.dark button.btn-ghost,
+.dark a.btn-ghost {
+  border-color: rgb(var(--water-blue) / .25);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / .09), transparent 72%),
+    rgb(var(--water-blue) / .085);
+  color: rgb(var(--main));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .12);
+}
+.btn-danger,
+button.btn-danger,
+a.btn-danger {
+  border-color: rgb(var(--bad) / .3);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / .4), transparent 72%),
+    rgb(var(--bad) / .075);
+  color: rgb(var(--bad));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .48), 0 2px 8px rgb(var(--bad) / .045);
+}
+.dark .btn-danger,
+.dark button.btn-danger,
+.dark a.btn-danger {
+  border-color: rgb(var(--bad) / .4);
+  background: linear-gradient(180deg, rgb(255 255 255 / .08), rgb(var(--bad) / .13));
+  color: rgb(var(--bad));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .1);
+}
+
+/* Hover and press states stay tactile without exaggerated movement. */
+@media (hover: hover) {
+  .btn:hover,
+  button:not(:disabled):not(.dalil-launcher-option):not(.dalil-launcher-trigger):hover,
+  a.btn:hover,
+  a[role="button"]:hover {
+    border-color: rgb(var(--water-blue) / .48);
+    filter: saturate(1.035) brightness(1.018);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / .7),
+      0 6px 15px rgb(var(--water-deep) / .12);
+  }
+  .btn-primary:hover,
+  button.btn-primary:hover {
+    border-color: rgb(159 222 235 / .82);
+    filter: brightness(1.045);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .48), 0 8px 18px rgb(35 100 139 / .23);
+  }
+}
+.btn:active,
+button:not(:disabled):not(.dalil-launcher-option):not(.dalil-launcher-trigger):active,
+a.btn:active,
+a[role="button"]:active {
+  transform: translateY(1px) scale(.99);
+  box-shadow: inset 0 2px 4px rgb(var(--water-deep) / .12);
+}
+.btn:disabled,
+button:disabled {
+  filter: saturate(.55);
+  opacity: .56;
+  box-shadow: none;
+}
+
+/* Watercolor wash on feature tiles and dashboard shortcuts. */
+.feature-icon,
+.feature-icon-cyan, .feature-icon-blue, .feature-icon-violet, .feature-icon-teal,
+.feature-icon-indigo, .feature-icon-amber, .feature-icon-emerald, .feature-icon-orange,
+.feature-icon-sky, .feature-icon-yellow, .feature-icon-purple, .feature-icon-rose,
+.feature-icon-slate {
+  border-color: rgb(var(--water-blue) / .2) !important;
+  color: rgb(var(--water-deep)) !important;
+  background:
+    radial-gradient(circle at 25% 18%, rgb(255 255 255 / .72), transparent 54%),
+    linear-gradient(145deg, rgb(var(--water-blue) / .13), rgb(var(--water-mist) / .62) 58%, rgb(var(--water-deep) / .055)) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .68), 0 3px 10px rgb(var(--water-deep) / .055) !important;
+}
+.dark .feature-icon,
+.dark .feature-icon-cyan, .dark .feature-icon-blue, .dark .feature-icon-violet,
+.dark .feature-icon-teal, .dark .feature-icon-indigo, .dark .feature-icon-amber,
+.dark .feature-icon-emerald, .dark .feature-icon-orange, .dark .feature-icon-sky,
+.dark .feature-icon-yellow, .dark .feature-icon-purple, .dark .feature-icon-rose,
+.dark .feature-icon-slate {
+  color: #b7e5ef !important;
+  background:
+    radial-gradient(circle at 25% 18%, rgb(255 255 255 / .13), transparent 54%),
+    linear-gradient(145deg, rgb(var(--water-blue) / .2), rgb(20 53 78 / .72) 58%, rgb(var(--water-deep) / .16)) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .13), 0 4px 12px rgb(0 0 0 / .14) !important;
+}
+.dashboard-quick-link {
+  border-color: rgb(var(--water-blue) / .22);
+  background:
+    radial-gradient(ellipse at 10% 0%, rgb(255 255 255 / .76), transparent 55%),
+    linear-gradient(145deg, rgb(var(--water-mist) / .78), rgb(var(--water-blue) / .075) 62%, rgb(var(--water-deep) / .045));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .72), 0 4px 14px rgb(var(--water-deep) / .055);
+}
+.dark .dashboard-quick-link {
+  border-color: rgb(var(--water-blue) / .26);
+  background:
+    radial-gradient(ellipse at 10% 0%, rgb(255 255 255 / .09), transparent 55%),
+    linear-gradient(145deg, rgb(37 83 111 / .5), rgb(18 47 73 / .72));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .11), 0 5px 14px rgb(0 0 0 / .16);
+}
+
+/* Cleaner navigation glass; selected destination is clear, not over-lit. */
+.app-mobile-nav {
+  border-top-color: rgb(var(--water-blue) / .2);
+  background: linear-gradient(180deg, rgb(var(--card) / .9), rgb(var(--card) / .98));
+  box-shadow: 0 -8px 24px rgb(var(--water-deep) / .09), inset 0 1px 0 rgb(255 255 255 / .46);
+  backdrop-filter: blur(24px) saturate(125%);
+  -webkit-backdrop-filter: blur(24px) saturate(125%);
+}
+.app-mobile-nav a[aria-current="page"] {
+  border-color: rgb(var(--water-blue) / .28);
+  background: linear-gradient(180deg, rgb(255 255 255 / .56), rgb(var(--water-blue) / .105));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .66), 0 3px 9px rgb(var(--water-deep) / .07);
+}
+.dark .app-mobile-nav {
+  background: linear-gradient(180deg, rgb(17 43 65 / .94), rgb(8 21 37 / .98));
+  box-shadow: 0 -8px 24px rgb(0 0 0 / .24), inset 0 1px 0 rgb(255 255 255 / .07);
+}
+.dark .app-mobile-nav a[aria-current="page"] {
+  border-color: rgb(var(--water-blue) / .32);
+  background: linear-gradient(180deg, rgb(var(--water-blue) / .2), rgb(var(--water-deep) / .18));
+  color: #b7e5ef;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .13);
+}
+
+/* Keep the glass effect legible and inexpensive on small screens. */
+@media (max-width: 640px) {
+  .btn, button:not(.dalil-launcher-option):not(.dalil-launcher-trigger), a.btn, a[role="button"] {
+    backdrop-filter: blur(12px) saturate(120%);
+    -webkit-backdrop-filter: blur(12px) saturate(120%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, button, a.btn, a[role="button"] {
+    transition: none !important;
+  }
+}
+
+
+/* ── MASAR water pigments: deeper blue, richer teal, visible watercolor wash ── */
+:root {
+  --water-blue: 35 133 177;
+  --water-deep: 24 78 132;
+  --water-highlight: 255 255 255;
+  --water-mist: 211 235 245;
+  --water-pigment: 20 112 157;
+}
+.dark {
+  --water-blue: 72 169 204;
+  --water-deep: 28 103 158;
+  --water-mist: 16 48 73;
+  --water-pigment: 25 126 169;
+}
+
+/* A more saturated atmospheric wash across the page, without reducing text contrast. */
+body {
+  background-image:
+    radial-gradient(ellipse 52rem 30rem at 92% -8%, rgb(var(--water-blue) / .19), transparent 68%),
+    radial-gradient(ellipse 44rem 30rem at -8% 42%, rgb(var(--water-pigment) / .105), transparent 70%),
+    radial-gradient(ellipse 54rem 34rem at 78% 112%, rgb(var(--water-deep) / .12), transparent 68%);
+}
+.dark body {
+  background-image:
+    radial-gradient(ellipse 56rem 34rem at 96% -10%, rgb(47 151 190 / .24), transparent 66%),
+    radial-gradient(ellipse 46rem 32rem at -8% 45%, rgb(23 105 158 / .2), transparent 68%),
+    radial-gradient(ellipse 58rem 36rem at 82% 112%, rgb(20 78 132 / .23), transparent 68%);
+}
+
+/* Card surfaces carry a clearer blue pigment at their edges and lower wash. */
+.card,
+.dashboard-stat,
+.dashboard-quick-link {
+  border-color: rgb(var(--water-blue) / .34);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgb(255 255 255 / .58), transparent 58%),
+    linear-gradient(145deg, rgb(var(--water-mist) / .82), rgb(var(--water-blue) / .12) 62%, rgb(var(--water-deep) / .075));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .72),
+    inset 0 -1px 0 rgb(var(--water-deep) / .055),
+    0 6px 18px rgb(var(--water-deep) / .085);
+}
+.dark .card,
+.dark .dashboard-stat,
+.dark .dashboard-quick-link {
+  border-color: rgb(var(--water-blue) / .36);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgb(112 190 214 / .16), transparent 58%),
+    linear-gradient(145deg, rgb(29 76 105 / .72), rgb(16 48 73 / .82) 62%, rgb(10 35 58 / .9));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .13),
+    inset 0 -1px 0 rgb(0 0 0 / .12),
+    0 7px 20px rgb(0 0 0 / .2);
+}
+
+/* The hero gets a distinct deep-water gradient while keeping its copy readable. */
+.dashboard-hero,
+.masar-brand-hero,
+.atheer-ecosystem {
+  border-color: rgb(80 178 207 / .48);
+  background:
+    radial-gradient(ellipse at 14% 4%, rgb(93 202 224 / .34), transparent 46%),
+    radial-gradient(ellipse at 94% 100%, rgb(24 91 150 / .48), transparent 52%),
+    linear-gradient(132deg, #08233d 0%, #10466a 52%, #12617a 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .2),
+    0 18px 42px rgb(10 63 96 / .2);
+}
+
+/* Richer watercolor tint for feature tiles and shortcut icons. */
+.feature-icon,
+.feature-icon-cyan, .feature-icon-blue, .feature-icon-violet, .feature-icon-teal,
+.feature-icon-indigo, .feature-icon-amber, .feature-icon-emerald, .feature-icon-orange,
+.feature-icon-sky, .feature-icon-yellow, .feature-icon-purple, .feature-icon-rose,
+.feature-icon-slate,
+.dashboard-quick-icon {
+  border-color: rgb(var(--water-blue) / .42) !important;
+  color: #155d83 !important;
+  background:
+    radial-gradient(circle at 24% 16%, rgb(255 255 255 / .82), transparent 48%),
+    linear-gradient(145deg, rgb(65 174 207 / .32), rgb(35 133 177 / .2) 58%, rgb(24 78 132 / .12)) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .82),
+    0 5px 13px rgb(var(--water-deep) / .12) !important;
+}
+.dark .feature-icon,
+.dark .feature-icon-cyan, .dark .feature-icon-blue, .dark .feature-icon-violet,
+.dark .feature-icon-teal, .dark .feature-icon-indigo, .dark .feature-icon-amber,
+.dark .feature-icon-emerald, .dark .feature-icon-orange, .dark .feature-icon-sky,
+.dark .feature-icon-yellow, .dark .feature-icon-purple, .dark .feature-icon-rose,
+.dark .feature-icon-slate,
+.dark .dashboard-quick-icon {
+  border-color: rgb(91 190 218 / .42) !important;
+  color: #c3edf6 !important;
+  background:
+    radial-gradient(circle at 24% 16%, rgb(255 255 255 / .2), transparent 48%),
+    linear-gradient(145deg, rgb(54 153 188 / .38), rgb(25 99 143 / .34) 58%, rgb(15 57 91 / .5)) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), 0 5px 14px rgb(0 0 0 / .2) !important;
+}
+
+/* Stronger waterline on the selected navigation destination. */
+aside nav a[aria-current='page'],
+.app-mobile-nav a[aria-current='page'] {
+  border-color: rgb(var(--water-blue) / .48);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / .5), transparent 58%),
+    linear-gradient(135deg, rgb(var(--water-blue) / .2), rgb(var(--water-deep) / .12));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .66), 0 4px 12px rgb(var(--water-deep) / .1);
+}
+.dark aside nav a[aria-current='page'],
+.dark .app-mobile-nav a[aria-current='page'] {
+  border-color: rgb(92 190 218 / .48);
+  background:
+    linear-gradient(180deg, rgb(112 190 214 / .2), transparent 58%),
+    linear-gradient(135deg, rgb(35 133 177 / .28), rgb(24 78 132 / .25));
+  color: #c3edf6;
+}
+
+/* Deeper, clearer primary controls; secondary controls remain translucent. */
+.btn-primary,
+button.btn-primary {
+  border-color: rgb(120 211 231 / .82);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / .3), transparent 38%),
+    linear-gradient(125deg, #287ca8 0%, #168eaa 48%, #174f85 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .48), inset 0 -1px 0 rgb(0 42 73 / .25), 0 7px 18px rgb(22 104 147 / .25);
+}
+.dark .btn-primary,
+.dark button.btn-primary {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / .24), transparent 38%),
+    linear-gradient(125deg, #287fa9 0%, #168ba8 48%, #174d7d 100%);
+}
+.btn-ghost,
+button.btn-ghost,
+a.btn-ghost {
+  border-color: rgb(var(--water-blue) / .32);
+  background: linear-gradient(180deg, rgb(255 255 255 / .48), rgb(var(--water-blue) / .12));
+}
+.dark .btn-ghost,
+.dark button.btn-ghost,
+.dark a.btn-ghost {
+  background: linear-gradient(180deg, rgb(var(--water-blue) / .18), rgb(var(--water-deep) / .2));
+}
+
+/* Inputs receive a subtle blue tint only; text and placeholders retain their contrast. */
+.input,
+input,
+select,
+textarea {
+  border-color: rgb(var(--water-blue) / .24);
+}
+.input:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: rgb(var(--water-blue) / .68);
+  box-shadow: 0 0 0 3px rgb(var(--water-blue) / .14);
+}
+.dark .input,
+.dark input,
+.dark select,
+.dark textarea {
+  border-color: rgb(var(--water-blue) / .28);
+  background-color: rgb(13 39 61 / .48);
+}
