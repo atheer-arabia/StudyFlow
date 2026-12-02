@@ -24,9 +24,9 @@ export function buildConversationContext(messages: ChatMsg[]): string {
   const selected = older.length <= 8 ? older : [...older.slice(0, 3), ...older.slice(-5)];
   return selected.map((message) => {
     const role = message.role === 'user' ? 'الطالب' : 'دليل';
-    const excerpt = message.content.replace(/\\s+/g, ' ').trim().slice(0, 260);
+    const excerpt = message.content.replace(/\s+/g, ' ').trim().slice(0, 260);
     return '- ' + role + ': ' + excerpt;
-  }).join('\\n').slice(-2800);
+  }).join('\n').slice(-2800);
 }
 
 function postChat(body: unknown): Promise<Response> {
