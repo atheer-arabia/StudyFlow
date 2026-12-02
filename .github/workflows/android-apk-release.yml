@@ -111,7 +111,7 @@ jobs:
           APK="android/app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
           BADGING="$($ANDROID_HOME/build-tools/35.0.0/aapt dump badging "$APK")"
-          echo "$BADGING" | grep -F "package: name='com.atheer.masar' versionCode='4' versionName='1.0.2'"
+          echo "$BADGING" | grep -F "package: name='com.atheer.masar' versionCode='5' versionName='1.0.2'"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK" | tee "$RUNNER_TEMP/apk-signature.txt"
           EXPECTED_CERT_SHA256="d00d230de1b0be4ea7d9ba308898bfc bc764562ee9bc59f2f1feb9cb98fec323"
           EXPECTED_CERT_SHA256="${EXPECTED_CERT_SHA256// /}"
