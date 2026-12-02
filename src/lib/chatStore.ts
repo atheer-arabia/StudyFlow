@@ -17,6 +17,18 @@ export interface ChatAttachment {
   imageDataUrl?: string;
 }
 
+/** Keeps a bounded summary of older turns outside the latest twelve messages. */
+export function buildConversationContext(messages: ChatMsg[]): string {
+  const older = messages.slice(0, -12);
+  if (!older.length) return '';
+  const selected = older.length <= 8 ? older : [...older.slice(0, 3), ...older.slice(-5)];
+  return selected.map((message) => {
+    const role = message.role === 'user' ? 'الطالب' : 'دليل';
+    const excerpt = message.content.replace(/\\s+/g, ' ').trim().slice(0, 260);
+    return '- ' + role + ': ' + excerpt;
+  }).join('\\n').slice(-2800);
+}
+
 function postChat(body: unknown): Promise<Response> {
   // In the Android build, call the configured API base URL; on the web, use the same-origin route.
   const apiBase = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '');
@@ -108,6 +120,7 @@ export const useChat = create<ChatState>((set, get) => ({
     try {
       const res = await postChat({
         messages: messages.slice(-12),
+        ...(buildConversationContext(messages) ? { conversationContext: buildConversationContext(messages) } : {}),
         ...(get().webSearchEnabled ? { webSearch: true } : {}),
         ...(get().subject ? { subject: get().subject } : {}),
         ...(get().style !== 'normal' ? { style: get().style } : {}),
@@ -157,6 +170,7 @@ export const useChat = create<ChatState>((set, get) => ({
     try {
       const res = await postChat({
         messages: current.messages.slice(-12),
+        ...(buildConversationContext(current.messages) ? { conversationContext: buildConversationContext(current.messages) } : {}),
         extraUsageConsentToken: current.extraUsageToken,
         ...(current.webSearchEnabled ? { webSearch: true } : {}),
         ...(current.subject ? { subject: current.subject } : {}),
