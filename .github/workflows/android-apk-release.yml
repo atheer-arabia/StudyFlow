@@ -2,7 +2,7 @@ name: Build ATHEER MASAR Signed Release APK
 
 on:
   push:
-    branches: ["fix/masar-dalil-reliability"]
+    branches: ["fix/masar-dalil-reliability", "design/masar-water-ui"]
     paths:
       - ".github/workflows/android-apk-release.yml"
       - "android/app/src/main/res/values/**"
@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   build-signed-release:
-    if: github.ref == 'refs/heads/fix/masar-dalil-reliability'
+    if: github.ref == 'refs/heads/fix/masar-dalil-reliability' || github.ref == 'refs/heads/design/masar-water-ui'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
