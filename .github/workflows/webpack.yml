@@ -1,14 +1,16 @@
-name: VAYORA quality checks
+name: MASAR quality checks
 
 on:
   push:
     branches:
       - main
+      - feat/atheer-masar-identity-refresh
       - feat/vayora-aurevon-skova-identity
       - titan-enhancements
   pull_request:
     branches:
       - main
+      - feat/atheer-masar-identity-refresh
       - feat/vayora-aurevon-skova-identity
       - titan-enhancements
 
@@ -16,7 +18,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: vayora-ci-${{ github.workflow }}-${{ github.ref }}
+  group: masar-ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace 'com.vayora.audiocapture'
+    namespace 'com.atheer.masar.audiocapture'
     compileSdk 35
 
     defaultConfig {

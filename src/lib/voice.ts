@@ -28,7 +28,7 @@ export async function prepareVoice(): Promise<void> {
     if (!availability.available) throw new Error('ميزة التعرّف على الكلام غير متاحة على هذا الجهاز. تحقق من تثبيت خدمة Google للصوت.');
     let permission = await SpeechRecognition.checkPermissions();
     if (permission.speechRecognition !== 'granted') permission = await SpeechRecognition.requestPermissions();
-    if (permission.speechRecognition !== 'granted') throw new Error('يجب السماح لـ VAYORA باستخدام الميكروفون من إعدادات التطبيق.');
+    if (permission.speechRecognition !== 'granted') throw new Error('يجب السماح لـ MASAR باستخدام الميكروفون من إعدادات التطبيق.');
     return;
   }
   if (!recognitionCtor()) throw new Error('التعرّف على الكلام غير مدعوم في هذا المتصفح. افتح المنصة عبر Chrome أو استخدم تطبيق Android.');
@@ -54,8 +54,8 @@ export function cleanForSpeech(text: string): string {
     .replace(EMOJI_CODEPOINTS, ' ')
     // Remove textual emoji shortcodes if a model emits them instead of Unicode glyphs.
     .replace(/:[a-z0-9_+-]{2,}:/gi, ' ')
-    .replace(/\bavora\b/gi, 'أفورا')
-    .replace(/\bVAYORA\b/gi, 'فايورا')
+    .replace(/\bdaleel\b/gi, 'دليل')
+    .replace(/\bMASAR\b/gi, 'مسار')
     .replace(/[*#_`>~|]/g, ' ')
     .replace(/https?:\/\/\S+/gi, 'رابط')
     .replace(/\s+/g, ' ')
@@ -195,11 +195,17 @@ export function listen(h: ListenHandlers): () => void {
       try {
         partialHandle = await SpeechRecognition.addListener('partialResults', event => {
           const text = event.matches?.[0]?.trim();
-          if (text) h.onText(text);
+          if (text && !stopped) h.onText(text);
         });
+        if (stopped) { await partialHandle.remove(); return; }
         stateHandle = await SpeechRecognition.addListener('listeningState', event => {
           if (event.status === 'stopped') finish();
         });
+        if (stopped) {
+          await partialHandle.remove();
+          await stateHandle.remove();
+          return;
+        }
         await SpeechRecognition.start({ language: h.lang ?? 'ar-SA', maxResults: 1, partialResults: true, popup: false });
       } catch {
         if (!stopped) {
@@ -219,15 +225,17 @@ export function listen(h: ListenHandlers): () => void {
   const Ctor = recognitionCtor();
   if (!Ctor) { h.onError('متصفحك لا يدعم الإملاء الصوتي.'); h.onEnd(); return () => {}; }
   const r = new Ctor();
+  let stopped = false;
   r.lang = h.lang ?? 'ar-SA';
   r.interimResults = true;
   r.continuous = false;
-  r.onresult = e => { let transcript = ''; for (let i = 0; i < e.results.length; i++) transcript += e.results[i][0].transcript; h.onText(transcript.trim()); };
+  r.onresult = e => { if (stopped) return; let transcript = ''; for (let i = 0; i < e.results.length; i++) transcript += e.results[i][0].transcript; h.onText(transcript.trim()); };
   r.onerror = e => {
     const code = e.error;
+    if (stopped) return;
     h.onError(code === 'not-allowed' || code === 'service-not-allowed' ? 'اسمح للمتصفح باستخدام الميكروفون من إعدادات الموقع.' : code === 'no-speech' ? 'لم أسمع شيئاً، حاول مرة أخرى.' : 'تعذّر التعرف على الصوت.');
   };
-  r.onend = () => h.onEnd();
-  try { r.start(); } catch { h.onError('تعذّر تشغيل الميكروفون.'); h.onEnd(); }
-  return () => { try { r.stop(); } catch { /* no-op */ } };
+  r.onend = () => { if (!stopped) h.onEnd(); };
+  try { r.start(); } catch { if (!stopped) { h.onError('تعذّر تشغيل الميكروفون.'); h.onEnd(); } }
+  return () => { stopped = true; try { r.stop(); } catch { /* no-op */ } };
 }
