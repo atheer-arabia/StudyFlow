@@ -17,6 +17,7 @@ on:
       - feat/masar-dalil-call-redesign
       - fix/masar-release-readiness
       - design/masar-water-ui
+      - release/masar-1.0-integration
   pull_request:
     branches:
       - feat/masar-full-redesign-preview
