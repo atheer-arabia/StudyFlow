@@ -34,7 +34,7 @@ function postChat(body: unknown): Promise<Response> {
   const apiBase = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '');
   return fetch(`${apiBase}/api/chat`, {
     method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-masar-build': '7' },
+    headers: { 'content-type': 'application/json', 'x-masar-build': '8' },
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(23_000),
   });

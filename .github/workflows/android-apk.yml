@@ -129,7 +129,7 @@ jobs:
           APK="android/app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
           BADGING="$($ANDROID_HOME/build-tools/35.0.0/aapt dump badging "$APK")"
-          echo "$BADGING" | grep -F "package: name='com.atheer.masar' versionCode='7' versionName='1.0.1'"
+          echo "$BADGING" | grep -F "package: name='com.atheer.masar' versionCode='8' versionName='1.0.2'"
           CERTS="$ANDROID_HOME/build-tools/35.0.0/apksigner verify --print-certs "$APK""
           echo "$CERTS"
           ACTUAL_CERT_SHA="$(printf '%s\n' "$CERTS" | sed -n 's/.*certificate SHA-256 digest: //p' | head -n 1 | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
@@ -141,7 +141,7 @@ jobs:
       - name: Upload verified standalone APK
         uses: actions/upload-artifact@v4
         with:
-          name: MASAR-1.0-Integration-Signed-APK
+          name: MASAR-1.0.2-Signed-APK
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
