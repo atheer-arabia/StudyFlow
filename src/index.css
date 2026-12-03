@@ -848,3 +848,38 @@ button, a[role="button"] { touch-action: manipulation; }
     transform: none !important;
   }
 }
+
+
+/* iOS Safari / Home Screen PWA compatibility */
+html {
+  min-height: 100%;
+  background: #081525;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: #081525;
+  overscroll-behavior-y: none;
+}
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.app-main {
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}
+@media (max-width: 767px) {
+  /* Prevent iOS Safari's automatic zoom when a form control receives focus. */
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  .app-mobile-nav {
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), 0px);
+  }
+}
