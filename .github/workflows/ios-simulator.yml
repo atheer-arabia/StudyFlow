@@ -1,0 +1,79 @@
+name: Build ATHEER MASAR iOS Simulator
+
+on:
+  push:
+    branches: ["feature/masar-ios-pwa"]
+    paths:
+      - "src/**"
+      - "public/**"
+      - "api/**"
+      - "index.html"
+      - "package.json"
+      - "package-lock.json"
+      - "vite.config.ts"
+      - "capacitor.config.json"
+      - ".github/workflows/ios-simulator.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios-simulator:
+    runs-on: macos-14
+    timeout-minutes: 45
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install web dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Install Capacitor iOS tooling
+        run: npm install --no-save --package-lock=false @capacitor/cli@6 @capacitor/ios@6
+
+      - name: Build MASAR web app
+        env:
+          VITE_API_BASE_URL: https://studyflow-preview-preview.up.railway.app
+        run: npm run build
+
+      - name: Generate and sync iOS project
+        run: |
+          npx cap add ios
+          npx cap sync ios
+          PLIST="ios/App/App/Info.plist"
+          /usr/libexec/PlistBuddy -c "Add :NSMicrophoneUsageDescription string MASAR uses the microphone for voice questions and speech recognition." "$PLIST" || /usr/libexec/PlistBuddy -c "Set :NSMicrophoneUsageDescription MASAR uses the microphone for voice questions and speech recognition." "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :NSSpeechRecognitionUsageDescription string MASAR uses speech recognition to convert your voice into text." "$PLIST" || /usr/libexec/PlistBuddy -c "Set :NSSpeechRecognitionUsageDescription MASAR uses speech recognition to convert your voice into text." "$PLIST"
+
+      - name: Build iOS Simulator app
+        run: |
+          xcodebuild \
+            -workspace ios/App/App.xcworkspace \
+            -scheme App \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/ios \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package simulator build
+        run: |
+          mkdir -p release
+          ditto -c -k --sequesterRsrc --keepParent build/ios/Build/Products/Debug-iphonesimulator/App.app release/MASAR-iOS-Simulator.zip
+
+      - name: Upload simulator artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MASAR-iOS-Simulator
+          path: release/MASAR-iOS-Simulator.zip
+          if-no-files-found: error
+          retention-days: 14
