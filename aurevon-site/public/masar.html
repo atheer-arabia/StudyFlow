@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="مسار MASAR، المنصة التعليمية التابعة لأثير. أدوات مترابطة لتنظيم الدراسة والتركيز والاختبارات ومراجعة الأخطاء.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مسار | MASAR — تعلّم بنظام ووضوح">
+<meta property="og:description" content="المنصة التعليمية التابعة لأثير لتنظيم الدراسة والتركيز ومتابعة التعلّم.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>مسار | MASAR — المنصة التعليمية من أثير</title>
+<style>
+:root{color-scheme:dark;--bg:#080808;--panel:#12110e;--line:#c9a44c40;--gold:#c9a44c;--gold2:#f0d58d;--text:#f5f0e4;--muted:#b8ad96;--max:1120px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:radial-gradient(ellipse at 78% 0%,#c9a44c18,transparent 34%),radial-gradient(ellipse at 8% 65%,#c9a44c0b,transparent 30%),var(--bg);color:var(--text);font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.85}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+.wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+header{position:sticky;top:0;z-index:5;background:#080808eF;border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
+nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:38px;height:38px}
+.brand-name{font-weight:900;letter-spacing:.12em}.brand-name small{display:block;color:var(--gold);font:700 9px Arial;letter-spacing:.24em}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-link,.lang{border:1px solid var(--line);border-radius:12px;padding:9px 13px;background:#ffffff08;color:var(--text);font-size:12px;font-weight:800}
+.lang{cursor:pointer;color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:11px 18px;border:1px solid transparent;border-radius:13px;font-size:13px;font-weight:900;transition:transform .2s ease,border-color .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.primary{background:linear-gradient(115deg,#f0d58d,#c9a44c 55%,#8c6725);color:#120e05;box-shadow:0 10px 28px #c9a44c20}
+.secondary{border-color:#c9a44c66;background:#c9a44c0b;color:var(--gold2)}
+.hero{padding:100px 0 82px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.kicker{font:800 10px Arial,sans-serif;letter-spacing:.2em;color:var(--gold)}
+h1{font-size:clamp(44px,6.4vw,76px);line-height:1.16;letter-spacing:-.04em;margin:18px 0}
+h1 span{display:block;background:linear-gradient(100deg,#fff1ce,#e0bd69 55%,#a47a2e);background-clip:text;color:transparent}
+.lead{max-width:620px;color:#c0b69f;font-size:16px;line-height:2.1;margin:0 0 27px}
+.actions{display:flex;flex-wrap:wrap;gap:11px}
+.hero-note{font-size:11px;color:#8f856f;margin-top:20px}
+.visual{position:relative;min-height:340px;display:grid;place-items:center}
+.ring{width:min(82vw,330px);aspect-ratio:1;border:1px solid #c9a44c65;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#c9a44c18,transparent 68%);box-shadow:inset 0 0 70px #c9a44c10}
+.ring:before,.ring:after{content:"";position:absolute;inset:12%;border:1px solid #c9a44c45;border-radius:50%;transform:rotate(35deg) scaleX(.8)}
+.ring:after{inset:25%;transform:rotate(-35deg) scaleX(.8)}
+.masar-mark{width:140px;height:140px;border-radius:36px;background:linear-gradient(145deg,#f0d58d,#c9a44c 58%,#8c6725);display:grid;place-items:center;color:#130f06;font:950 74px Arial;box-shadow:0 18px 60px #c9a44c25;position:relative;z-index:1}
+.float-label{position:absolute;padding:9px 13px;border:1px solid var(--line);border-radius:12px;background:#15120d;color:#e7d7b2;font-size:11px;box-shadow:0 12px 28px #0008}
+.label-a{top:12%;inset-inline-end:0}.label-b{bottom:14%;inset-inline-start:0}
+.section{padding:74px 0;border-top:1px solid #c9a44c20}
+.section-head{max-width:720px;margin-bottom:30px}
+h2{font-size:clamp(27px,4vw,42px);line-height:1.35;margin:9px 0}
+.section-head p{color:var(--muted);font-size:14px;line-height:2}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{padding:23px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#1a1710,#0f0e0b);min-height:180px}
+.card-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#c9a44c18;border:1px solid #c9a44c50;color:var(--gold2);font:900 17px Arial;margin-bottom:16px}
+.card h3{font-size:16px;margin:0 0 8px}.card p{font-size:12px;color:#b8ad96;line-height:2;margin:0}
+.daleel{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:27px;border:1px solid var(--line);border-radius:20px;background:radial-gradient(circle at 90% 0%,#c9a44c18,transparent 40%),#12100c}
+.daleel h3{font-size:22px;margin:5px 0}.daleel p{font-size:13px;color:var(--muted);margin:0}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:10px;color:var(--gold2);border:1px solid var(--line);border-radius:99px;padding:6px 10px;white-space:nowrap}
+.status i{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.notice{margin-top:22px;padding:15px 17px;border-inline-start:3px solid var(--gold);background:#c9a44c0b;color:#bdb29a;font-size:11px;line-height:2}
+.cta{padding:34px;border:1px solid #c9a44c65;border-radius:23px;background:radial-gradient(circle at 90% 0%,#c9a44c20,transparent 40%),linear-gradient(120deg,#211a0e,#100e0a);display:flex;align-items:center;justify-content:space-between;gap:22px}
+.cta h2{font-size:clamp(23px,3vw,32px);margin:0 0 6px}.cta p{font-size:12px;color:var(--muted);margin:0}
+footer{padding:26px 0;border-top:1px solid var(--line);color:#93886f;font-size:11px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.lang-en{display:none}
+html[lang="en"]{direction:ltr}
+html[lang="en"] .lang-ar{display:none}
+html[lang="en"] .lang-en{display:inline}
+html[lang="en"] .daleel,html[lang="en"] .cta{direction:ltr;text-align:left}
+@media(max-width:800px){.hero{padding:58px 0}.hero-grid{grid-template-columns:1fr;gap:14px}.visual{order:-1;min-height:270px}.ring{width:245px}.masar-mark{width:112px;height:112px;font-size:60px}.features{grid-template-columns:repeat(2,1fr)}.section{padding:56px 0}.cta{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.wrap{width:calc(100% - 28px)}nav{min-height:66px}.brand-name{font-size:14px}.nav-link{display:none}.hero{padding:42px 0}.hero-grid{gap:4px}h1{font-size:clamp(39px,11vw,52px)}.lead{font-size:13px}.actions{flex-direction:column}.actions .btn{width:100%}.features{grid-template-columns:1fr}.card{min-height:unset}.daleel{grid-template-columns:1fr}.foot{align-items:flex-start;flex-direction:column}.cta{padding:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="التنقل الرئيسي">
+<a class="brand" href="index.html" aria-label="أثير">
+<svg class="mark" viewBox="0 0 100 100" fill="none" aria-hidden="true"><defs><linearGradient id="g" x1="12" y1="8" x2="88" y2="94"><stop stop-color="#F5D98E"/><stop offset=".48" stop-color="#C9A44C"/><stop offset="1" stop-color="#8C6725"/></linearGradient></defs><path d="M50 5C62 20 82 27 91 43C80 59 63 73 50 95C37 73 20 59 9 43C18 27 38 20 50 5Z" stroke="url(#g)" stroke-width="5"/><path d="M27 35C39 42 43 57 50 72C57 57 61 42 73 35M27 65C39 58 43 43 50 28C57 43 61 58 73 65" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/></svg>
+<span class="brand-name">مسار<small>MASAR · BY ATHEER</small></span></a>
+<div class="nav-actions"><a class="nav-link" href="index.html#ecosystem"><span class="lang-ar">منظومة أثير</span><span class="lang-en">ATHEER ecosystem</span></a><button class="lang" id="language-toggle" type="button">EN</button><a class="btn primary" href="https://studyflow-preview-production.up.railway.app/" target="_blank" rel="noopener noreferrer"><span class="lang-ar">افتح مسار ↗</span><span class="lang-en">Open MASAR ↗</span></a></div>
+</nav></div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid">
+<div><div class="kicker">ATHEER · EDUCATION PLATFORM</div><h1><span class="lang-ar">مسار</span><span class="lang-en">MASAR</span><span class="lang-ar">تعلّم بنظام ووضوح.</span><span class="lang-en">Learn with structure and clarity.</span></h1>
+<p class="lead"><span class="lang-ar">منصة تعليمية تجمع أدوات الدراسة والتركيز والمتابعة في مساحة واحدة، لتساعد الطالب على تنظيم خطواته ورؤية ما يحتاج إلى إنجازه ومراجعته.</span><span class="lang-en">A learning platform that brings study, focus, and progress tools together, helping students organize their next steps and see what needs attention and review.</span></p>
+<div class="actions"><a class="btn primary" href="https://studyflow-preview-production.up.railway.app/" target="_blank" rel="noopener noreferrer"><span class="lang-ar">ابدأ باستخدام مسار ↗</span><span class="lang-en">Start using MASAR ↗</span></a><a class="btn secondary" href="#features"><span class="lang-ar">استكشف الأدوات</span><span class="lang-en">Explore the tools</span></a></div>
+<p class="hero-note"><span class="lang-ar">منظومة أثير · التقنية بذكاء، والحياة ببساطة.</span><span class="lang-en">Part of ATHEER · Technology with intelligence, life with simplicity.</span></p></div>
+<div class="visual" aria-hidden="true"><div class="ring"><div class="masar-mark">M</div><span class="float-label label-a">PLAN · FOCUS</span><span class="float-label label-b">REVIEW · GROW</span></div></div>
+</div></section>
+<section class="section" id="features"><div class="wrap"><div class="section-head"><div class="kicker">THE STUDY WORKFLOW</div><h2><span class="lang-ar">أدوات مترابطة لرحلة دراسية أوضح.</span><span class="lang-en">Connected tools for a clearer study journey.</span></h2><p><span class="lang-ar">تجمع مسار محاور أساسية في تجربة الدراسة، مع اختلاف توافر بعض الوظائف بحسب الإصدار المنشور.</span><span class="lang-en">MASAR brings together key parts of the study workflow. The availability of individual features may vary by published release.</span></p></div>
+<div class="features">
+<article class="card"><div class="card-icon">01</div><h3><span class="lang-ar">تنظيم المهام</span><span class="lang-en">Study planning</span></h3><p><span class="lang-ar">رتّب المطلوب حسب المادة واليوم، وحوّل الدراسة إلى خطوات محددة.</span><span class="lang-en">Organize tasks by subject and day, turning study into clear next steps.</span></p></article>
+<article class="card"><div class="card-icon">02</div><h3><span class="lang-ar">جلسات التركيز</span><span class="lang-en">Focus sessions</span></h3><p><span class="lang-ar">خصص وقتاً للدراسة مع جلسات تركيز واستراحات تساعد على تنظيم الوقت.</span><span class="lang-en">Set dedicated study time with focus sessions and breaks.</span></p></article>
+<article class="card"><div class="card-icon">03</div><h3><span class="lang-ar">الاختبارات والمتابعة</span><span class="lang-en">Assessments &amp; tracking</span></h3><p><span class="lang-ar">تابع مواعيد الاختبارات وخطتك، وراجع تقدمك الدراسي.</span><span class="lang-en">Keep exam dates and your study plan in view, and review your progress.</span></p></article>
+<article class="card"><div class="card-icon">04</div><h3><span class="lang-ar">مراجعة الأخطاء</span><span class="lang-en">Mistake review</span></h3><p><span class="lang-ar">حوّل الأخطاء إلى نقاط مراجعة تساعدك على معرفة ما يحتاج إلى اهتمام.</span><span class="lang-en">Turn mistakes into review points and identify what needs more attention.</span></p></article>
+</div>
+<div class="notice"><span class="lang-ar">قد تختلف الأدوات والميزات المتاحة بحسب النسخة المنشورة وتحديثاتها. افتح المنصة للاطلاع على التجربة الحالية.</span><span class="lang-en">Available tools and features may vary by published version and updates. Open the platform to see the current experience.</span></div>
+</div></section>
+<section class="section"><div class="wrap"><div class="daleel"><div><div class="kicker">MASAR SMART ASSISTANT</div><h3><span class="lang-ar">دليل | مساعدك التعليمي</span><span class="lang-en">DALEEL | Your learning assistant</span></h3><p><span class="lang-ar">دليل هو المساعد الذكي الرسمي لمنصة مسار، وتستمر أعمال تحسين تجربته وقدراته.</span><span class="lang-en">Daleel is MASAR’s official smart assistant. Its experience and capabilities continue to be refined.</span></p></div><span class="status"><i></i><span class="lang-ar">قيد التحسين</span><span class="lang-en">Being improved</span></span></div></div></section>
+<section class="section"><div class="wrap"><div class="cta"><div><h2><span class="lang-ar">ابدأ خطوتك التالية مع مسار.</span><span class="lang-en">Take your next step with MASAR.</span></h2><p><span class="lang-ar">افتح النسخة المنشورة واطّلع على الأدوات المتاحة حالياً.</span><span class="lang-en">Open the published version and explore the tools currently available.</span></p></div><a class="btn primary" href="https://studyflow-preview-production.up.railway.app/" target="_blank" rel="noopener noreferrer"><span class="lang-ar">افتح منصة مسار ↗</span><span class="lang-en">Open MASAR ↗</span></a></div></div></section>
+</main>
+<footer><div class="wrap foot"><a class="brand" href="index.html"><span class="brand-name">أثير<small>ATHEER</small></span></a><span><span class="lang-ar">مسار منصة تعليمية ضمن منظومة أثير.</span><span class="lang-en">MASAR is an education platform within ATHEER.</span> · © 2026 ATHEER</span></div></footer>
+<script>
+(()=>{const button=document.getElementById("language-toggle");let lang="ar";button.addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";button.textContent=lang==="ar"?"EN":"عربي";document.title=lang==="ar"?"مسار | MASAR — المنصة التعليمية من أثير":"MASAR | ATHEER Education Platform";});})();
+</script>
+</body>
+</html>
