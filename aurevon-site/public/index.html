@@ -2016,39 +2016,13 @@ main{display:flex;flex-direction:column}
 <section class="premium-section" id="playground" aria-labelledby="playground-title">
  <div class="wrap">
   <div class="premium-head"><div><div class="kicker">ATHEER · USEFUL APP EXPERIENCES</div><h2 id="playground-title"><span class="lang-ar">جرّب مساحة MASAR الدراسية</span><span class="lang-en">Explore the MASAR study space</span></h2><p><span class="lang-ar">نموذج تفاعلي لتخطيط الدراسة وإدارة جلسات التركيز ومتابعة الإنجاز. تُحفظ المهام محلياً على هذا المتصفح.</span><span class="lang-en">An interactive preview for planning study, managing focus sessions, and tracking progress. Tasks are saved locally in this browser.</span></p></div><span class="demo-tag">INTERACTIVE · LOCAL DEMO</span></div>
-  <div class="premium-shell vayora-demo" id="vayora-demo">
-   <div class="vayora-demo-top"><div><span class="vayora-overline">YOUR LEARNING WORKSPACE</span><h3><span class="lang-ar">مساحة التعلّم</span><span class="lang-en">Learning workspace</span></h3></div><span class="demo-tag"><span class="lang-ar">بيانات تجريبية</span><span class="lang-en">Demo data</span></span></div>
-   <div class="vayora-stats" aria-live="polite">
-    <div class="vayora-stat"><span class="lang-ar">المهام المكتملة</span><span class="lang-en">Completed tasks</span><b id="vayora-done">0</b><small><span class="lang-ar">من إجمالي المهام</span><span class="lang-en">of all tasks</span></small></div>
-    <div class="vayora-stat"><span class="lang-ar">المهام المتبقية</span><span class="lang-en">Tasks remaining</span><b id="vayora-left">0</b><small><span class="lang-ar">بانتظار الإنجاز</span><span class="lang-en">Ready when you are</span></small></div>
-    <div class="vayora-stat"><span class="lang-ar">وقت التركيز</span><span class="lang-en">Focus time</span><b id="vayora-minutes">0 <i>m</i></b><small><span class="lang-ar">دقائق مكتملة في هذه الجلسة</span><span class="lang-en">Minutes completed this session</span></small></div>
-   </div>
-   <div class="vayora-progress"><div class="vayora-progress-head"><b><span class="lang-ar">تقدّم خطة اليوم</span><span class="lang-en">Today's progress</span></b><strong id="vayora-progress-label">0%</strong></div><div class="vayora-progress-track"><i id="vayora-progress-bar"></i></div></div>
-   <div class="vayora-work-grid">
-    <section class="vayora-card" aria-labelledby="vayora-tasks-title">
-     <div class="vayora-card-head"><div><span class="vayora-overline">PLAN · DO · REVIEW</span><h4 id="vayora-tasks-title"><span class="lang-ar">قائمة المهام</span><span class="lang-en">Study tasks</span></h4></div><span class="vayora-count" id="vayora-task-count">0</span></div>
-     <form id="vayora-task-form" class="vayora-add-task"><label class="sr-only" for="vayora-task-input"><span class="lang-ar">مهمة جديدة</span><span class="lang-en">New task</span></label><input id="vayora-task-input" maxlength="90" required placeholder="أضف مهمة دراسية..."><button class="demo-action" type="submit"><span class="lang-ar">إضافة +</span><span class="lang-en">Add +</span></button></form>
-     <ul class="vayora-task-list" id="vayora-task-list" aria-live="polite"></ul>
-     <p class="vayora-empty" id="vayora-empty"><span class="lang-ar">لا توجد مهام بعد. أضف أول مهمة لتبدأ.</span><span class="lang-en">No tasks yet. Add your first task to begin.</span></p>
-    </section>
-    <section class="vayora-card focus-card" aria-labelledby="vayora-focus-title">
-     <div class="vayora-card-head"><div><span class="vayora-overline">POMODORO TIMER</span><h4 id="vayora-focus-title"><span class="lang-ar">جلسة التركيز</span><span class="lang-en">Focus session</span></h4></div><span class="vayora-count"><span class="lang-ar">تركيز</span><span class="lang-en">Focus</span></span></div>
-     <div class="vayora-timer" id="vayora-timer" role="timer" aria-live="off">25:00</div>
-     <p class="vayora-timer-caption" id="vayora-timer-caption"><span class="lang-ar">جلسة تركيز · 25 دقيقة</span><span class="lang-en">Focus session · 25 minutes</span></p>
-     <div class="vayora-timer-modes" role="group" aria-label="Timer duration"><button type="button" data-vayora-minutes="25" aria-pressed="true">25 <span>min</span></button><button type="button" data-vayora-minutes="50" aria-pressed="false">50 <span>min</span></button></div>
-     <div class="vayora-timer-actions"><button class="demo-action" id="vayora-timer-start" type="button"><span class="lang-ar">ابدأ</span><span class="lang-en">Start</span></button><button class="vayora-secondary" id="vayora-timer-reset" type="button"><span class="lang-ar">إعادة ضبط</span><span class="lang-en">Reset</span></button></div>
-     <p class="vayora-timer-note"><span class="lang-ar">يُحتسب وقت التركيز عند إكمال المؤقّت فقط.</span><span class="lang-en">Focus time is counted only when the timer completes.</span></p>
-    </section>
-   </div>
-   <section class="vayora-card avora-card" aria-labelledby="vayora-avora-title">
-    <div class="vayora-card-head"><div><span class="vayora-overline">AVORA · LEARNING ASSISTANT PREVIEW</span><h4 id="vayora-avora-title"><span class="lang-ar">المساعد التعليمي AVORA</span><span class="lang-en">AVORA learning assistant</span></h4><p><span class="lang-ar">جرّب مثالاً على توجيه دراسي. هذه إجابات محلية معدّة مسبقاً وليست اتصالاً بنموذج ذكاء اصطناعي.</span><span class="lang-en">Try a sample study prompt. Responses are predefined locally and are not connected to an AI model.</span></p></div><span class="avora-status"><i></i><span class="lang-ar">معاينة محلية</span><span class="lang-en">Local preview</span></span></div>
-    <form id="vayora-avora-form" class="avora-form"><label class="sr-only" for="vayora-avora-input"><span class="lang-ar">اكتب سؤالك الدراسي</span><span class="lang-en">Enter a study question</span></label><input id="vayora-avora-input" maxlength="240" placeholder="مثلاً: كيف أقسم ساعة للمراجعة؟" required><button class="demo-action" type="submit"><span class="lang-ar">جرّب</span><span class="lang-en">Try</span></button></form>
-    <div class="avora-response" id="vayora-avora-response" aria-live="polite"><span class="lang-ar">اكتب سؤالاً قصيراً لتظهر لك استجابة توضيحية.</span><span class="lang-en">Enter a short question to see a sample response.</span></div>
-   </section>
-   <p class="vayora-demo-disclaimer"><span class="lang-ar">تنبيه: هذه بيئة عرض تجريبية مستقلة عن حسابات MASAR وخدماتها الفعلية. لا ترسل معلومات شخصية.</span><span class="lang-en">Note: This is a standalone product demo, separate from MASAR accounts and live services. Do not enter personal information.</span></p>
-  </div>
- </div>
-</section>
+  <article class="product-main masar-launch-card" aria-labelledby="masar-launch-title">
+   <div class="product-top"><span class="v-mark" aria-hidden="true">م</span><span class="demo-tag">MASAR · EDUCATION PLATFORM</span></div>
+   <h3 class="product-name" id="masar-launch-title">MASAR</h3>
+   <p><span class="lang-ar">مسار هي المنصة التعليمية التابعة لأثير: مساحة مترابطة لتنظيم الدراسة، وجلسات التركيز، والاختبارات، ومراجعة الأخطاء.</span><span class="lang-en">MASAR is ATHEER’s education platform: a connected space for study planning, focus sessions, assessments, and mistake review.</span></p>
+   <a class="btn primary" href="https://studyflow-preview-production.up.railway.app/" target="_blank" rel="noopener noreferrer"><span class="lang-ar">افتح منصة مسار ↗</span><span class="lang-en">Open MASAR ↗</span></a>
+   <p class="product-note"><span class="lang-ar">قد تختلف الميزات المتاحة بحسب النسخة المنشورة.</span><span class="lang-en">Available features may vary by published release.</span></p>
+  </article>
 <section class="premium-section" id="developers" aria-labelledby="developers-title">
  <div class="wrap">
   <div class="premium-head"><div><div class="kicker">LIVE API PLAYGROUND</div><h2 id="developers-title"><span class="lang-ar">بوابة المطورين</span><span class="lang-en">Developer Portal</span></h2><p><span class="lang-ar">اختبر نقاط الاتصال المنشورة فعلياً على خادم ATHEER، وشاهد رمز HTTP ونوع المحتوى والاستجابة الخام. لا تُعرض الأمثلة غير المنشورة كواجهات حية.</span><span class="lang-en">Test endpoints actually deployed on the ATHEER server and inspect the HTTP status, content type and raw response. Undeployed examples are never presented as live APIs.</span></p></div><span class="demo-tag">LIVE SERVER REQUESTS</span></div>
