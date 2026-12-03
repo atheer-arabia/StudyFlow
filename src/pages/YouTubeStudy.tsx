@@ -130,7 +130,7 @@ export default function YouTubeStudy() {
     setTranscript('');
     setLiveText('');
 
-    if (Capacitor.isNativePlatform()) {
+    if (Capacitor.getPlatform() === 'android') {
       try {
         const transcriptListener = await NativeAudioCapture.addListener('transcript', event => {
           if (!activeRef.current) return;
@@ -293,7 +293,7 @@ export default function YouTubeStudy() {
         <div className="flex flex-wrap gap-2">
           {!capturing ? (
             <button type="button" className="btn btn-primary flex-1" onClick={startCapture} disabled={!videoId}>
-              <Mic size={17} /> {Capacitor.isNativePlatform() ? "ابدأ التقاط صوت الجهاز" : "ابدأ التقاط صوت الفيديو"}
+              <Mic size={17} /> {Capacitor.getPlatform() === "android" ? "ابدأ التقاط صوت الجهاز" : "ابدأ التقاط صوت الفيديو"}
             </button>
           ) : (
             <button type="button" className="btn btn-ghost flex-1" onClick={stopCapture}>
@@ -304,7 +304,8 @@ export default function YouTubeStudy() {
             مسح النص
           </button>
         </div>
-        {Capacitor.isNativePlatform() && <p className="text-xs leading-5 text-muted">يعالج Whisper الصوت محلياً على الجهاز. يتطلب الالتقاط موافقة Android، وقد تمنع بعض التطبيقات أو الفيديوهات التقاط صوتها وفق سياسة النظام.</p>}
+        {Capacitor.getPlatform() === "android" && <p className="text-xs leading-5 text-muted">يعالج Whisper الصوت محلياً على الجهاز. يتطلب الالتقاط موافقة Android، وقد تمنع بعض التطبيقات أو الفيديوهات التقاط صوتها وفق سياسة النظام.</p>}
+        {Capacitor.getPlatform() === "ios" && <p className="text-xs leading-5 text-muted">على iPhone يستخدم مسار التعرف على الكلام والميكروفون بعد منح الإذن؛ لا يتوفر التقاط صوت تشغيل التطبيقات مثل Android.</p>}
         {capturing && !Capacitor.isNativePlatform() && <p className="text-xs text-muted">نسخة الويب تستخدم الميكروفون للتعرّف على الكلام.</p>}
         {liveText && <div className="rounded-lg bg-surface-secondary p-3 text-sm"><span className="font-semibold">يلتقط الآن: </span>{liveText}</div>}
         <div className="rounded-lg border border-subtle p-3 space-y-1">
