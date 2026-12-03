@@ -95,11 +95,47 @@ footer .brand:hover{opacity:1}
 @media(max-width:780px){.wrap{width:calc(100% - 30px)}.nav{gap:9px}.navbtn{min-height:42px}.hero{padding:54px 0 45px}.hero-grid{gap:14px}.visual{min-height:270px}.orbit{width:min(78vw,310px)}.products{grid-template-columns:1fr;gap:14px}.featured{max-width:none;width:100%;padding:24px}.mini{min-height:190px}.principles{grid-template-columns:1fr 1fr;gap:10px}.principle{padding:17px;min-height:unset}.cta{padding:24px}.actions .btn{min-height:48px}}
 @media(max-width:480px){.wrap{width:calc(100% - 26px)}.navbtn{font-size:11px;padding:9px 10px}.menu-toggle{padding:8px 10px}.hero{padding-top:42px}.hero-grid{gap:6px}h1{font-size:clamp(37px,10vw,46px)}.lead{font-size:13px}.visual{min-height:245px}.orbit{width:235px}.core{width:108px;height:108px}.node{padding:7px 9px;font-size:10px}.node span{font-size:9px}.principles{grid-template-columns:1fr}.featured .prodname{font-size:30px}.featured p{font-size:13px}.cta{align-items:stretch;flex-direction:column}.cta .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.core,.card,.principle,.btn,.navbtn{transition:none!important}}
+
+/* ATHEER brand lock: black and gold only */
+:root{--bg:#080808;--panel:#14110a;--line:#d4af3740;--txt:#f5f0e4;--muted:#b8a77e;--cyan:#d4af37;--blue:#b88a2b;--gold:#d4af37}
+body{background:radial-gradient(ellipse at 78% 0%,#d4af3718,transparent 40%),radial-gradient(ellipse at 5% 55%,#d4af370d,transparent 38%),#080808}
+header{background:#080808ed;border-bottom-color:#d4af3738}
+.word small,.mobile-links a,.links{color:#c6b486}
+.links a:hover,.mobile-links a:hover{color:#e4c76f}
+.navbtn,.primary{background:linear-gradient(110deg,#f4df9d,#d4af37 58%,#987326);color:#100d06}
+.ghost{border-color:#d4af3755;background:#d4af370b;color:#e7d7b2}
+.eyebrow,.label,.gold{color:#d4af37}
+.eyebrow:before{background:#d4af37}
+.lead,.card p,.featured p,.mini p,.cta p{color:#c2b58f}
+.note,.tiny{color:#a9976a!important}
+.orbit{border-color:#d4af3760;background:radial-gradient(circle,#d4af3718,transparent 68%);box-shadow:inset 0 0 70px #d4af3710}
+.orbit:before{border-color:#d4af3740}.orbit:after{border-color:#d4af3755}
+.core{background:linear-gradient(145deg,#4a3916,#171108);border-color:#d4af37aa;box-shadow:0 0 65px #d4af3730}
+.node{background:#151108ed;border-color:#d4af3755;color:#f1dfad}
+.node span{color:#b8a77e}
+.card{border-color:#d4af3730;background:linear-gradient(145deg,#1b160bdd,#100e09dd)}
+.tag{border-color:#d4af3760;background:#d4af3712;color:#e4c76f}
+.featured{border-color:#d4af3760;background:radial-gradient(circle at 90% 10%,#d4af371c,transparent 35%),linear-gradient(135deg,#352810,#11100a)}
+.featured:after{color:#d4af3710}
+.prodicon,.mini .prodicon{background:linear-gradient(140deg,#f4df9d,#d4af37 58%,#987326);color:#100d06}
+.principle{border-color:#d4af3730;background:#d4af3708}
+.cta{border-color:#d4af3760;background:radial-gradient(circle at 90% 0%,#d4af371c,transparent 40%),linear-gradient(110deg,#2b210e,#100e09)}
+footer{border-top-color:#d4af3735;color:#a9976a}
+.skip{background:#d4af37;color:#100d06}
+a:focus-visible,button:focus-visible{outline-color:#d4af37}
+::selection{background:#d4af37;color:#080808}
+.card:hover,.principle:hover{border-color:#d4af3780}
+.featured{box-shadow:0 24px 70px #0008}
+.featured:before{background:linear-gradient(90deg,transparent,#d4af3788,transparent)}
+.node{box-shadow:0 12px 32px #0006}
+.cta:after{border-color:#d4af3728;box-shadow:0 0 0 24px #d4af370a,0 0 0 48px #d4af3707}
+@media(max-width:780px){.mobile-links{background:#100e09;border-color:#d4af3740}.mobile-links a{color:#c6b486}.mobile-links a:hover{background:#d4af3712;color:#e4c76f}}
+
 </style></head>
 <body>
 <a class="skip" href="#main">تجاوز إلى المحتوى</a>
 <header><div class="wrap nav">
-<a class="brand" href="#home" aria-label="ATHEER"><svg class="mark" viewBox="0 0 64 64" fill="none"><path d="M32 5 57 19v26L32 59 7 45V19Z" stroke="#dedede" stroke-width="2"/><path d="m18 42 14-25 14 25M24 32h16" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="word">ATHEER<small>TECHNOLOGY & DIGITAL PRODUCTS</small></span></a>
+<a class="brand" href="#home" aria-label="ATHEER"><svg class="mark" viewBox="0 0 64 64" fill="none"><path d="M32 5 57 19v26L32 59 7 45V19Z" stroke="#d4af37" stroke-width="2"/><path d="m18 42 14-25 14 25M24 32h16" stroke="#f0d58a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="word">ATHEER<small>TECHNOLOGY & DIGITAL PRODUCTS</small></span></a>
 <nav class="links" aria-label="التنقل الرئيسي"><a href="#about">عن الشركة</a><a href="#services">مجالات العمل</a><a href="#products">التطبيقات</a><a href="masar.html">تجربة التعلّم</a><a href="#vision">منهجنا</a></nav>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">القائمة</button>
 <a class="navbtn" href="#products">استكشف التطبيقات ←</a>
@@ -107,7 +143,7 @@ footer .brand:hover{opacity:1}
 <main id="main">
 <section class="hero" id="home"><div class="wrap hero-grid">
 <div><div class="eyebrow">ATHEER · DIGITAL INNOVATION</div><h1>التقنية بذكاء،<br><span class="shine">والحياة ببساطة.</span></h1><p class="lead">منظومة تطبيقات رقمية تساعد الناس في حياتهم اليومية. نصمم تجارب عملية تجمع بين الذكاء والبساطة، ونطوّر منتجات تخدم احتياجات حقيقية.</p><div class="actions"><a class="btn primary" href="#products">استكشف منتجاتنا ←</a><a class="btn ghost" href="#about">تعرّف على أثير</a></div><div class="note">TECHNOLOGY&nbsp; · &nbsp;INTELLIGENCE&nbsp; · &nbsp;SIMPLICITY</div></div>
-<div class="visual"><div class="orbit"><div class="core"><svg viewBox="0 0 100 100" fill="none"><path d="M50 9 88 31v38L50 91 12 69V31Z" stroke="#dedede" stroke-width="2.4"/><path d="m28 66 22-39 22 39M37 51h26" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="node n1"><b>IDEAS</b><span>من الرؤية إلى الفكرة</span></div><div class="node n2"><b>ENGINEERING</b><span>هندسة تصنع الحلول</span></div><div class="node n3"><b>EXPERIENCE</b><span>تجربة تتمحور حول الإنسان</span></div></div></div>
+<div class="visual"><div class="orbit"><div class="core"><svg viewBox="0 0 100 100" fill="none"><path d="M50 9 88 31v38L50 91 12 69V31Z" stroke="#d4af37" stroke-width="2.4"/><path d="m28 66 22-39 22 39M37 51h26" stroke="#f0d58a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="node n1"><b>IDEAS</b><span>من الرؤية إلى الفكرة</span></div><div class="node n2"><b>ENGINEERING</b><span>هندسة تصنع الحلول</span></div><div class="node n3"><b>EXPERIENCE</b><span>تجربة تتمحور حول الإنسان</span></div></div></div>
 </div></section>
 <section id="about"><div class="wrap"><div class="head"><div class="gold">ABOUT ATHEER</div><h2>نصنع حلولاً ذكية لعالم متطور</h2><p>نبتكر منتجات وتجارب رقمية تنطلق من احتياجات حقيقية، وتجمع بين التقنية والتعليم والابتكار لصناعة قيمة قابلة للنمو والتطور.</p></div><div class="about"><article class="card"><span class="tag">01 · الرؤية</span><h3>نبدأ من المشكلة الحقيقية</h3><p>نبحث عن احتياج واضح، ثم نبني حوله تجربة رقمية تساعد المستخدم على الإنجاز بطريقة أبسط وأكثر تنظيماً.</p></article><article class="card"><span class="tag">02 · المنهج</span><h3>التكامل قبل التعقيد</h3><p>نربط التصميم بالتقنية، ونطوّر المنتجات على مراحل، مع إعطاء الأولوية للفائدة الفعلية وسهولة الاستخدام.</p></article></div></div></section>
 <section id="services"><div class="wrap"><div class="head"><div class="gold">WHAT WE DO</div><h2>تطبيقات مترابطة، ورؤية واحدة</h2><p>نطوّر حلولاً مترابطة تجعل التقنية أكثر فائدة، والتعليم أكثر تفاعلاً، والابتكار أقرب إلى الحياة اليومية.</p></div><div class="principles"><div class="principle"><b>تطبيقات الحياة اليومية</b><span>تحويل الأفكار والمتطلبات إلى تجارب ومنصات رقمية قابلة للتطوير.</span></div><div class="principle"><b>التجارب الذكية</b><span>تصميم تجارب تعلم رقمية تدعم التنظيم والفهم والتفاعل.</span></div><div class="principle"><b>التطوير المستمر</b><span>دمج قدرات ذكية داخل المنتجات بما يخدم الاستخدام الفعلي.</span></div></div></div></section>
@@ -119,7 +155,7 @@ footer .brand:hover{opacity:1}
 
 <section><div class="wrap"><div class="cta"><div><h2>اكتشف MASAR وابدأ تجربتك</h2><p>انتقل إلى المنصة التعليمية وجرّب أدواتها من هاتفك أو حاسوبك.</p></div><a class="btn primary" href="https://studyflow-preview-production.up.railway.app/" target="_blank" rel="noopener">افتح منصة مسار ↗</a></div></div></section>
 </main>
-<footer><div class="wrap foot"><a class="brand" href="#home"><svg class="mark" viewBox="0 0 64 64" fill="none"><path d="M32 5 57 19v26L32 59 7 45V19Z" stroke="#72D9E7" stroke-width="2"/><path d="m18 42 14-25 14 25M24 32h16" stroke="#EDF8FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="word">ATHEER<small>TECHNOLOGY & DIGITAL PRODUCTS</small></span></a><span>© <span id="year">2026</span> ATHEER · جميع الحقوق محفوظة</span></div></footer>
+<footer><div class="wrap foot"><a class="brand" href="#home"><svg class="mark" viewBox="0 0 64 64" fill="none"><path d="M32 5 57 19v26L32 59 7 45V19Z" stroke="#d4af37" stroke-width="2"/><path d="m18 42 14-25 14 25M24 32h16" stroke="#f0d58a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="word">ATHEER<small>TECHNOLOGY & DIGITAL PRODUCTS</small></span></a><span>© <span id="year">2026</span> ATHEER · جميع الحقوق محفوظة</span></div></footer>
 <script>
 (()=>{const revealItems=document.querySelectorAll(".head,.card,.principle,.cta,.visual");if("IntersectionObserver" in window&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("reveal-ready");revealItems.forEach(item=>item.classList.add("reveal"));const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target)}}),{threshold:.12});revealItems.forEach(item=>observer.observe(item))}const year=document.querySelector("#year");if(year)year.textContent=String(new Date().getFullYear());const toggle=document.querySelector(".menu-toggle");const menu=document.querySelector("#mobile-menu");if(!toggle||!menu)return;toggle.addEventListener("click",()=>{const open=toggle.getAttribute("aria-expanded")!=="true";toggle.setAttribute("aria-expanded",String(open));menu.classList.toggle("open",open)});menu.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{toggle.setAttribute("aria-expanded","false");menu.classList.remove("open")}));document.addEventListener("keydown",event=>{if(event.key==="Escape"){toggle.setAttribute("aria-expanded","false");menu.classList.remove("open")}});document.addEventListener("click",event=>{if(!menu.contains(event.target)&&!toggle.contains(event.target)){toggle.setAttribute("aria-expanded","false");menu.classList.remove("open")}})})();
 </script>
