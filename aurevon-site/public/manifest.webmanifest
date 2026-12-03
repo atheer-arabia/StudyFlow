@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "أثير | ATHEER",
+  "short_name": "أثير",
+  "description": "التقنية بذكاء، والحياة ببساطة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "categories": ["productivity", "education", "utilities"],
+  "icons": [
+    {"src": "/icons/atheer-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any maskable"},
+    {"src": "/icons/atheer-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}
