@@ -1845,6 +1845,41 @@ main{display:flex;flex-direction:column}
 #newsroom{order:8}#faq{order:9}#contact{order:10}.aurevon-closing-cta{order:11}
 #playground{order:12}#project-estimator{order:13}#developers{order:14}#live-metrics{order:15}
 </style>
+<style id="atheer-phase-one-mobile">
+/* Phase one: clearer product hierarchy and improved mobile ergonomics. */
+.product-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.product-actions .btn{min-width:150px}
+.aurevon-product-footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.aurevon-product-footer .btn{min-height:46px}
+.aurevon-product-card{min-width:0}
+.aurevon-product-card p{max-width:62ch}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 32px)}
+ .nav{height:68px;gap:8px}
+ .nav-actions{gap:6px}
+ .nav-actions .aurevon-tool-toggle{display:none}
+ .nav-actions .lang,.nav-actions .menu-toggle{min-height:40px;padding:7px 10px}
+ .hero{padding:52px 0 56px}
+ .hero-grid{gap:14px}
+ .visual{min-height:290px}
+ .section,.premium-section{padding-block:58px}
+ .aurevon-products-grid{grid-template-columns:1fr!important;gap:14px}
+ .aurevon-product-card{padding:22px!important}
+ .aurevon-product-footer{align-items:stretch;flex-direction:column}
+ .aurevon-product-footer .btn{width:100%}
+ .product-main{padding:25px}
+ .product-actions{flex-direction:column}
+ .product-actions .btn{width:100%}
+ .product-name{font-size:clamp(38px,12vw,52px)}
+}
+@media(max-width:380px){
+ .wrap{width:calc(100% - 26px)}
+ .word{font-size:14px}
+ .hero h1{font-size:clamp(36px,10.5vw,46px)}
+ .aurevon-product-card{padding:18px!important}
+}
+@media(prefers-reduced-motion:reduce){.aurevon-product-card,.product-actions .btn{transition:none!important}}
+</style>
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
@@ -1938,7 +1973,7 @@ main{display:flex;flex-direction:column}
 <section class="section" id="product"><div class="wrap">
 <div class="section-head"><div class="kicker" data-i18n="product_kicker">FLAGSHIP PRODUCT</div><h2 data-i18n="product_title">من الفكرة إلى منتج يستخدمه الناس.</h2><p data-i18n="product_desc">MASAR أحد تطبيقات أثير، ويركّز على تنظيم الدراسة والتركيز والتعلّم.</p></div>
 <div class="product">
-<article class="product-main"><div class="product-top"><div class="v-mark">V</div><span class="kicker">ATHEER PRODUCT · 01</span></div><h3 class="product-name">MASAR</h3><p data-i18n="product_body">منصة تعليمية ذكية تجمع تنظيم الدراسة، أدوات التركيز والمراجعة، الاختبارات، ومساعدات تعليمية في تجربة واحدة تساعد الطالب على إدارة رحلته التعليمية.</p><a class="btn primary" href="https://aurevonteam-26ku21huq-mhm23.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="product_button">زيارة منصة MASAR ↗</a><p class="product-note" data-i18n="product_note">منصة رقمية متاحة عبر الويب، وتجري مواصلة تطويرها وتحسينها.</p></article>
+<article class="product-main"><div class="product-top"><div class="v-mark">M</div><span class="kicker">ATHEER PRODUCT · 01</span></div><h3 class="product-name">MASAR</h3><p data-i18n="product_body">منصة تعليمية ذكية تجمع تنظيم الدراسة، أدوات التركيز والمراجعة، الاختبارات، ومساعدات تعليمية في تجربة واحدة تساعد الطالب على إدارة رحلته التعليمية.</p><div class="actions product-actions"><a class="btn primary" href="https://studyflow-preview-production.up.railway.app/" target="_blank" rel="noopener noreferrer" data-i18n="product_button">افتح منصة مسار ↗</a><a class="btn secondary" href="masar.html"><span class="lang-ar">تعرف على مسار</span><span class="lang-en">Discover MASAR</span> ↗</a></div><p class="product-note" data-i18n="product_note">الميزات المتاحة تختلف بحسب الإصدار المنشور، ويجري تطوير المنصة وتحسينها باستمرار.</p></article>
 <aside class="product-side product-showcase">
 <div class="showcase-heading"><div><div class="kicker" data-i18n="product_side_kicker">MASAR · STUDY PLATFORM</div><h3 data-i18n="product_side_title">كل خطوة دراسية في مكانها.</h3></div><span class="showcase-live"><i></i><span data-i18n="showcase_label">تصوّر للواجهة</span></span></div>
 <div class="study-preview" aria-label="Illustrative MASAR study dashboard">
@@ -1966,31 +2001,31 @@ main{display:flex;flex-direction:column}
    <article class="aurevon-product-card aurevon-product-featured">
     <div class="aurevon-product-top">
      <span class="aurevon-product-badge">ATHEER FLAGSHIP</span>
-     <span class="aurevon-product-status"><i></i><span class="lang-ar">متاح للويب والموبايل</span><span class="lang-en">Available on web &amp; mobile</span></span>
+     <span class="aurevon-product-status"><i></i><span class="lang-ar">متاح عبر الويب</span><span class="lang-en">Available on the web</span></span>
     </div>
     <div class="aurevon-product-identity">
-     <span class="aurevon-product-symbol" aria-hidden="true">V</span>
+     <span class="aurevon-product-symbol" aria-hidden="true">M</span>
      <div><span class="aurevon-product-category"><span class="lang-ar">التقنيات التعليمية والذكاء الاصطناعي</span><span class="lang-en">Educational technology &amp; AI</span></span><h3>MASAR</h3></div>
     </div>
     <p><span class="lang-ar">منصة تعليمية ذكية موجّهة للطلاب، تجمع تنظيم الدراسة وأدوات التركيز ومراجعة الاختبارات، مع تجارب صوتية ومساعد تعليمي ضمن بيئة واحدة.</span><span class="lang-en">An intelligent learning platform for students, bringing together study planning, focus tools and test revision, with voice experiences and an educational assistant in one environment.</span></p>
     <div class="aurevon-product-footer">
-     <a class="btn primary" href="https://aurevonteam-26ku21huq-mhm23.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="lang-ar">استكشف MASAR</span><span class="lang-en">Explore MASAR</span><span aria-hidden="true">↗</span></a>
+     <a class="btn primary" href="https://studyflow-preview-production.up.railway.app/" target="_blank" rel="noopener noreferrer"><span class="lang-ar">استكشف MASAR</span><span class="lang-en">Explore MASAR</span><span aria-hidden="true">↗</span></a>
      <span class="aurevon-product-footnote"><span class="lang-ar">أحد تطبيقات أثير المساعدة</span><span class="lang-en">An ATHEER everyday-help app</span></span>
     </div>
    </article>
    <article class="aurevon-product-card aurevon-product-api">
     <div class="aurevon-product-top">
-     <span class="aurevon-product-badge">CORE AI SERVICE</span>
+     <span class="aurevon-product-badge">NEXT PRODUCT</span>
      <span class="aurevon-product-status is-planned"><i></i><span class="lang-ar">قيد التطوير</span><span class="lang-en">In development</span></span>
     </div>
     <div class="aurevon-product-identity">
-     <span class="aurevon-product-symbol api-symbol" aria-hidden="true">&lt;/&gt;</span>
-     <div><span class="aurevon-product-category"><span class="lang-ar">محرك المعالجة الذكي</span><span class="lang-en">Intelligent processing engine</span></span><h3>AVORA <span>CORE API</span></h3></div>
+     <span class="aurevon-product-symbol api-symbol" aria-hidden="true">M</span>
+     <div><span class="aurevon-product-category"><span class="lang-ar">التقييم الذاتي والتجربة الجماعية</span><span class="lang-en">Self-assessment &amp; group experience</span></span><h3>MIR’AH</h3></div>
     </div>
-    <p><span class="lang-ar">تصوّر تقني لخدمات المعالجة الصوتية والتفاعل الذكي والتعلّم الحواري داخل التطبيقات. لم تُنشر واجهة API عامة مستقلة لهذا المحرك حتى الآن.</span><span class="lang-en">A technical concept for voice processing, intelligent interaction and conversational learning inside applications. No standalone public API for this engine has been released yet.</span></p>
+    <p><span class="lang-ar">تجربة تفاعلية لاستكشاف أنماط التفكير واتخاذ القرار، مع مسارات فردية وأوضاع لعب جماعية. التطبيق قيد التطوير ولم يُطرح كإصدار عام بعد.</span><span class="lang-en">An interactive experience for exploring thinking and decision-making patterns, with solo paths and group play modes. MIR’AH is in development and is not publicly released yet.</span></p>
     <div class="aurevon-product-footer">
-     <a class="btn secondary" href="#developers"><span class="lang-ar">واجهات API المنشورة</span><span class="lang-en">Published API endpoints</span><span aria-hidden="true">↗</span></a>
-     <span class="aurevon-product-footnote"><span class="lang-ar">البوابة تعرض نقاط الاتصال المتاحة فعلياً فقط</span><span class="lang-en">The portal lists only endpoints that are actually available</span></span>
+     <a class="btn secondary" href="#contact"><span class="lang-ar">تابع مستجدات أثير</span><span class="lang-en">Follow ATHEER updates</span><span aria-hidden="true">↗</span></a>
+     <span class="aurevon-product-footnote"><span class="lang-ar">سيُعلن عن الإطلاق عند الجاهزية</span><span class="lang-en">Launch will be announced when ready</span></span>
     </div>
    </article>
   </div>
