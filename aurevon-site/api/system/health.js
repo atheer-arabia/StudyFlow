@@ -7,7 +7,7 @@ module.exports = (req, res) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
   return res.status(200).json({
     status: "healthy",
-    service: "AUREVON TECH",
+    service: "ATHEER",
     timestamp: new Date().toISOString(),
     runtime: "Vercel Serverless Functions"
   });
