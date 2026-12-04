@@ -2,7 +2,7 @@ const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 const root = path.join(__dirname, "public");
-const types = { ".html":"text/html; charset=utf-8", ".svg":"image/svg+xml; charset=utf-8", ".txt":"text/plain; charset=utf-8", ".js":"text/javascript; charset=utf-8", ".css":"text/css; charset=utf-8", ".webmanifest":"application/manifest+json; charset=utf-8" };
+const types = { ".html":"text/html; charset=utf-8", ".svg":"image/svg+xml; charset=utf-8", ".txt":"text/plain; charset=utf-8", ".js":"text/javascript; charset=utf-8", ".css":"text/css; charset=utf-8", ".webmanifest":"application/manifest+json; charset=utf-8", ".xml":"application/xml; charset=utf-8" };
 const port = Number(process.env.PORT) || 3000;
 const apiHandlers = { "/api/og-image": require("./api/og-image"), "/api/share": require("./api/share"), "/api/system/health": (req, res) => { if (req.method !== "GET") { res.setHeader("Allow", "GET"); res.setHeader("Content-Type", "application/json; charset=utf-8"); return res.status(405).send(JSON.stringify({ error: "method_not_allowed", allowed: ["GET"] })); } res.setHeader("Content-Type", "application/json; charset=utf-8"); res.setHeader("Cache-Control", "no-store"); res.setHeader("X-Content-Type-Options", "nosniff"); return res.status(200).send(JSON.stringify({ status: "healthy", service: "ATHEER", timestamp: new Date().toISOString(), uptime_seconds: Math.floor(process.uptime()), runtime: process.version })); } };
 const escapeXml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;", "'":"&apos;" }[char]));
@@ -38,9 +38,18 @@ function renderHtml(data, req, parsedUrl) {
   return html;
 }
 const server = http.createServer((req,res) => {
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   let parsedUrl;
-  try { parsedUrl = new URL(req.url, "http://localhost"); } catch { res.writeHead(400); return res.end("Bad request"); }
-  const pathname = decodeURIComponent(parsedUrl.pathname);
+  let pathname;
+  try {
+    parsedUrl = new URL(req.url, "http://localhost");
+    pathname = decodeURIComponent(parsedUrl.pathname);
+  } catch {
+    // A malformed percent-encoding used to throw here and crash the whole process.
+    res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
+    return res.end("Bad request");
+  }
   if (apiHandlers[pathname]) {
     const query = Object.fromEntries(parsedUrl.searchParams.entries());
     const apiRes = {
