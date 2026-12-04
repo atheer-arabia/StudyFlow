@@ -28,6 +28,8 @@
     var nodes = [];
     g.ids.forEach(function (id) { var el = document.getElementById(id); if (el) nodes.push(el); });
     (g.extra || []).forEach(function (sel) { var el = document.querySelector(sel); if (el) nodes.push(el); });
+    // Sections the page already hides (display:none) are not screens, so they stay hidden and get no screen.
+    nodes = nodes.filter(function (el) { return getComputedStyle(el).display !== "none"; });
     byName[g.name] = nodes;
     nodes.forEach(function (el) { el.setAttribute("data-screen", g.name); });
   });
@@ -68,7 +70,7 @@
   function nameFromHash() {
     var h = (location.hash || "").replace(/^#/, "");
     if (h === "" || h === "main") return "home";
-    if (byName[h]) return h;
+    if (byName[h] && byName[h].length) return h;
     var owner = document.getElementById(h);
     if (owner) { var s = owner.getAttribute("data-screen"); if (s) return s; }
     return null;
@@ -86,7 +88,7 @@
     progress.firstChild.style.width = ((idx + 1) / live.length * 100) + "%";
   }
   function show(name, opts) {
-    if (!byName[name]) name = "home";
+    if (!byName[name] || !byName[name].length) name = "home";
     current = name;
     order.forEach(function (n) {
       byName[n].forEach(function (el) { el.classList.toggle("is-active", n === name); });
@@ -121,7 +123,7 @@
     var a = e.target.closest && e.target.closest("a[href^='#']");
     if (!a) return;
     var target = a.getAttribute("href").slice(1);
-    var name = byName[target] ? target : (document.getElementById(target) && document.getElementById(target).getAttribute("data-screen"));
+    var name = (byName[target] && byName[target].length) ? target : (document.getElementById(target) && document.getElementById(target).getAttribute("data-screen"));
     if (!name) return;
     e.preventDefault();
     show(name);
