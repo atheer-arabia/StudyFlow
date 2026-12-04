@@ -1980,6 +1980,14 @@ header{background:rgba(6,6,6,.74)!important;-webkit-backdrop-filter:blur(18px);b
 footer .brand img,footer .mark{width:56px;height:56px}
 @media(max-width:760px){.hero-copy h1,h1.shine{font-size:clamp(46px,13vw,68px)!important}.section-head h2{font-size:clamp(38px,11vw,56px)!important}.hero{min-height:auto}.orbit{transform:scale(1)}.aurevon-product-card{min-height:0}}
 </style>
+<style id="atheer-screens-css">
+/* Screen mode: one section visible at a time, with a short fade when it changes. */
+.app-mode [data-screen]:not(.is-active){display:none!important}
+.app-mode [data-screen].is-active{animation:atheerScreenIn .55s cubic-bezier(.2,.7,.2,1) both}
+.app-mode .is-current-screen{color:var(--gold-hi)!important}
+@keyframes atheerScreenIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.app-mode [data-screen].is-active{animation:none}}
+</style>
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
@@ -2488,5 +2496,6 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
 })();
 </script>
 <script src="/atheer-motion.js" defer></script>
+<script src="/atheer-screens.js" defer></script>
 </body>
 </html>
