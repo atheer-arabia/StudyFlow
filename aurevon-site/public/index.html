@@ -1911,6 +1911,18 @@ footer{border-top:1px solid var(--line)!important}
 @media(max-width:760px){section.section,section.premium-section{padding-block:72px!important}.section-head h2{font-size:clamp(32px,9vw,42px)!important}.section-head p{font-size:16px!important}.btn{min-height:48px!important}.nav-cta{min-height:42px!important;padding:0 14px!important;font-size:13px!important}}
 </style>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;700;800&display=swap">
+<style id="atheer-arabic">
+/* Arabic typography: Arabic letters must not be letter-spaced, and need taller line boxes than Latin. */
+html[lang="ar"] body{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif!important;line-height:1.85}
+html[lang="ar"] :where(*):not(.brand):not(.brand *):not(.preview-brand):not(.word):not(.word *):not(.mark){letter-spacing:normal!important}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{line-height:1.3!important;font-weight:700!important;letter-spacing:0!important}
+html[lang="ar"] .section-head h2{line-height:1.25!important;letter-spacing:0!important}
+html[lang="ar"] p,html[lang="ar"] li,html[lang="ar"] .section-head p{text-wrap:pretty}
+html[lang="ar"] .btn{font-weight:600!important}
+</style>
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
