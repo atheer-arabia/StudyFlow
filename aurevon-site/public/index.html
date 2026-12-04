@@ -2006,6 +2006,42 @@ footer .brand img,footer .mark{width:56px;height:56px}
 .app-mode [data-screen] h1[tabindex="-1"]:focus,.app-mode [data-screen] h2[tabindex="-1"]:focus{outline:none}
 @media(max-width:980px){.app-mode .screen-counter{display:none}.app-mode .screen-progress{bottom:auto;top:0}}
 </style>
+<style id="atheer-editorial">
+/* Editorial direction: warm ivory paper, ink text, gold used as accent only. Scoped to screen mode. */
+html.app-mode{--ed-paper:#f6f1e6;--ed-card:#fffdf7;--ed-ink:#17130e;--ed-body:#4f473a;--ed-line:#dccfb0;--ed-gold:#8a6a2a}
+html.app-mode body{background:var(--ed-paper)!important;color:var(--ed-ink)!important}
+html.app-mode header{background:rgba(246,241,230,.92)!important;border-bottom:1px solid var(--ed-line)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html.app-mode header .brand,html.app-mode header .brand *,html.app-mode header a,html.app-mode header button{color:var(--ed-ink)!important}
+html.app-mode header .btn.primary,html.app-mode header .nav-cta{color:#17130e!important}
+html.app-mode .hero::before,html.app-mode .hero::after{opacity:.18!important}
+html.app-mode h1,html.app-mode h2,html.app-mode h3{color:var(--ed-ink)!important}
+html.app-mode h1 .shine,html.app-mode h1.shine{background:linear-gradient(110deg,#7a5a1f,#c9a45c 45%,#7a5a1f)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+html.app-mode p,html.app-mode li{color:var(--ed-body)}
+html.app-mode .kicker,html.app-mode .section-head .kicker{color:var(--ed-gold)!important}
+html.app-mode .section-head::before{background:linear-gradient(90deg,var(--ed-gold),transparent)!important}
+html.app-mode .panel,html.app-mode .capability,html.app-mode .principle,html.app-mode .step,html.app-mode .aurevon-product-card,html.app-mode .product-main,html.app-mode .final-cta,html.app-mode .inquiry-shell{background:var(--ed-card)!important;border-color:var(--ed-line)!important;box-shadow:0 22px 60px -38px rgba(70,50,15,.35)!important;color:var(--ed-ink)!important}
+html.app-mode .panel p,html.app-mode .capability p,html.app-mode .step p,html.app-mode .aurevon-product-card p,html.app-mode .product-main p{color:var(--ed-body)!important}
+html.app-mode footer{background:#efe6d2!important;color:var(--ed-body)!important;border-top:1px solid var(--ed-line)!important}
+html.app-mode footer a,html.app-mode footer h3,html.app-mode footer strong{color:var(--ed-ink)!important}
+html.app-mode .screen-rail button::before{background:#17130e38}
+html.app-mode .screen-rail button:hover::before,html.app-mode .screen-rail button:focus-visible::before{background:var(--ed-gold)}
+html.app-mode .screen-rail button[aria-current="true"]::before{background:linear-gradient(135deg,#c9a45c,#8a6a2a)}
+html.app-mode .screen-rail button span{background:var(--ed-card);color:var(--ed-ink);border-color:var(--ed-line)}
+html.app-mode .screen-counter{background:rgba(255,253,247,.92);color:var(--ed-body);border-color:var(--ed-line)}
+html.app-mode .screen-counter b{color:var(--ed-gold)}
+html.app-mode .screen-counter em{color:var(--ed-ink);border-color:var(--ed-line)}
+html.app-mode .screen-progress{background:#17130e14}
+html.app-mode .screen-progress span{background:linear-gradient(90deg,#8a6a2a,#c9a45c)}
+html.app-mode .lang,html.app-mode .menu-toggle{background:var(--ed-card)!important;color:var(--ed-ink)!important;border-color:var(--ed-line)!important;box-shadow:0 1px 0 #17130e14!important}
+html.app-mode .hero{background:var(--ed-paper)!important}
+html.app-mode .hero h1,html.app-mode .hero .hero-copy h1{color:var(--ed-ink)!important}
+html.app-mode .hero .hero-copy p,html.app-mode .hero .hero-copy .lead{color:var(--ed-body)!important;opacity:1!important}
+html.app-mode .product-side{background:#0d0b08!important;color:#f3efe6!important;border-color:#2a2418!important}
+html.app-mode .product-side h1,html.app-mode .product-side h2,html.app-mode .product-side h3,html.app-mode .product-side strong{color:#f3efe6!important}
+html.app-mode .product-side p,html.app-mode .product-side span{color:#c9bfa9}
+html.app-mode .product-side .kicker{color:#e8cd8a!important}
+@media(max-width:760px){html.app-mode .hero-grid{display:flex!important;flex-direction:column!important}html.app-mode .hero-grid>.hero-copy{order:-1}}
+</style>
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
