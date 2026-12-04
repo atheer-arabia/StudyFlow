@@ -1988,6 +1988,23 @@ footer .brand img,footer .mark{width:56px;height:56px}
 .app-mode .is-current-screen{color:var(--gold-hi)!important}
 @keyframes atheerScreenIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.app-mode [data-screen].is-active{animation:none}}
+/* Screen chrome: side rail (desktop), counter, progress line. */
+.app-mode .screen-progress{position:fixed;inset-inline:0;bottom:0;height:2px;background:#ffffff12;z-index:80;pointer-events:none}
+.app-mode .screen-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a45c,#e8cd8a);box-shadow:0 0 14px #e8cd8a66;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.app-mode .screen-counter{position:fixed;left:18px;bottom:16px;z-index:80;display:flex;align-items:baseline;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#080808d9;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font:600 12px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--muted,#bdb6a6);direction:ltr}
+.app-mode .screen-counter b{color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.app-mode .screen-counter em{font-style:normal;color:var(--text,#f3efe6);direction:rtl;padding-inline-start:8px;border-inline-start:1px solid var(--line)}
+.app-mode .screen-rail{position:fixed;inset-inline-start:14px;top:50%;transform:translateY(-50%);z-index:80;display:none;flex-direction:column;gap:12px}
+@media(min-width:981px){.app-mode .screen-rail{display:flex}}
+.app-mode .screen-rail button{position:relative;width:22px;height:22px;min-width:0;min-height:0;padding:0;border:0;background:none;box-shadow:none;cursor:pointer;border-radius:50%}
+.app-mode .screen-rail button::after{content:none!important;display:none!important}
+.app-mode .screen-rail button::before{content:"";position:absolute;top:50%;left:50%;width:6px;height:6px;border-radius:50%;background:#ffffff47;transform:translate(-50%,-50%);transition:all .35s cubic-bezier(.2,.7,.2,1)}
+.app-mode .screen-rail button:hover::before,.app-mode .screen-rail button:focus-visible::before{background:#e8cd8a}
+.app-mode .screen-rail button[aria-current="true"]::before{width:10px;height:10px;background:linear-gradient(135deg,#f1d98a,#c9a45c);box-shadow:0 0 14px #e8cd8a80}
+.app-mode .screen-rail button span{position:absolute;inset-inline-start:32px;top:50%;transform:translate(-6px,-50%);white-space:nowrap;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#080808f0;color:var(--gold-hi);font:600 12px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.app-mode .screen-rail button:hover span,.app-mode .screen-rail button:focus-visible span{opacity:1;transform:translate(0,-50%)}
+.app-mode [data-screen] h1[tabindex="-1"]:focus,.app-mode [data-screen] h2[tabindex="-1"]:focus{outline:none}
+@media(max-width:980px){.app-mode .screen-counter{display:none}.app-mode .screen-progress{bottom:auto;top:0}}
 </style>
 </head>
 <body>
