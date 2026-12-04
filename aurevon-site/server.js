@@ -57,7 +57,9 @@ const server = http.createServer((req,res) => {
       status: (code) => { res.statusCode = code; return apiRes; },
       send: (body) => { if (!res.headersSent) res.writeHead(res.statusCode || 200); res.end(body); }
     };
-    return apiHandlers[pathname]({ ...req, query }, apiRes);
+    // Spreading req drops its prototype getters (headers, etc.) and made /api/share crash the process.
+    req.query = query;
+    try { return apiHandlers[pathname](req, apiRes); } catch (error) { console.error("[ATHEER] API error:", pathname, error); if (!res.headersSent) { res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" }); } return res.end("Internal error"); }
   }
   if (pathname === "/og-image.svg") {
     const title = cleanText(parsedUrl.searchParams.get("title"), "ATHEER", 90);
