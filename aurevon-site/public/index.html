@@ -1988,6 +1988,273 @@ footer .brand img,footer .mark{width:56px;height:56px}
 .app-mode .is-current-screen{color:var(--gold-hi)!important}
 @keyframes atheerScreenIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.app-mode [data-screen].is-active{animation:none}}
+
+/* ATHEER visual refinement — obsidian black and restrained royal gold */
+html:not(.app-mode){
+  color-scheme:dark;
+  --bg:#080808;
+  --surface:#11100d;
+  --surface2:#19160f;
+  --line:#d4af3733;
+  --text:#f5f1e7;
+  --muted:#b6ad98;
+  --silver:#e2c36b;
+  --silver2:#9c792e;
+  --atheer-gold:#d4af37;
+  --atheer-gold-light:#f0d98a;
+  --atheer-gold-deep:#8f6b1f;
+}
+html:not(.app-mode) body{
+  background:
+    radial-gradient(ellipse at 82% -8%,#b88d2a18,transparent 34%),
+    radial-gradient(ellipse at 7% 38%,#8c681412,transparent 32%),
+    radial-gradient(ellipse at 52% 100%,#b18a2410,transparent 38%),
+    linear-gradient(145deg,#080808,#0c0b09 58%,#080808);
+}
+html:not(.app-mode) ::selection{background:#d4af37;color:#090806}
+html:not(.app-mode) button:focus-visible,
+html:not(.app-mode) a:focus-visible,
+html:not(.app-mode) summary:focus-visible{
+  outline:2px solid var(--atheer-gold-light);
+  outline-offset:4px;
+}
+html:not(.app-mode) header{
+  background:#090806ed;
+  border-bottom-color:#d4af3740;
+  box-shadow:0 9px 34px #0009;
+}
+html:not(.app-mode) header.scrolled{background:#080705f7;border-color:#d4af3760}
+html:not(.app-mode) .word small{color:#c0a65e}
+html:not(.app-mode) .links{color:#d1c7ae}
+html:not(.app-mode) .links a:hover,
+html:not(.app-mode) .links a[aria-current="location"],
+html:not(.app-mode) .mobile-links a[aria-current="location"]{color:#f2d783}
+html:not(.app-mode) .links a:after{background:linear-gradient(90deg,transparent,#d4af37,transparent)}
+html:not(.app-mode) .lang,
+html:not(.app-mode) .menu-toggle{
+  border-color:#d4af3752;
+  background:linear-gradient(145deg,#17140d,#0d0c09);
+  color:#ead9a5;
+}
+html:not(.app-mode) .mobile-links{
+  border-color:#d4af3752;
+  background:#100e0a;
+}
+html:not(.app-mode) .mobile-links a{color:#d8cfb8}
+html:not(.app-mode) .mobile-links a:hover,
+html:not(.app-mode) .mobile-links a[aria-current="location"]{background:#d4af3715}
+html:not(.app-mode) .btn{
+  min-height:50px;
+  border-radius:13px;
+  font-weight:850;
+  transition:transform .22s ease,box-shadow .22s ease,background .22s ease,border-color .22s ease;
+}
+html:not(.app-mode) .btn.primary{
+  color:#171207;
+  border-color:#f0d98a99;
+  background:linear-gradient(118deg,#f2dc98 0%,#d4af37 48%,#a77b20 100%);
+  box-shadow:0 9px 28px #d4af372b,inset 0 1px #fff8;
+}
+html:not(.app-mode) .btn.primary:hover{
+  box-shadow:0 13px 36px #d4af3740,inset 0 1px #fff9;
+  transform:translateY(-2px);
+}
+html:not(.app-mode) .btn.secondary{
+  border-color:#d4af376b;
+  background:linear-gradient(145deg,#d4af3710,#ffffff04);
+  color:#f0e5c5;
+}
+html:not(.app-mode) .btn.secondary:hover{
+  border-color:#e5c75e;
+  background:#d4af371b;
+}
+html:not(.app-mode) .eyebrow,
+html:not(.app-mode) .kicker{color:#d7bd72}
+html:not(.app-mode) .eyebrow:before{background:#d4af37}
+html:not(.app-mode) .shine{
+  background:linear-gradient(102deg,#fff3c5 0%,#f0d98a 34%,#d4af37 66%,#a77b20 100%);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+}
+html:not(.app-mode) .hero:after{background:linear-gradient(90deg,transparent,#d4af3766,transparent)}
+html:not(.app-mode) .hero:before{
+  background:linear-gradient(112deg,transparent 8%,#d4af370d 48%,transparent 88%);
+}
+html:not(.app-mode) .lead{color:#c8c0ad}
+html:not(.app-mode) .micro{color:#a58c4e}
+html:not(.app-mode) .visual{
+  border-color:#d4af372b;
+  background:
+    radial-gradient(ellipse at 50% 48%,#d4af3718,transparent 56%),
+    linear-gradient(145deg,#d4af3709,#ffffff00 58%);
+}
+html:not(.app-mode) .visual:before{color:#f0d98a0b}
+html:not(.app-mode) .visual:after{color:#d9bd6b88}
+html:not(.app-mode) .orbit{
+  border-color:#d4af3760;
+  background:radial-gradient(circle at 50% 48%,#d4af371b,#211b0e55 48%,#11100c66 74%);
+  box-shadow:inset 0 0 100px #d4af3710,0 24px 75px #000a;
+}
+html:not(.app-mode) .orbit:before,
+html:not(.app-mode) .orbit:after{border-color:#d4af3752}
+html:not(.app-mode) .orbit-ring{border-color:#d4af3760}
+html:not(.app-mode) .core{
+  border-color:#e5c75e99;
+  background:linear-gradient(145deg,#4a3b1b,#17130b 72%);
+  box-shadow:0 0 85px #d4af3725,inset 0 1px #fff4;
+}
+html:not(.app-mode) .core svg path{stroke:#f0d98a}
+html:not(.app-mode) .node{
+  border-color:#d4af376b;
+  background:#151109ed;
+  color:#f2e6c5;
+  box-shadow:0 15px 38px #000b, inset 0 1px #d4af3712;
+}
+html:not(.app-mode) .node span{color:#c0b18b}
+html:not(.app-mode) .hero-scroll-cue{color:#d0b86e}
+html:not(.app-mode) .hero-scroll-cue i{background:linear-gradient(90deg,#d4af37,#75602b)}
+html:not(.app-mode) .hero-scroll-cue i:after{background:#f0d98a}
+html:not(.app-mode) .section:nth-of-type(even){
+  background:linear-gradient(120deg,#d4af3705,#ffffff02,#d4af3705);
+}
+html:not(.app-mode) .section-head h2{color:#f4edda}
+html:not(.app-mode) .section-head p{color:#bcb29b}
+html:not(.app-mode) .panel,
+html:not(.app-mode) .product-side{
+  border-color:#d4af3738;
+  background:linear-gradient(145deg,#1b1811e8,#100f0beF);
+  box-shadow:0 14px 40px #0008,inset 0 1px #d4af3709;
+}
+html:not(.app-mode) .panel:hover,
+html:not(.app-mode) .capability:hover,
+html:not(.app-mode) .step:hover,
+html:not(.app-mode) .principle:hover{
+  border-color:#d4af3780;
+  box-shadow:0 22px 55px #000b,0 0 26px #d4af370b;
+}
+html:not(.app-mode) .index{
+  border-color:#d4af3780;
+  background:#d4af3712;
+  color:#f0d98a;
+}
+html:not(.app-mode) .panel p,
+html:not(.app-mode) .capability p,
+html:not(.app-mode) .product-side p{color:#bdb39d}
+html:not(.app-mode) .capability{
+  border-color:#d4af3738;
+  background:linear-gradient(145deg,#1a170f,#100f0b);
+  box-shadow:0 12px 35px #0008;
+}
+html:not(.app-mode) .cap-icon{
+  border-color:#d4af376b;
+  background:linear-gradient(145deg,#51401b,#211a0c);
+  box-shadow:0 8px 22px #0008;
+}
+html:not(.app-mode) .cap-icon svg{stroke:#f0d98a}
+html:not(.app-mode) .product-main{
+  border-color:#d4af3778;
+  background:
+    radial-gradient(ellipse at 90% 8%,#d4af3725 0,transparent 38%),
+    radial-gradient(ellipse at 12% 88%,#a77b201b 0,transparent 42%),
+    linear-gradient(130deg,#292215,#11100b 58%,#211a0d);
+  box-shadow:0 25px 75px #000b;
+}
+html:not(.app-mode) .product-main:after{color:#f0d98a0b}
+html:not(.app-mode) .v-mark{
+  background:linear-gradient(145deg,#f4e4ae,#d4af37 56%,#87621a);
+  color:#171207;
+  box-shadow:0 10px 30px #0009,inset 0 1px #fff9;
+}
+html:not(.app-mode) .product-main p{color:#d0c6ad}
+html:not(.app-mode) .product-note{color:#b6a77f!important}
+html:not(.app-mode) .product-showcase{
+  border-color:#d4af3752;
+  background:radial-gradient(ellipse at 85% 0%,#c7a45a1b,transparent 42%),linear-gradient(145deg,#211b0f,#100f0b);
+}
+html:not(.app-mode) .showcase-live{border-color:#d4af3752;color:#d7c38c}
+html:not(.app-mode) .showcase-live i,
+html:not(.app-mode) .preview-dot{background:#d4af37;box-shadow:0 0 10px #d4af3788}
+html:not(.app-mode) .study-preview{
+  border-color:#d4af3748;
+  background:linear-gradient(145deg,#292113,#11100b 75%);
+}
+html:not(.app-mode) .preview-brand,
+html:not(.app-mode) .preview-stats b{color:#f4e8c5}
+html:not(.app-mode) .preview-avatar{
+  background:#d4af3720;
+  border-color:#d4af3760;
+  color:#f0d98a;
+}
+html:not(.app-mode) .preview-stats>div{border-color:#d4af3733;background:#d4af3708}
+html:not(.app-mode) .preview-stats em{color:#e0c36e}
+html:not(.app-mode) .preview-track i{background:linear-gradient(90deg,#8f6b1f,#f0d98a,#d4af37)}
+html:not(.app-mode) .step,
+html:not(.app-mode) .principle,
+html:not(.app-mode) details{
+  border-color:#d4af3738;
+  background:linear-gradient(145deg,#19160f,#100f0b);
+  box-shadow:0 10px 28px #0007;
+}
+html:not(.app-mode) .step .num{color:#d0b86e}
+html:not(.app-mode) .step p,
+html:not(.app-mode) .principle span,
+html:not(.app-mode) details p{color:#b8ae96}
+html:not(.app-mode) summary:after{color:#e0c36e}
+html:not(.app-mode) .final-cta{
+  border-color:#d4af3778;
+  background:
+    radial-gradient(ellipse at 95% 0%,#d4af3724 0,transparent 36%),
+    radial-gradient(ellipse at 10% 100%,#8f6b1f20 0,transparent 38%),
+    linear-gradient(115deg,#282113,#12100b 60%,#211a0d);
+  box-shadow:0 25px 70px #000b,inset 0 1px #d4af3710;
+}
+html:not(.app-mode) .final-cta p{color:#c9bea3}
+html:not(.app-mode) .signature-inner{
+  border-color:#d4af3740;
+  background:linear-gradient(110deg,#d4af3710,#ffffff02);
+}
+html:not(.app-mode) .signature-item+.signature-item{border-color:#d4af3733}
+html:not(.app-mode) .signature-number{color:#c4a75b}
+html:not(.app-mode) .signature-item strong{color:#ead9a5}
+html:not(.app-mode) .signature-item small{color:#b4a47d}
+html:not(.app-mode) .reading-progress{background:#d4af3710}
+html:not(.app-mode) .reading-progress span{
+  background:linear-gradient(90deg,#8f6b1f,#f0d98a,#d4af37);
+  box-shadow:0 0 12px #d4af3766;
+}
+html:not(.app-mode) .back-top{
+  border-color:#d4af3770;
+  background:#171309ed;
+  color:#f0d98a;
+  box-shadow:0 10px 30px #0009,0 0 18px #d4af3710;
+}
+html:not(.app-mode) footer{border-color:#d4af3738;color:#a99b78}
+html:not(.app-mode) .menu-toggle[aria-expanded="true"]{
+  border-color:#e2c36b;
+  background:#d4af371c;
+  color:#f3dfa0;
+}
+@media(max-width:760px){
+  html:not(.app-mode) .nav{height:72px}
+  html:not(.app-mode) .mobile-links a{min-height:44px;display:flex;align-items:center}
+  html:not(.app-mode) .hero{padding-top:56px;padding-bottom:78px}
+  html:not(.app-mode) .visual{min-height:300px}
+  html:not(.app-mode) .section{padding-block:62px}
+  html:not(.app-mode) .btn{min-height:48px}
+  html:not(.app-mode) .back-top{bottom:calc(16px + env(safe-area-inset-bottom))}
+}
+@media(max-width:390px){
+  html:not(.app-mode) .wrap{width:calc(100% - 26px)}
+  html:not(.app-mode) .hero-copy h1{font-size:clamp(39px,10.8vw,52px)}
+  html:not(.app-mode) .node{padding:7px 9px}
+  html:not(.app-mode) .product-main{padding:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  html:not(.app-mode) .btn,
+  html:not(.app-mode) .links a:after{transition:none!important}
+}
+
 </style>
 </head>
 <body>
