@@ -2378,13 +2378,8 @@ html:not(.app-mode) .menu-toggle[aria-expanded="true"]{
 </main>
 
 
-<div class="offline-notice" id="offline-notice" role="status" aria-live="polite"><span class="lang-ar">أنت غير متصل بالإنترنت. بعض الخدمات قد لا تكون متاحة.</span><span class="lang-en">You are offline. Some services may be unavailable.</span></div>
-<nav class="mobile-dock" aria-label="Quick navigation">
- <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span class="lang-ar">الرئيسية</span><span class="lang-en">Home</span></a>
- <a href="#ecosystem"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span class="lang-ar">منتجاتنا</span><span class="lang-en">Products</span></a>
- <a href="#capabilities"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg><span class="lang-ar">خدماتنا</span><span class="lang-en">Services</span></a>
- <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H8l-4 4zM8 9h8m-8 4h5"/></svg><span class="lang-ar">تواصل</span><span class="lang-en">Contact</span></a>
-</nav>
+
+
 <footer><div class="wrap foot"><a class="brand" href="#home"><img class="mark" src="/brand/atheer-emblem.png" alt="" width="48" height="48" decoding="async"><span class="word">أثير<small>ATHEER</small></span></a><span><a href="https://wa.me/963959990122" target="_blank" rel="noopener noreferrer" dir="ltr">WhatsApp · +963 959 990 122</a> · <span data-i18n="copyright">© 2026 ATHEER · جميع الحقوق محفوظة</span></span></div></footer>
 <aside class="analytics-consent" id="analytics-consent" role="dialog" aria-modal="false" aria-labelledby="consent-title" hidden><div class="consent-copy"><strong id="consent-title" data-i18n="consent_title">إعدادات الخصوصية</strong><p data-i18n="consent_desc">نستخدم تحليلات الزيارة لفهم أداء الموقع وتحسينه. لن يتم تفعيل تحليلات HubSpot إلا بعد موافقتك.</p></div><div class="consent-actions"><button type="button" id="consent-reject" data-i18n="consent_reject">رفض التحليلات</button><button type="button" class="consent-accept" id="consent-accept" data-i18n="consent_accept">السماح بالتحليلات</button></div></aside>
 <script>
@@ -2527,32 +2522,21 @@ document.addEventListener("click",event=>{
 window.addEventListener("resize",()=>{
  if(window.innerWidth>760)closeMenu();
 },{passive:true});
-const progressBar=document.getElementById("reading-progress-bar");
-const backTop=document.getElementById("back-to-top");
 const siteHeader=document.querySelector("header");
-const navLinks=[...document.querySelectorAll('.links a[href^="#"],.mobile-links a[href^="#"],.mobile-dock a[href^="#"]')];
+const navLinks=[...document.querySelectorAll('.links a[href^="#"],.mobile-links a[href^="#"]')];
 const observedSections=[...new Set(navLinks.map(link=>document.querySelector(link.getAttribute("href"))).filter(Boolean))];
-const sectionObserver=("IntersectionObserver" in window)?new IntersectionObserver(entries=>{
- entries.forEach(entry=>{
-  if(entry.isIntersecting){
-   navLinks.forEach(link=>{
+if("IntersectionObserver" in window){
+ const sectionObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting)navLinks.forEach(link=>{
     if(link.getAttribute("href")==="#"+entry.target.id)link.setAttribute("aria-current","location");
     else link.removeAttribute("aria-current");
    });
-  }
- });
-},{rootMargin:"-28% 0px -58% 0px",threshold:0}):null;
-if(sectionObserver)observedSections.forEach(section=>sectionObserver.observe(section));
-const updateScrollUI=()=>{
- const scrollable=document.documentElement.scrollHeight-window.innerHeight;
- const progress=scrollable>0?(window.scrollY/scrollable)*100:0;
- progressBar.style.width=progress+"%";
- backTop.classList.toggle("visible",window.scrollY>520);
- siteHeader.classList.toggle("scrolled",window.scrollY>18);
-};
-window.addEventListener("scroll",updateScrollUI,{passive:true});
-updateScrollUI();
-backTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+  });
+ },{rootMargin:"-28% 0px -58% 0px",threshold:0});
+ observedSections.forEach(section=>sectionObserver.observe(section));
+}
+window.addEventListener("scroll",()=>siteHeader.classList.toggle("scrolled",window.scrollY>18),{passive:true});
 const revealItems=document.querySelectorAll(".section-head,.panel,.capability,.product-main,.product-side,.step,.principle,details,.final-cta,.visual");
 if("IntersectionObserver" in window&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
  document.documentElement.classList.add("reveal-ready");
@@ -2562,11 +2546,6 @@ if("IntersectionObserver" in window&&!window.matchMedia("(prefers-reduced-motion
  }),{threshold:.12});
  revealItems.forEach(item=>observer.observe(item));
 }
-
-/* Load non-critical interactions after the initial page becomes idle. */
-const loadAurevonEnhancements=()=>import("/aurevon-enhancements.js").then(module=>module.initAurevonEnhancements()).catch(error=>console.warn("[ATHEER] Optional enhancements unavailable",error));
-if("requestIdleCallback" in window)requestIdleCallback(loadAurevonEnhancements,{timeout:2200});
-else window.addEventListener("load",()=>window.setTimeout(loadAurevonEnhancements,500),{once:true});
 
 })();
 </script>
