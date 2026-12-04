@@ -1880,6 +1880,36 @@ main{display:flex;flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){.aurevon-product-card,.product-actions .btn{transition:none!important}}
 </style>
+<style id="atheer-redesign">
+/* ATHEER design pass: one type scale, one spacing rhythm, one card and button system. */
+:root{--ink:#f5f2ea;--ink-2:#c4c1b9;--ink-3:#8f8c84;--gold:#c9a45c;--gold-hi:#e8cd8a;--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.14);--surface:#0e0e10;--surface-2:#131316;--r-lg:20px;--r-md:14px}
+html[data-theme="light"]{--ink:#141414;--ink-2:#4d4a44;--ink-3:#77736b;--gold:#8a6a2a;--gold-hi:#a8842f;--line:rgba(20,20,20,.09);--line-2:rgba(20,20,20,.16);--surface:#ffffff;--surface-2:#faf8f3}
+body{color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+section.section,section.premium-section{padding-block:clamp(88px,10vw,140px)!important}
+h1,h2,h3{color:var(--ink)!important;letter-spacing:-.035em;font-weight:750;line-height:1.1}
+.section-head{margin-bottom:clamp(40px,5vw,64px)!important}
+.section-head h2{font-size:clamp(36px,4.6vw,60px)!important;line-height:1.08!important;letter-spacing:-.04em!important;max-width:18ch;text-wrap:balance}
+.section-head p{font-size:17px!important;line-height:1.75!important;color:var(--ink-2)!important;max-width:58ch;margin-top:18px!important}
+.eyebrow,.kicker{font-size:12px!important;font-weight:600!important;letter-spacing:.06em!important;color:var(--gold)!important;margin-bottom:14px}
+p{color:var(--ink-2)}
+.panel,.capability,.step,.principle,.product-side,.product-main,details,.aurevon-metric-card,.aurevon-product-card{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:var(--r-lg)!important;box-shadow:none!important;backdrop-filter:none!important;transition:border-color .25s ease}
+.panel:hover,.capability:hover,.step:hover,.principle:hover,.aurevon-product-card:hover{border-color:var(--line-2)!important}
+.panel h3,.capability h3,.product-side h3,.step h3{font-size:19px!important;letter-spacing:-.02em!important;margin-bottom:10px!important}
+.panel p,.capability p,.product-side p,.step p,.principle span,details p{font-size:15px!important;line-height:1.75!important;color:var(--ink-2)!important}
+.capability,.principle,.step{padding:clamp(24px,2.6vw,34px)!important}
+.btn{min-height:50px!important;padding:0 24px!important;border-radius:999px!important;font-size:15px!important;font-weight:650!important;letter-spacing:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;transition:background-color .2s ease,border-color .2s ease,color .2s ease!important}
+.btn.primary{background:linear-gradient(180deg,var(--gold-hi),var(--gold))!important;color:#111!important;border:1px solid transparent!important;box-shadow:none!important}
+.btn.secondary{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line-2)!important;box-shadow:none!important}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.secondary:hover{border-color:var(--ink-3)!important}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.index,.step .num{display:none!important}
+.signature-strip,.premium-section,.section{border-top:1px solid var(--line)}
+footer{border-top:1px solid var(--line)!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:760px){section.section,section.premium-section{padding-block:72px!important}.section-head h2{font-size:clamp(32px,9vw,42px)!important}.section-head p{font-size:16px!important}.btn{min-height:48px!important}.nav-cta{min-height:42px!important;padding:0 14px!important;font-size:13px!important}}
+</style>
+
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
