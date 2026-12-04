@@ -2258,6 +2258,185 @@ html:not(.app-mode) .menu-toggle[aria-expanded="true"]{
 }
 
 </style>
+
+<style id="atheer-visual-refinement">
+/* ATHEER visual refinement — preserve content and structure; strengthen the black-and-gold identity. */
+:root{
+ --atheer-gold:#d6b36b;
+ --atheer-gold-soft:#f0dba9;
+ --atheer-gold-line:#d6b36b45;
+}
+body{
+ background:
+  radial-gradient(ellipse at 84% 8%,#b58a3b0c,transparent 34%),
+  radial-gradient(ellipse at 8% 42%,#d6b36b08,transparent 30%),
+  #090909;
+}
+.header{
+ border-bottom-color:#d6b36b24;
+}
+.brand .word small{color:var(--atheer-gold)}
+.links a:hover,.links a[aria-current=location]{color:var(--atheer-gold-soft)}
+.hero{
+ isolation:isolate;
+ padding-block:clamp(76px,9vw,128px) clamp(66px,8vw,106px);
+ background:
+  radial-gradient(ellipse at 78% 42%,#d6b36b10,transparent 34%),
+  linear-gradient(180deg,#ffffff02,transparent);
+}
+.hero:before{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ inset:0;
+ opacity:.23;
+ pointer-events:none;
+ background-image:linear-gradient(#d6b36b0b 1px,transparent 1px),linear-gradient(90deg,#d6b36b0b 1px,transparent 1px);
+ background-size:62px 62px;
+ mask-image:linear-gradient(90deg,transparent,#000 55%,transparent);
+}
+.hero:after{
+ background:linear-gradient(90deg,transparent,#d6b36b70,transparent);
+}
+.eyebrow,.kicker{color:var(--atheer-gold)}
+.eyebrow:before{background:var(--atheer-gold)}
+.hero-copy h1{max-width:790px;text-shadow:0 12px 44px #000}
+.shine{
+ background:linear-gradient(100deg,#fff4d7 0%,#d6b36b 48%,#fff0c7 82%,#aa8545 100%);
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+}
+.hero-copy .lead{color:#c1bbb0}
+.hero .visual{
+ border-color:#d6b36b30;
+ background:
+  radial-gradient(ellipse at 50% 48%,#d6b36b1b,transparent 58%),
+  linear-gradient(145deg,#d6b36b0c,#ffffff00 62%);
+ box-shadow:inset 0 0 70px #d6b36b08,0 28px 90px #0007;
+}
+.simple-brand-visual img{
+ filter:drop-shadow(0 0 24px #d6b36b30) drop-shadow(0 20px 46px #000b);
+}
+.btn{transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease}
+.btn.primary{
+ color:#17120a;
+ background:linear-gradient(135deg,#f0dba9,#c39a4e);
+ border:1px solid #f1dba6;
+ box-shadow:0 8px 26px #c39a4e22!important;
+}
+.btn.primary:hover{
+ background:linear-gradient(135deg,#f7e7bf,#d4ad65);
+ box-shadow:0 12px 32px #c39a4e35!important;
+ transform:translateY(-2px)!important;
+}
+.btn.secondary{
+ color:#ead8b2;
+ border-color:#d6b36b65;
+ background:#d6b36b0b;
+}
+.btn.secondary:hover{
+ border-color:#d6b36b;
+ background:#d6b36b18;
+ transform:translateY(-2px)!important;
+}
+.section{
+ padding-block:clamp(68px,8vw,100px);
+}
+.section-head h2,.premium-head h2{letter-spacing:-.035em;text-wrap:balance}
+.section-head p{max-width:68ch}
+.about-summary{
+ position:relative;
+ max-width:900px;
+ padding:22px 25px;
+ border:1px solid #d6b36b35;
+ border-inline-start:3px solid var(--atheer-gold);
+ border-radius:4px 16px 16px 4px;
+ background:linear-gradient(110deg,#d6b36b0d,#ffffff03 68%);
+ color:#ded6c7;
+ box-shadow:0 16px 42px #0003;
+}
+.premium-section{
+ border-top:1px solid #d6b36b22;
+ border-bottom:1px solid #d6b36b18;
+ background:
+  radial-gradient(ellipse at 12% 12%,#d6b36b0b,transparent 35%),
+  linear-gradient(180deg,#ffffff02,#d6b36b05,#ffffff01);
+}
+.premium-head h2{color:#f5efe3}
+.premium-head p{line-height:1.9;color:#bdb5a7}
+.aurevon-products-grid{gap:20px}
+.aurevon-product-card{
+ border-color:#d6b36b36;
+ border-radius:22px;
+ background:linear-gradient(145deg,#1a1711,#101010 72%);
+ box-shadow:0 20px 54px #0008,inset 0 1px #ffffff0a;
+}
+.aurevon-product-featured{
+ border-color:#d6b36b82;
+ background:
+  radial-gradient(ellipse at 92% 0%,#d6b36b20,transparent 48%),
+  linear-gradient(145deg,#211c13,#101010 76%);
+}
+.aurevon-product-featured:after{color:#d6b36b0a}
+.aurevon-product-card:hover{
+ transform:translateY(-4px);
+ border-color:#d6b36b9c;
+ box-shadow:0 26px 62px #000a,0 0 0 1px #d6b36b12;
+}
+.aurevon-product-status{color:#e9dfc9}
+.aurevon-product-status i{background:#d6b36b;box-shadow:0 0 12px #d6b36b75}
+.aurevon-product-status.is-planned i{background:#b8a98c;box-shadow:0 0 10px #b8a98c55}
+.aurevon-product-category{color:#c9aa70}
+.aurevon-product-identity h3{color:#f4e6c8;letter-spacing:.08em}
+.aurevon-product-symbol{
+ color:#e9d5a8;
+ border-color:#d6b36b60;
+ background:linear-gradient(145deg,#d6b36b1d,#ffffff05);
+ box-shadow:inset 0 1px #ffffff14;
+}
+.aurevon-product-symbol.api-symbol{color:#e4d4b4}
+.aurevon-product-card p{color:#c4bdae;line-height:2}
+.aurevon-product-footer{border-top:1px solid #d6b36b24;padding-top:18px}
+.phone-showcase{
+ border-color:#d6b36b85!important;
+ background:
+  radial-gradient(ellipse at 10% 0%,#d6b36b25,transparent 45%),
+  linear-gradient(120deg,#211a0e,#111 62%,#17130d)!important;
+ box-shadow:0 24px 70px #0007,inset 0 1px #ffffff12!important;
+}
+.phone-showcase:after{border-color:#d6b36b2c}
+.phone-eyebrow{color:#e5cb91}
+.phone-eyebrow:before{background:#d6b36b;box-shadow:0 0 14px #d6b36b}
+.phone-number{color:#f5e8c9!important}
+.phone-note{color:#c2b8a5!important}
+footer{border-top:1px solid #d6b36b25}
+footer .brand .word{color:#f3e8d1}
+footer a:not(.brand){color:#d6b36b}
+::selection{background:#d6b36b55;color:#fff}
+@media(max-width:760px){
+ .hero{padding-block:58px 46px}
+ .hero:before{background-size:42px 42px;opacity:.15}
+ .hero-grid{gap:16px}
+ .hero-copy h1{font-size:clamp(42px,11vw,62px);line-height:1.13}
+ .hero-copy .lead{font-size:14px;line-height:1.95}
+ .simple-brand-visual{min-height:205px}
+ .simple-brand-visual img{width:138px}
+ .section{padding-block:58px}
+ .about-summary{padding:18px;border-radius:4px 13px 13px 4px;font-size:14px}
+ .premium-section{padding-block:58px}
+ .aurevon-products-grid{grid-template-columns:1fr;gap:14px}
+ .aurevon-product-card{padding:22px;gap:18px}
+ .phone-showcase{align-items:stretch;gap:22px}
+ .phone-actions{justify-content:flex-start;max-width:none}
+ .phone-actions .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .btn,.aurevon-product-card{transition:none!important}
+ .btn:hover,.aurevon-product-card:hover{transform:none!important}
+}
+</style>
+
 </head>
 <body>
 
