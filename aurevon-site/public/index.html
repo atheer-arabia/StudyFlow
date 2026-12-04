@@ -1837,6 +1837,155 @@ a:hover{color:#e8c66d}
 @media(max-width:760px){.principles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.principles{grid-template-columns:1fr}}
 
+
+/* ATHEER UNSLOP — restrained layout, clear hierarchy, consistent ivory/gold themes */
+:root{--gold:#c7a66a;--gold-soft:#dfc58f;--content-width:1160px}
+.wrap{width:min(var(--content-width),calc(100% - 48px))}
+body,body:before{background-image:none!important}
+body{background:#090a0b!important;color:#f0eee9!important}
+body:before{display:none!important}
+header{backdrop-filter:none!important;box-shadow:none!important}
+.nav{height:76px}
+.links{gap:clamp(12px,1.6vw,22px);font-size:12px}
+.hero{padding:88px 0 78px!important;background:#090a0b!important}
+.hero:before{display:none!important}
+.hero:after{height:1px!important;background:linear-gradient(90deg,transparent,#c7a66a45,transparent)!important}
+.hero-grid{gap:42px}
+h1{font-size:clamp(42px,5.4vw,68px)!important;letter-spacing:-.035em!important}
+.shine{background:linear-gradient(100deg,#fff8e9,#dfc58f 55%,#b18b4e)!important;background-clip:text!important;color:transparent!important}
+.lead{max-width:560px;font-size:14px;line-height:1.95;color:#bdb6a9!important}
+.visual{min-height:390px!important;background:none!important}
+.orbit{width:min(100%,360px)!important;box-shadow:none!important;background:radial-gradient(circle,#c7a66a0b,transparent 68%)!important}
+.orbit-ring{animation:none!important;border-style:solid!important}
+.core{box-shadow:0 10px 30px #0007!important;transform:none!important}
+.orbit:hover .core{transform:none!important}
+.node{box-shadow:none!important;backdrop-filter:none!important}
+.section{padding:72px 0!important}
+.section:nth-of-type(even){background:#ffffff03!important;border-block:0!important}
+.section-head{margin-bottom:28px!important}
+.section-head h2{font-size:clamp(28px,3.6vw,42px)!important;letter-spacing:-.025em!important}
+.section-head p{font-size:13px!important;line-height:1.9!important}
+.panel,.product-side,.capability,.step,.principle,details{
+ border:1px solid #c7a66a2b!important;border-radius:14px!important;
+ background:#121211!important;box-shadow:none!important;backdrop-filter:none!important
+}
+.panel,.product-side{padding:24px!important}
+.capability{padding:23px!important;min-height:unset!important}
+.capability:hover,.panel:hover,.step:hover,.principle:hover{transform:none!important;box-shadow:none!important;border-color:#c7a66a66!important}
+.cap-icon{box-shadow:none!important;border-radius:12px!important}
+.product-main{border:1px solid #c7a66a55!important;border-radius:16px!important;padding:30px!important;
+ background:#17140f!important;box-shadow:none!important}
+.product-main:after{content:none!important}
+.product-side{border-radius:16px!important}
+.steps,.capabilities,.principles,.faq{gap:12px!important}
+.step,.principle{min-height:unset!important;padding:18px!important}
+details{padding:15px 17px!important}
+.final-cta{border:1px solid #c7a66a55!important;border-radius:16px!important;padding:28px!important;
+ background:#17140f!important;box-shadow:none!important}
+.btn{border-radius:10px!important;min-height:46px!important;box-shadow:none!important}
+.btn:hover,.btn:active{transform:none!important;filter:brightness(1.06)}
+.primary{background:#c7a66a!important;color:#11100d!important;border:1px solid #c7a66a!important}
+.secondary{background:transparent!important;border:1px solid #c7a66a66!important;color:#eee8dc!important}
+.theme-toggle{display:inline-flex!important;min-height:40px!important;border-radius:10px!important;font-size:12px!important}
+.lang,.menu-toggle{border-radius:10px!important}
+.signature-strip{background:transparent!important}
+.signature-inner{background:transparent!important;border:1px solid #c7a66a24!important;border-radius:12px!important}
+.analytics-consent,.inquiry-shell{box-shadow:none!important;backdrop-filter:none!important;border-radius:16px!important}
+#back-to-top{box-shadow:none!important}
+.mobile-dock{backdrop-filter:none!important;box-shadow:0 6px 24px #0008!important;border-radius:13px!important}
+.reveal-ready .reveal,.motion-ready .section-head,.motion-ready .panel,.motion-ready .capability,.motion-ready .step,.motion-ready .principle{
+ opacity:1!important;transform:none!important;transition:none!important
+}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 30px)!important}
+ .nav{height:68px!important}
+ .hero{padding:42px 0 52px!important}
+ .hero-grid{gap:0!important}
+ .visual{min-height:265px!important}
+ .orbit{width:min(78vw,290px)!important}
+ .core{width:112px!important;height:112px!important}
+ .section{padding:52px 0!important}
+ .panel,.product-side,.capability{padding:20px!important}
+ .product-main{padding:23px!important}
+ .steps{grid-template-columns:1fr 1fr!important}
+ .final-cta{padding:22px!important}
+}
+@media(max-width:390px){.steps{grid-template-columns:1fr!important}.visual{min-height:245px!important}}
+/* Ivory and gold: a genuine alternate palette, not a blue/grey override */
+html[data-theme="light"],html[data-theme="light"] body{
+ color-scheme:light!important;background:#f5f1e7!important;color:#29251d!important
+}
+html[data-theme="light"] body{background:#f5f1e7!important}
+html[data-theme="light"] header{background:#f8f5ed!important;border-color:#8b6c352e!important}
+html[data-theme="light"] .word,html[data-theme="light"] .links,
+html[data-theme="light"] h1,html[data-theme="light"] .section-head h2{color:#29251d!important}
+html[data-theme="light"] .word small,html[data-theme="light"] footer,
+html[data-theme="light"] .micro{color:#786b54!important}
+html[data-theme="light"] .lead,html[data-theme="light"] .section-head p,
+html[data-theme="light"] .panel p,html[data-theme="light"] .capability p,
+html[data-theme="light"] .product-side p,html[data-theme="light"] .step p,
+html[data-theme="light"] .principle span,html[data-theme="light"] details p,
+html[data-theme="light"] .final-cta p{color:#665d4d!important}
+html[data-theme="light"] .shine{background:linear-gradient(100deg,#59431f,#9b742e 55%,#b58a3b)!important;background-clip:text!important;color:transparent!important}
+html[data-theme="light"] .hero{background:#f5f1e7!important}
+html[data-theme="light"] .hero:after{background:linear-gradient(90deg,transparent,#b58a3b55,transparent)!important}
+html[data-theme="light"] .visual{background:none!important}
+html[data-theme="light"] .orbit{background:radial-gradient(circle,#b58a3b12,transparent 68%)!important;border-color:#9b742e66!important;box-shadow:none!important}
+html[data-theme="light"] .orbit:before,html[data-theme="light"] .orbit:after,html[data-theme="light"] .orbit-ring{border-color:#9b742e55!important}
+html[data-theme="light"] .core{background:#e8ddc6!important;border-color:#9b742e88!important;box-shadow:none!important}
+html[data-theme="light"] .core svg path{stroke:#765c2a!important}
+html[data-theme="light"] .node{background:#fffdf7!important;border-color:#9b742e66!important;color:#49391c!important;box-shadow:none!important}
+html[data-theme="light"] .node span{color:#786b54!important}
+html[data-theme="light"] .panel,html[data-theme="light"] .product-side,
+html[data-theme="light"] .capability,html[data-theme="light"] .step,
+html[data-theme="light"] .principle,html[data-theme="light"] details{
+ background:#fffdf8!important;border-color:#9b742e3d!important;box-shadow:none!important;color:#29251d!important
+}
+html[data-theme="light"] .panel h3,html[data-theme="light"] .capability h3,
+html[data-theme="light"] .product-side h3,html[data-theme="light"] .step h3,
+html[data-theme="light"] .principle b,html[data-theme="light"] summary{color:#49391c!important}
+html[data-theme="light"] .index{color:#765c2a!important;border-color:#9b742e77!important;background:#f4eddf!important}
+html[data-theme="light"] .cap-icon{background:#f1e8d6!important;border-color:#9b742e66!important;box-shadow:none!important}
+html[data-theme="light"] .cap-icon svg{stroke:#765c2a!important}
+html[data-theme="light"] .product-main,html[data-theme="light"] .final-cta{
+ background:#eee6d5!important;border-color:#9b742e66!important;box-shadow:none!important
+}
+html[data-theme="light"] .product-name,html[data-theme="light"] .final-cta h2{color:#49391c!important}
+html[data-theme="light"] .product-main p,html[data-theme="light"] .product-note{color:#665d4d!important}
+html[data-theme="light"] .v-mark{background:#9b742e!important;color:#fffaf0!important}
+html[data-theme="light"] .primary,html[data-theme="light"] .consent-accept,
+html[data-theme="light"] #back-to-top{background:#9b742e!important;color:#fffaf0!important;border-color:#9b742e!important}
+html[data-theme="light"] .secondary{background:transparent!important;color:#765c2a!important;border-color:#9b742e77!important}
+html[data-theme="light"] .lang,html[data-theme="light"] .menu-toggle,
+html[data-theme="light"] .theme-toggle{background:#fffdf8!important;color:#765c2a!important;border-color:#9b742e66!important}
+html[data-theme="light"] .mobile-links{background:#fffdf8!important;border-color:#9b742e55!important}
+html[data-theme="light"] .mobile-links a{color:#49391c!important}
+html[data-theme="light"] .section:nth-of-type(even){background:#eee9de!important}
+html[data-theme="light"] .signature-inner{background:transparent!important;border-color:#9b742e33!important}
+html[data-theme="light"] .signature-item strong{color:#49391c!important}
+html[data-theme="light"] .signature-item small{color:#786b54!important}
+html[data-theme="light"] .analytics-consent,html[data-theme="light"] .inquiry-shell{
+ background:#fffdf8!important;border-color:#9b742e55!important;color:#29251d!important;box-shadow:none!important
+}
+html[data-theme="light"] .inquiry-intro>p,html[data-theme="light"] .analytics-consent p,
+html[data-theme="light"] .inquiry-assurance{color:#665d4d!important}
+html[data-theme="light"] .inquiry-field{color:#49391c!important}
+html[data-theme="light"] .inquiry-field select,html[data-theme="light"] .inquiry-field textarea{background:#fff!important;color:#29251d!important;border-color:#9b742e66!important}
+html[data-theme="light"] .consent-actions button{background:#f4eddf!important;color:#49391c!important;border-color:#9b742e66!important}
+html[data-theme="light"] #reading-progress-bar{background:#9b742e!important}
+html[data-theme="light"] .preview-brand,html[data-theme="light"] .preview-greeting strong,
+html[data-theme="light"] .preview-stats b,html[data-theme="light"] .preview-progress-head b{color:#49391c!important}
+html[data-theme="light"] .preview-greeting small,html[data-theme="light"] .preview-stats small,
+html[data-theme="light"] .preview-progress-head,html[data-theme="light"] .preview-bottom{color:#786b54!important}
+html[data-theme="light"] .preview-stats>div,html[data-theme="light"] .study-preview{background:#fffdf8!important;border-color:#9b742e44!important}
+html[data-theme="light"] .preview-avatar{background:#eee6d5!important;color:#765c2a!important;border-color:#9b742e66!important}
+html[data-theme="light"] .showcase-live{color:#786b54!important;border-color:#9b742e55!important}
+html[data-theme="light"] .product-showcase{background:#eee9de!important;border-color:#9b742e44!important}
+html[data-theme="light"] .phone-showcase{background:#eee6d5!important;border-color:#9b742e66!important;box-shadow:none!important}
+html[data-theme="light"] .phone-number{color:#49391c!important}
+html[data-theme="light"] .phone-note,html[data-theme="light"] .phone-brand{color:#665d4d!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
 </style>
 <style id="customer-first-layout">
 /* Customer-first information architecture: commercial value before technical utilities. */
@@ -2830,7 +2979,7 @@ const themeButton=document.getElementById("theme-toggle");
 const themeLabel=themeButton?.querySelector(".theme-toggle-label");
 const applyTheme=(next)=>{
  const theme=next==="ivory"?"ivory":"dark";
- document.documentElement.dataset.theme=theme;
+ document.documentElement.dataset.theme=theme==="ivory"?"light":"dark";
  document.documentElement.style.colorScheme=theme==="ivory"?"light":"dark";
  if(themeButton){
   const nextLabel=theme==="ivory"?(language==="ar"?"الأسود":"Dark"):(language==="ar"?"العاجي":"Ivory");
@@ -2844,7 +2993,7 @@ const applyTheme=(next)=>{
 let savedTheme="dark";
 try{if(localStorage.getItem("atheer-theme")==="ivory")savedTheme="ivory";}catch(error){}
 applyTheme(savedTheme);
-themeButton?.addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="ivory"?"dark":"ivory"));
+themeButton?.addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="light"?"dark":"ivory"));
 
 const langButton=document.getElementById("language-toggle");
 const applyLanguage=(next)=>{
@@ -2866,7 +3015,7 @@ const applyLanguage=(next)=>{
  });
  langButton.textContent=next==="ar"?"EN":"عربي";
  langButton.setAttribute("aria-label",next==="ar"?"Switch to English":"التبديل إلى العربية");
- if(themeButton){const currentTheme=document.documentElement.dataset.theme||"dark";if(themeLabel)themeLabel.textContent=currentTheme==="ivory"?(next==="ar"?"الأسود":"Dark"):(next==="ar"?"العاجي":"Ivory");themeButton.setAttribute("aria-label",currentTheme==="ivory"?(next==="ar"?"التبديل إلى النمط الأسود":"Switch to dark theme"):(next==="ar"?"التبديل إلى النمط العاجي":"Switch to ivory theme"));themeButton.title=currentTheme==="ivory"?(next==="ar"?"التبديل إلى الأسود والذهبي":"Switch to black and gold"):(next==="ar"?"التبديل إلى العاجي والذهبي":"Switch to ivory and gold");}
+ if(themeButton){const currentTheme=document.documentElement.dataset.theme||"dark";if(themeLabel)themeLabel.textContent=currentTheme==="light"?(next==="ar"?"الأسود":"Dark"):(next==="ar"?"العاجي":"Ivory");themeButton.setAttribute("aria-label",currentTheme==="light"?(next==="ar"?"التبديل إلى النمط الأسود":"Switch to dark theme"):(next==="ar"?"التبديل إلى النمط العاجي":"Switch to ivory theme"));themeButton.title=currentTheme==="light"?(next==="ar"?"التبديل إلى الأسود والذهبي":"Switch to black and gold"):(next==="ar"?"التبديل إلى العاجي والذهبي":"Switch to ivory and gold");}
  const backTopButton=document.getElementById("back-to-top");
  if(backTopButton){backTopButton.setAttribute("aria-label",next==="ar"?"العودة إلى الأعلى":"Back to top");backTopButton.setAttribute("title",next==="ar"?"العودة إلى الأعلى":"Back to top");}
  document.title=next==="ar"?"أثير | ATHEER — التقنية بذكاء، والحياة ببساطة":"ATHEER | Smart applications for everyday life";
