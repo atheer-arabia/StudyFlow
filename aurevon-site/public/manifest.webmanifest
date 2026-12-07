@@ -1,15 +1,15 @@
 {
   "id": "/",
-  "name": "AUREVON TECH",
-  "short_name": "AUREVON",
-  "description": "AUREVON TECH — Digital products and intelligent experiences.",
+  "name": "ATHEER ARABIA",
+  "short_name": "ATHEER",
+  "description": "ATHEER ARABIA — Smart applications for simpler everyday life.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#090a0c",
-  "theme_color": "#090a0c",
+  "background_color": "#080807",
+  "theme_color": "#080807",
   "orientation": "portrait-primary",
   "icons": [
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
