@@ -2665,6 +2665,42 @@ html[data-theme="ivory"] ::selection{background:#d6b65d;color:#282114}
 @media(max-width:390px){.theme-toggle{gap:5px;padding-inline:7px}.theme-toggle-label{font-size:9px}}
 </style>
 
+<style id="atheer-micro-polish">
+/* ATHEER micro-polish: accessibility and responsive comfort; no layout or identity redesign. */
+:where(a,button,summary,input,select,textarea):focus-visible{
+ outline:2px solid #f0dba9;
+ outline-offset:3px;
+}
+@media (hover:none){
+ .panel:hover,.capability:hover,.step:hover,.principle:hover,
+ .aurevon-product-card:hover,.btn:hover{
+  transform:none!important;
+ }
+}
+@media (max-width:760px){
+ .lang,.theme-toggle,.menu-toggle{min-height:44px}
+ .mobile-links a{display:flex;align-items:center;min-height:44px}
+ summary{min-height:44px}
+ .nav-actions{gap:7px}
+ .hero-copy h1{text-wrap:balance}
+ .section-head,.premium-head{gap:14px}
+ .aurevon-product-card{min-width:0}
+ .phone-showcase{gap:18px}
+}
+@media (max-width:390px){
+ .wrap{width:calc(100% - 28px)}
+ .hero-copy h1{font-size:clamp(38px,10.5vw,49px);line-height:1.18}
+ .actions{gap:9px}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .orbit-ring{animation:none!important}
+ .btn,.panel,.capability,.step,.principle,.aurevon-product-card,
+ .links a:after{transition:none!important}
+ .btn:hover,.panel:hover,.capability:hover,.step:hover,.principle:hover,
+ .aurevon-product-card:hover{transform:none!important}
+}
+</style>
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
