@@ -1959,6 +1959,7 @@ footer{background:linear-gradient(180deg,transparent,rgba(201,164,92,.04))}
   .preview-stats em,.preview-progress-head{font-size:10px!important}
   .aurevon-release-tag,.aurevon-release-state{font-size:10.5px!important}
   .brand small,.word small,.brand span{font-size:8.5px!important;letter-spacing:.14em!important}
+  .hero-scroll-cue,.nav-cta,.aurevon-inline-button{display:inline-flex;align-items:center;min-height:44px!important}
 }
 </style>
 <style id="atheer-bold">
@@ -1979,6 +1980,93 @@ header{background:rgba(6,6,6,.74)!important;-webkit-backdrop-filter:blur(18px);b
 .capability,.principle,.step{padding:clamp(28px,3vw,40px)!important}
 footer .brand img,footer .mark{width:56px;height:56px}
 @media(max-width:760px){.hero-copy h1,h1.shine{font-size:clamp(46px,13vw,68px)!important}.section-head h2{font-size:clamp(38px,11vw,56px)!important}.hero{min-height:auto}.orbit{transform:scale(1)}.aurevon-product-card{min-height:0}}
+</style>
+<style id="atheer-screens-css">
+/* Screen mode: one section visible at a time, with a short fade when it changes. */
+.app-mode [data-screen]:not(.is-active){display:none!important}
+.app-mode [data-screen].is-active{animation:atheerScreenIn .55s cubic-bezier(.2,.7,.2,1) both}
+.app-mode .is-current-screen{color:var(--gold-hi)!important}
+@keyframes atheerScreenIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.app-mode [data-screen].is-active{animation:none}}
+/* Screen chrome: side rail (desktop), counter, progress line. */
+.app-mode .screen-progress{position:fixed;inset-inline:0;bottom:0;height:2px;background:#ffffff12;z-index:80;pointer-events:none}
+.app-mode .screen-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a45c,#e8cd8a);box-shadow:0 0 14px #e8cd8a66;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.app-mode .screen-counter{position:fixed;left:18px;bottom:16px;z-index:80;display:flex;align-items:baseline;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#080808d9;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font:600 12px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--muted,#bdb6a6);direction:ltr}
+.app-mode .screen-counter b{color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.app-mode .screen-counter em{font-style:normal;color:var(--text,#f3efe6);direction:rtl;padding-inline-start:8px;border-inline-start:1px solid var(--line)}
+.app-mode .screen-rail{position:fixed;inset-inline-start:14px;top:50%;transform:translateY(-50%);z-index:80;display:none;flex-direction:column;gap:12px}
+@media(min-width:981px){.app-mode .screen-rail{display:flex}}
+.app-mode .screen-rail button{position:relative;width:22px;height:22px;min-width:0;min-height:0;padding:0;border:0;background:none;box-shadow:none;cursor:pointer;border-radius:50%}
+.app-mode .screen-rail button::after{content:none!important;display:none!important}
+.app-mode .screen-rail button::before{content:"";position:absolute;top:50%;left:50%;width:6px;height:6px;border-radius:50%;background:#ffffff47;transform:translate(-50%,-50%);transition:all .35s cubic-bezier(.2,.7,.2,1)}
+.app-mode .screen-rail button:hover::before,.app-mode .screen-rail button:focus-visible::before{background:#e8cd8a}
+.app-mode .screen-rail button[aria-current="true"]::before{width:10px;height:10px;background:linear-gradient(135deg,#f1d98a,#c9a45c);box-shadow:0 0 14px #e8cd8a80}
+.app-mode .screen-rail button span{position:absolute;inset-inline-start:32px;top:50%;transform:translate(-6px,-50%);white-space:nowrap;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#080808f0;color:var(--gold-hi);font:600 12px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.app-mode .screen-rail button:hover span,.app-mode .screen-rail button:focus-visible span{opacity:1;transform:translate(0,-50%)}
+.app-mode [data-screen] h1[tabindex="-1"]:focus,.app-mode [data-screen] h2[tabindex="-1"]:focus{outline:none}
+@media(max-width:980px){.app-mode .screen-counter{display:none}.app-mode .screen-progress{bottom:auto;top:0}}
+</style>
+<style id="atheer-editorial">
+/* Editorial direction: warm ivory paper, ink text, gold used as accent only. Scoped to screen mode. */
+html.app-mode.ivory{--ed-paper:#f6f1e6;--ed-card:#fffdf7;--ed-ink:#17130e;--ed-body:#4f473a;--ed-line:#dccfb0;--ed-gold:#8a6a2a}
+html.app-mode.ivory body{background:var(--ed-paper)!important;color:var(--ed-ink)!important}
+html.app-mode.ivory header{background:rgba(246,241,230,.92)!important;border-bottom:1px solid var(--ed-line)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html.app-mode.ivory header .brand,html.app-mode.ivory header .brand *,html.app-mode.ivory header a,html.app-mode.ivory header button{color:var(--ed-ink)!important}
+html.app-mode.ivory header .btn.primary,html.app-mode.ivory header .nav-cta{color:#17130e!important}
+html.app-mode.ivory .hero::before,html.app-mode.ivory .hero::after{opacity:.18!important}
+html.app-mode.ivory h1,html.app-mode.ivory h2,html.app-mode.ivory h3{color:var(--ed-ink)!important}
+html.app-mode.ivory h1 .shine,html.app-mode.ivory h1.shine{background:linear-gradient(110deg,#7a5a1f,#c9a45c 45%,#7a5a1f)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+html.app-mode.ivory p,html.app-mode.ivory li{color:var(--ed-body)}
+html.app-mode.ivory .kicker,html.app-mode.ivory .section-head .kicker{color:var(--ed-gold)!important}
+html.app-mode.ivory .section-head::before{background:linear-gradient(90deg,var(--ed-gold),transparent)!important}
+html.app-mode.ivory .panel,html.app-mode.ivory .capability,html.app-mode.ivory .principle,html.app-mode.ivory .step,html.app-mode.ivory .aurevon-product-card,html.app-mode.ivory .product-main,html.app-mode.ivory .final-cta,html.app-mode.ivory .inquiry-shell{background:var(--ed-card)!important;border-color:var(--ed-line)!important;box-shadow:0 22px 60px -38px rgba(70,50,15,.35)!important;color:var(--ed-ink)!important}
+html.app-mode.ivory .panel p,html.app-mode.ivory .capability p,html.app-mode.ivory .step p,html.app-mode.ivory .aurevon-product-card p,html.app-mode.ivory .product-main p{color:var(--ed-body)!important}
+html.app-mode.ivory footer{background:#efe6d2!important;color:var(--ed-body)!important;border-top:1px solid var(--ed-line)!important}
+html.app-mode.ivory footer a,html.app-mode.ivory footer h3,html.app-mode.ivory footer strong{color:var(--ed-ink)!important}
+html.app-mode.ivory .screen-rail button::before{background:#17130e38}
+html.app-mode.ivory .screen-rail button:hover::before,html.app-mode.ivory .screen-rail button:focus-visible::before{background:var(--ed-gold)}
+html.app-mode.ivory .screen-rail button[aria-current="true"]::before{background:linear-gradient(135deg,#c9a45c,#8a6a2a)}
+html.app-mode.ivory .screen-rail button span{background:var(--ed-card);color:var(--ed-ink);border-color:var(--ed-line)}
+html.app-mode.ivory .screen-counter{background:rgba(255,253,247,.92);color:var(--ed-body);border-color:var(--ed-line)}
+html.app-mode.ivory .screen-counter b{color:var(--ed-gold)}
+html.app-mode.ivory .screen-counter em{color:var(--ed-ink);border-color:var(--ed-line)}
+html.app-mode.ivory .screen-progress{background:#17130e14}
+html.app-mode.ivory .screen-progress span{background:linear-gradient(90deg,#8a6a2a,#c9a45c)}
+html.app-mode.ivory .lang,html.app-mode.ivory .menu-toggle{background:var(--ed-card)!important;color:var(--ed-ink)!important;border-color:var(--ed-line)!important;box-shadow:0 1px 0 #17130e14!important}
+html.app-mode.ivory .hero{background:var(--ed-paper)!important}
+html.app-mode.ivory .hero h1,html.app-mode.ivory .hero .hero-copy h1{color:var(--ed-ink)!important}
+html.app-mode.ivory .hero .hero-copy p,html.app-mode.ivory .hero .hero-copy .lead{color:var(--ed-body)!important;opacity:1!important}
+html.app-mode.ivory .product-side{background:#0d0b08!important;color:#f3efe6!important;border-color:#2a2418!important}
+html.app-mode.ivory .product-side h1,html.app-mode.ivory .product-side h2,html.app-mode.ivory .product-side h3,html.app-mode.ivory .product-side strong{color:#f3efe6!important}
+html.app-mode.ivory .product-side p,html.app-mode.ivory .product-side span{color:#c9bfa9}
+html.app-mode.ivory .product-side .kicker{color:#e8cd8a!important}
+@media(max-width:760px){html.app-mode.ivory .hero-grid{display:flex!important;flex-direction:column!important}html.app-mode.ivory .hero-grid>.hero-copy{order:-1}}
+html.app-mode.ivory details{background:var(--ed-card)!important;border-color:var(--ed-line)!important;box-shadow:0 14px 40px -30px rgba(70,50,15,.3)!important}
+html.app-mode.ivory details[open]{border-color:#c9a45c!important}
+html.app-mode.ivory details summary{color:var(--ed-ink)!important}
+html.app-mode.ivory details p{color:var(--ed-body)!important}
+html.app-mode.ivory .aurevon-metric-card{background:var(--ed-card)!important;border-color:var(--ed-line)!important;color:var(--ed-ink)!important;box-shadow:0 18px 44px -34px rgba(70,50,15,.3)}
+html.app-mode.ivory .aurevon-metric-card strong{color:var(--ed-ink)!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--ed-ink)!important}
+html.app-mode.ivory .aurevon-metric-label,html.app-mode.ivory .aurevon-metric-card small,html.app-mode.ivory .aurevon-metric-foot{color:var(--ed-body)!important}
+html.app-mode.ivory #aurevon-metric-refresh{color:var(--ed-ink)!important;background:var(--ed-card)!important;border-color:var(--ed-line)!important}
+html.app-mode.ivory input,html.app-mode.ivory select,html.app-mode.ivory textarea{background:var(--ed-card)!important;color:var(--ed-ink)!important;border-color:var(--ed-line)!important}
+html.app-mode.ivory input::placeholder,html.app-mode.ivory textarea::placeholder{color:#8c8170!important}
+html.app-mode.ivory select option{background:var(--ed-card);color:var(--ed-ink)}
+html.app-mode.ivory .final-cta h2,html.app-mode.ivory .final-cta strong{color:var(--ed-ink)!important}
+html.app-mode.ivory .final-cta p{color:var(--ed-body)!important}
+html.app-mode.ivory .phone-showcase strong,html.app-mode.ivory .phone-showcase span,html.app-mode.ivory .phone-showcase a,html.app-mode.ivory .phone-showcase p{color:var(--ed-ink)!important;-webkit-text-fill-color:var(--ed-ink)!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;text-shadow:none!important}
+html.app-mode.ivory .phone-showcase .kicker,html.app-mode.ivory .phone-showcase a[href*="wa.me"]{color:var(--ed-gold)!important;-webkit-text-fill-color:var(--ed-gold)!important}
+html.app-mode.ivory .aurevon-closing-cta .btn.primary,html.app-mode.ivory .final-cta .btn.primary,html.app-mode.ivory .btn.primary{color:#17130e!important;-webkit-text-fill-color:#17130e!important}
+html.app-mode.ivory .btn.secondary,html.app-mode.ivory .btn:not(.primary){color:var(--ed-ink)!important;border-color:var(--ed-line)!important;background:var(--ed-card)!important}
+html.app-mode.ivory .phone-copy{color:var(--ed-ink)!important;background:var(--ed-card)!important;border:1px solid var(--ed-line)!important;box-shadow:none!important;white-space:nowrap}
+html.app-mode.ivory .phone-watermark{color:#c9a45c!important;-webkit-text-fill-color:#c9a45c!important;background:none!important;opacity:.14!important;filter:none!important}
+html.app-mode.ivory .phone-showcase .btn{white-space:nowrap}
+@media(max-width:760px){html.app-mode.ivory .phone-showcase .btn,html.app-mode.ivory .phone-copy{white-space:nowrap;min-height:44px;padding-inline:14px;flex:1 1 auto}html.app-mode.ivory .phone-watermark{font-size:120px!important}}
+.app-mode .screen-theme{position:fixed;bottom:16px;right:18px;z-index:80;padding:9px 14px;border-radius:999px;border:1px solid #c9a45c80;background:#080808d9;color:#e8cd8a;font:600 12px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:box-shadow .3s,background .3s}
+html.app-mode.ivory .screen-theme{background:#fffdf7f0;color:#8a6a2a;border-color:#dccfb0}
+.app-mode .screen-theme:hover{box-shadow:0 0 16px #c9a45c55}
+.app-mode .screen-theme:focus-visible{outline:2px solid #e8cd8a;outline-offset:3px}
+@media(max-width:980px){.app-mode .screen-theme{bottom:86px;right:14px;min-height:44px;padding:0 16px}}
 </style>
 </head>
 <body>
@@ -2073,7 +2161,7 @@ footer .brand img,footer .mark{width:56px;height:56px}
 <section class="section" id="product"><div class="wrap">
 <div class="section-head"><div class="kicker" data-i18n="product_kicker">FLAGSHIP PRODUCT</div><h2 data-i18n="product_title">من الفكرة إلى منتج يستخدمه الناس.</h2><p data-i18n="product_desc">MASAR أحد تطبيقات أثير، ويركّز على تنظيم الدراسة والتركيز والتعلّم.</p></div>
 <div class="product">
-<article class="product-main"><div class="product-top"><div class="v-mark">M</div><span class="kicker">ATHEER PRODUCT · 01</span></div><h3 class="product-name">MASAR</h3><p data-i18n="product_body">منصة تعليمية ذكية تجمع تنظيم الدراسة، أدوات التركيز والمراجعة، الاختبارات، ومساعدات تعليمية في تجربة واحدة تساعد الطالب على إدارة رحلته التعليمية.</p><div class="actions product-actions"><a class="btn primary" href="https://studyflow-preview-production.up.railway.app/" target="_blank" rel="noopener noreferrer" data-i18n="product_button">افتح منصة مسار ↗</a><a class="btn secondary" href="masar.html"><span class="lang-ar">تعرف على مسار</span><span class="lang-en">Discover MASAR</span> ↗</a></div><p class="product-note" data-i18n="product_note">الميزات المتاحة تختلف بحسب الإصدار المنشور، ويجري تطوير المنصة وتحسينها باستمرار.</p></article>
+<article class="product-main"><div class="product-top"><div class="v-mark">M</div><span class="kicker">ATHEER PRODUCT · 01</span></div><h3 class="product-name">MASAR</h3><p data-i18n="product_body">منصة تعليمية ذكية تجمع تنظيم الدراسة، أدوات التركيز والمراجعة، الاختبارات، ومساعدات تعليمية في تجربة واحدة تساعد الطالب على إدارة رحلته التعليمية.</p><div class="actions product-actions"><a class="btn primary" href="https://studyflow-preview-production.up.railway.app/" target="_blank" rel="noopener noreferrer" data-i18n="product_button">افتح منصة مسار ↗</a><a class="btn secondary" href="#product"><span class="lang-ar">تعرف على مسار</span><span class="lang-en">Discover MASAR</span> ↗</a></div><p class="product-note" data-i18n="product_note">الميزات المتاحة تختلف بحسب الإصدار المنشور، ويجري تطوير المنصة وتحسينها باستمرار.</p></article>
 <aside class="product-side product-showcase">
 <div class="showcase-heading"><div><div class="kicker" data-i18n="product_side_kicker">MASAR · STUDY PLATFORM</div><h3 data-i18n="product_side_title">كل خطوة دراسية في مكانها.</h3></div><span class="showcase-live"><i></i><span data-i18n="showcase_label">تصوّر للواجهة</span></span></div>
 <div class="study-preview" aria-label="Illustrative MASAR study dashboard">
@@ -2109,7 +2197,7 @@ footer .brand img,footer .mark{width:56px;height:56px}
     </div>
     <p><span class="lang-ar">منصة تعليمية للطلاب تجمع تنظيم الدراسة وأدوات التركيز ومتابعة الاختبارات ومراجعة الأخطاء، ضمن تجربة واحدة قابلة للتطوير.</span><span class="lang-en">A learning platform for students, bringing together study planning, focus tools, exam tracking, and mistake review in one evolving experience.</span></p>
     <div class="aurevon-product-footer">
-     <a class="btn primary" href="https://studyflow-preview-production.up.railway.app/" target="_blank" rel="noopener noreferrer"><span class="lang-ar">افتح منصة مسار</span><span class="lang-en">Open MASAR</span><span aria-hidden="true">↗</span></a><a class="btn secondary" href="masar.html"><span class="lang-ar">تفاصيل مسار</span><span class="lang-en">About MASAR</span><span aria-hidden="true">↗</span></a>
+     <a class="btn primary" href="https://studyflow-preview-production.up.railway.app/" target="_blank" rel="noopener noreferrer"><span class="lang-ar">افتح منصة مسار</span><span class="lang-en">Open MASAR</span><span aria-hidden="true">↗</span></a><a class="btn secondary" href="#product"><span class="lang-ar">تفاصيل مسار</span><span class="lang-en">About MASAR</span><span aria-hidden="true">↗</span></a>
      <span class="aurevon-product-footnote"><span class="lang-ar">أحد تطبيقات أثير المساعدة</span><span class="lang-en">An ATHEER everyday-help app</span></span>
     </div>
    </article>
@@ -2238,7 +2326,6 @@ Accept: application/json</pre>
   <p class="phone-note" data-i18n="contact_note">قناة التواصل المباشر مع ATHEER</p>
  </div>
  <div class="phone-actions">
-  <a class="btn primary" href="tel:+963959990122" data-i18n="contact_call">اتصل بفريقنا</a>
   <a class="btn secondary" href="https://wa.me/963959990122" target="_blank" rel="noopener noreferrer" data-i18n="phone_whatsapp">واتساب ↗</a>
   <button class="phone-copy" type="button" data-copy-phone="+963959990122" data-i18n="phone_copy">نسخ الرقم</button>
   <span class="phone-copy-status" data-copy-status role="status" aria-live="polite"></span>
@@ -2488,5 +2575,6 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
 })();
 </script>
 <script src="/atheer-motion.js" defer></script>
+<script src="/atheer-screens.js" defer></script>
 </body>
 </html>
