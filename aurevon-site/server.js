@@ -13,19 +13,19 @@ function makeOgImage(title, description) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#282016"/><stop offset=".55" stop-color="#080807"/><stop offset="1" stop-color="#17130d"/></linearGradient><radialGradient id="glow"><stop stop-color="#d7b66c" stop-opacity=".22"/><stop offset="1" stop-color="#d7b66c" stop-opacity="0"/></radialGradient></defs>
   <rect width="1200" height="630" fill="url(#bg)"/><circle cx="930" cy="230" r="430" fill="url(#glow)"/>
-  <rect x="58" y="58" width="1084" height="514" rx="30" fill="none" stroke="#d7dce0" stroke-opacity=".22"/>
+  <rect x="58" y="58" width="1084" height="514" rx="30" fill="none" stroke="#d7b66c" stroke-opacity=".22"/>
   <g transform="translate(105 140)" fill="none" stroke="#f0d995" stroke-width="5"><path d="M65 0 125 35v70l-60 35L5 105V35Z"/><path d="m31 102 34-61 34 61M45 82h40" stroke-linecap="round" stroke-linejoin="round"/></g>
   <text x="270" y="183" fill="#f0d995" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="7">ATHEER ARABIA</text>
-  <text x="105" y="335" fill="#fff" font-family="Arial,sans-serif" font-size="56" font-weight="700">${safeTitle}</text>
-  <foreignObject x="108" y="370" width="960" height="110"><div xmlns="http://www.w3.org/1999/xhtml" style="font:26px/1.55 Arial,sans-serif;color:#c2c9ce">${safeDescription}</div></foreignObject>
+  <text x="105" y="335" fill="#f0e5cb" font-family="Arial,sans-serif" font-size="56" font-weight="700">${safeTitle}</text>
+  <foreignObject x="108" y="370" width="960" height="110"><div xmlns="http://www.w3.org/1999/xhtml" style="font:26px/1.55 Arial,sans-serif;color:#e0d3b3">${safeDescription}</div></foreignObject>
   <text x="108" y="525" fill="#c8b27d" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">STRATEGY · DESIGN · ENGINEERING</text>
 </svg>`;
 }
 function renderHtml(data, req, parsedUrl) {
   let html = data.toString("utf8");
-  const title = cleanText(parsedUrl.searchParams.get("share_title"), "ATHEER ARABIA — منتجات رقمية وتجارب ذكية", 90);
-  const description = cleanText(parsedUrl.searchParams.get("share_description"), "نحوّل الأفكار إلى منتجات رقمية وتجارب تعليمية ذكية تجمع بين الاستراتيجية والتصميم والهندسة.", 180);
-  let origin = "https://atheer.com";
+  const title = cleanText(parsedUrl.searchParams.get("share_title"), "ATHEER ARABIA — التقنية بذكاء، والحياة ببساطة", 90);
+  const description = cleanText(parsedUrl.searchParams.get("share_description"), "أثير أرابيا تطوّر تطبيقات ذكية تساعد على تبسيط الحياة اليومية.", 180);
+  let origin = "https://atheer-preview-production.up.railway.app";
   try { origin = new URL("https://" + String(req.headers.host || "atheer.com").replace(/[^a-zA-Z0-9.:-]/g, "")).origin; } catch {}
   const imageUrl = origin + "/og-image.svg?title=" + encodeURIComponent(title) + "&description=" + encodeURIComponent(description);
   const replaceMeta = (pattern, tag) => { html = html.replace(pattern, tag); };
@@ -35,10 +35,10 @@ function renderHtml(data, req, parsedUrl) {
   html = html.replace(/<link rel="canonical"[^>]*>/, '<link rel="canonical" href="' + escapeXml(origin + parsedUrl.pathname) + '">');
   replaceMeta(/<meta name="twitter:card"[^>]*>/, '<meta name="twitter:card" content="summary_large_image">');
   html = html.replace("</head>", '<meta property="og:image" content="' + escapeXml(imageUrl) + '"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="' + escapeXml(imageUrl) + '"></head>');
-  const appNavigationStyles = `<style id="aurevon-app-navigation">
+  const appNavigationStyles = `<style id="atheer-app-navigation">
 @media(max-width:760px){
   .mobile-dock{
-    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
     width:min(460px,calc(100% - 24px));
     bottom:calc(10px + env(safe-area-inset-bottom));
     padding:7px;
@@ -87,7 +87,7 @@ const server = http.createServer((req,res) => {
   }
   if (pathname === "/og-image.svg") {
     const title = cleanText(parsedUrl.searchParams.get("title"), "ATHEER ARABIA", 90);
-    const description = cleanText(parsedUrl.searchParams.get("description"), "Digital products, intelligent learning experiences and thoughtful engineering.", 180);
+    const description = cleanText(parsedUrl.searchParams.get("description"), "Smart applications that make everyday life simpler.", 180);
     const image = makeOgImage(title, description);
     res.writeHead(200, { "Content-Type":"image/svg+xml; charset=utf-8", "Cache-Control":"public, max-age=300", "X-Content-Type-Options":"nosniff" });
     return res.end(image);
