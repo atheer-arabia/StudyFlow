@@ -1,6 +1,6 @@
-/* Deferred ATHEER feature bundle. Loaded after the primary page becomes idle. */
-export function initAtheerEnhancements(){
-/* ATHEER progressive enhancements: local playground, docs preview, offline state and subtle depth. */
+/* Deferred ATHEER ARABIA feature bundle. Loaded after the primary page becomes idle. */
+export function initAurevonEnhancements(){
+/* ATHEER ARABIA progressive enhancements: local playground, docs preview, offline state and subtle depth. */
 const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(!reducedMotion&&"IntersectionObserver" in window){
  document.body.classList.add("motion-ready");
@@ -32,11 +32,11 @@ if(labGenerate&&labBrief&&labResult){
  });
 }
 if(labCopy)labCopy.addEventListener("click",async()=>{if(!latestLabText)return;try{await labCopyText(latestLabText);labStatus.textContent=document.documentElement.lang==="en"?"COPIED":"تم النسخ";}catch(error){labStatus.textContent=document.documentElement.lang==="en"?"COPY UNAVAILABLE":"تعذر النسخ";}});
-/* Live ATHEER API playground: only endpoints implemented by this server are listed. */
+/* Live ATHEER ARABIA API playground: only endpoints implemented by this server are listed. */
 const apiDefinitions={
  health:{method:"GET",path:"/api/system/health",accept:"application/json"},
- og:{method:"GET",path:"/api/og-image?title=ATHEER%20TECH&description=Digital%20products%20and%20intelligent%20experiences",accept:"image/svg+xml"},
- share:{method:"GET",path:"/api/share?share_title=ATHEER%20TECH&share_description=Digital%20products%20and%20intelligent%20experiences",accept:"text/html"}
+ og:{method:"GET",path:"/api/og-image?title=ATHEER ARABIA%20TECH&description=Digital%20products%20and%20intelligent%20experiences",accept:"image/svg+xml"},
+ share:{method:"GET",path:"/api/share?share_title=ATHEER ARABIA%20TECH&share_description=Digital%20products%20and%20intelligent%20experiences",accept:"text/html"}
 };
 let selectedApi="health";
 const apiCode=document.getElementById("api-code");
@@ -127,7 +127,7 @@ if(heroVisual&&window.matchMedia("(pointer:fine)").matches&&!window.matchMedia("
  heroVisual.addEventListener("pointerleave",()=>{heroVisual.style.setProperty("--hero-tilt-x","0deg");heroVisual.style.setProperty("--hero-tilt-y","0deg");});
 }
 
-/* ATHEER interactive study demo: local tasks, Pomodoro timer, and clearly-labeled DALEEL mock. */
+/* ATHEER interactive study demo: local tasks, Pomodoro timer, and clearly-labeled AVORA mock. */
 const demo=document.getElementById("vayora-demo");
 if(demo){
  const taskList=document.getElementById("vayora-task-list");
@@ -227,9 +227,9 @@ if(glowCards.length&&window.matchMedia("(hover:hover) and (pointer:fine)").match
 }
 
 
-/* ATHEER adaptive performance mode, OLED palette, live health metrics and conversion tools. */
+/* ATHEER ARABIA adaptive performance mode, OLED palette, live health metrics and conversion tools. */
 const toastRegion=document.getElementById("aurevon-toast-region");
-window.ATHEERToast=(message)=>{
+window.ATHEER ARABIAToast=(message)=>{
  if(!toastRegion)return;
  const item=document.createElement("div");item.className="aurevon-toast";item.setAttribute("role","status");item.textContent=message;toastRegion.appendChild(item);
  window.setTimeout(()=>item.remove(),3600);
@@ -245,7 +245,7 @@ const autoLowBandwidth=!!(connection&&(connection.saveData||/^(slow-2g|2g)$/.tes
 const setPerformanceMode=(enabled,notify=false)=>{
  document.documentElement.classList.toggle("aurevon-performance",enabled);
  if(performanceButton)performanceButton.setAttribute("aria-pressed",String(enabled));
- if(notify&&window.ATHEERToast)window.ATHEERToast(enabled?(document.documentElement.lang==="en"?"Performance mode enabled":"تم تفعيل وضع الأداء"):(document.documentElement.lang==="en"?"Full visual mode restored":"تمت استعادة المؤثرات البصرية"));
+ if(notify&&window.ATHEER ARABIAToast)window.ATHEER ARABIAToast(enabled?(document.documentElement.lang==="en"?"Performance mode enabled":"تم تفعيل وضع الأداء"):(document.documentElement.lang==="en"?"Full visual mode restored":"تمت استعادة المؤثرات البصرية"));
 };
 setPerformanceMode(performanceChoice==="on"||(performanceChoice===null&&autoLowBandwidth));
 if(performanceButton)performanceButton.addEventListener("click",()=>{
@@ -256,7 +256,7 @@ if(performanceButton)performanceButton.addEventListener("click",()=>{
 const setOledMode=(enabled,notify=false)=>{
  document.documentElement.dataset.oled=enabled?"true":"false";
  if(oledButton)oledButton.setAttribute("aria-pressed",String(enabled));
- if(notify&&window.ATHEERToast)window.ATHEERToast(enabled?(document.documentElement.lang==="en"?"True black mode enabled":"تم تفعيل الأسود المطلق"):(document.documentElement.lang==="en"?"Standard dark palette restored":"تمت استعادة الوضع الداكن المعتاد"));
+ if(notify&&window.ATHEER ARABIAToast)window.ATHEER ARABIAToast(enabled?(document.documentElement.lang==="en"?"True black mode enabled":"تم تفعيل الأسود المطلق"):(document.documentElement.lang==="en"?"Standard dark palette restored":"تمت استعادة الوضع الداكن المعتاد"));
 };
 let savedOled=false;try{savedOled=localStorage.getItem(oledKey)==="on";}catch(error){}
 setOledMode(savedOled);
@@ -268,7 +268,7 @@ const commandBackdrop=document.getElementById("aurevon-command-backdrop");
 const commandSearch=document.getElementById("aurevon-command-search");
 const commandList=document.getElementById("aurevon-command-list");
 const commandTargets=[
- ["home","الرئيسية","Home"],["about","عن الشركة","About"],["capabilities","مجالاتنا","Capabilities"],["product","المنتج","Product"],["playground","مساحة الدراسة","Study workspace"],["developers","بوابة المطورين","Developer portal"],["live-metrics","مؤشرات الأداء","Live metrics"],["ecosystem","المنظومة","Ecosystem"],["project-estimator","تقدير المشروع","Project estimator"],["process","منهج العمل","Process"],["vision","الرؤية","Vision"],["newsroom","التحديثات","Release notes"],["faq","الأسئلة","FAQ"],["contact","تواصل معنا","Contact"]
+ ["home","الرئيسية","Home"],["about","عن الشركة","About"],["capabilities","مجالاتنا","Capabilities"],["project-estimator","تقدير المشروع","Project estimator"],["process","منهج العمل","Process"],["vision","الرؤية","Vision"],["newsroom","التحديثات","Release notes"],["faq","الأسئلة","FAQ"],["contact","تواصل معنا","Contact"]
 ];
 let commandPreviousFocus=null;
 const closeCommand=()=>{commandBackdrop?.classList.remove("open");document.body.style.overflow="";if(commandPreviousFocus?.focus)commandPreviousFocus.focus();};
@@ -296,9 +296,9 @@ document.addEventListener("keydown",event=>{
  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();openCommand();}
  if(event.key==="Escape"&&commandBackdrop?.classList.contains("open"))closeCommand();
 });
-if(navigator.onLine===false)window.ATHEERToast?.(document.documentElement.lang==="en"?"You are currently offline":"الاتصال بالإنترنت غير متاح حالياً");
-window.addEventListener("offline",()=>window.ATHEERToast?.(document.documentElement.lang==="en"?"Connection lost":"انقطع الاتصال بالإنترنت"));
-window.addEventListener("online",()=>window.ATHEERToast?.(document.documentElement.lang==="en"?"Connection restored":"عاد الاتصال بالإنترنت"));
+if(navigator.onLine===false)window.ATHEER ARABIAToast?.(document.documentElement.lang==="en"?"You are currently offline":"الاتصال بالإنترنت غير متاح حالياً");
+window.addEventListener("offline",()=>window.ATHEER ARABIAToast?.(document.documentElement.lang==="en"?"Connection lost":"انقطع الاتصال بالإنترنت"));
+window.addEventListener("online",()=>window.ATHEER ARABIAToast?.(document.documentElement.lang==="en"?"Connection restored":"عاد الاتصال بالإنترنت"));
 
 /* Health data comes from the real server endpoint; RTT is measured in this browser. */
 const healthStatus=document.getElementById("aurevon-metric-status");
@@ -311,7 +311,7 @@ const formatUptime=seconds=>{
  const total=Math.max(0,Number(seconds)||0),days=Math.floor(total/86400),hours=Math.floor(total%86400/3600),minutes=Math.floor(total%3600/60);
  return days?days+"d "+hours+"h":hours?hours+"h "+minutes+"m":minutes+"m";
 };
-const checkAtheerHealth=async()=>{
+const checkAurevonHealth=async()=>{
  if(!healthStatus)return;
  const en=document.documentElement.lang==="en";
  healthLabel.textContent=en?"CHECKING…":"جارٍ الفحص…";
@@ -334,8 +334,8 @@ const checkAtheerHealth=async()=>{
   healthChecked.textContent=(en?"Could not reach the health endpoint: ":"تعذر الوصول إلى نقطة الصحة: ")+String(error.message||error);
  }
 };
-healthRefresh?.addEventListener("click",checkAtheerHealth);
-if(healthStatus){checkAtheerHealth();window.setInterval(checkAtheerHealth,60000);}
+healthRefresh?.addEventListener("click",checkAurevonHealth);
+if(healthStatus){checkAurevonHealth();window.setInterval(checkAurevonHealth,60000);}
 
 /* Rule-based estimate: transparent planning range, never presented as AI output. */
 const estimatorForm=document.getElementById("aurevon-estimator-form");
@@ -365,10 +365,10 @@ estimatorForm?.addEventListener("submit",event=>{
  const list=document.createElement("ol");steps.forEach(step=>{const li=document.createElement("li");li.textContent=step;list.appendChild(li);});
  const note=document.createElement("p");note.textContent=en?"Rule-based planning range only. Discovery may change scope and schedule; no price or delivery commitment is implied.":"نطاق تخطيطي قائم على قواعد تقريبية فقط. قد تغيّر مرحلة التحليل النطاق والمدة؛ ولا يمثّل ذلك سعراً أو التزاماً بالتسليم.";
  estimatorOutput.append(kicker,heading,rangeNode,desc,list,note);
- window.ATHEERToast?.(en?"Planning estimate generated":"تم إنشاء التقدير التخطيطي");
+ window.ATHEER ARABIAToast?.(en?"Planning estimate generated":"تم إنشاء التقدير التخطيطي");
 });
 
-/* Copy the official ATHEER contact number on request. */
+/* Copy the official ATHEER ARABIA contact number on request. */
 document.querySelectorAll("[data-copy-phone]").forEach(button=>{
  button.addEventListener("click",async()=>{
   const number=button.dataset.copyPhone;
