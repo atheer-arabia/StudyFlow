@@ -4,7 +4,7 @@ const path = require("node:path");
 const root = path.join(__dirname, "public");
 const types = { ".html":"text/html; charset=utf-8", ".svg":"image/svg+xml; charset=utf-8", ".txt":"text/plain; charset=utf-8", ".js":"text/javascript; charset=utf-8", ".css":"text/css; charset=utf-8", ".webmanifest":"application/manifest+json; charset=utf-8" };
 const port = Number(process.env.PORT) || 3000;
-const apiHandlers = { "/api/og-image": require("./api/og-image"), "/api/share": require("./api/share"), "/api/system/health": (req, res) => { if (req.method !== "GET") { res.setHeader("Allow", "GET"); res.setHeader("Content-Type", "application/json; charset=utf-8"); return res.status(405).send(JSON.stringify({ error: "method_not_allowed", allowed: ["GET"] })); } res.setHeader("Content-Type", "application/json; charset=utf-8"); res.setHeader("Cache-Control", "no-store"); res.setHeader("X-Content-Type-Options", "nosniff"); return res.status(200).send(JSON.stringify({ status: "healthy", service: "AUREVON TECH", timestamp: new Date().toISOString(), uptime_seconds: Math.floor(process.uptime()), runtime: process.version })); } };
+const apiHandlers = { "/api/og-image": require("./api/og-image"), "/api/share": require("./api/share"), "/api/system/health": (req, res) => { if (req.method !== "GET") { res.setHeader("Allow", "GET"); res.setHeader("Content-Type", "application/json; charset=utf-8"); return res.status(405).send(JSON.stringify({ error: "method_not_allowed", allowed: ["GET"] })); } res.setHeader("Content-Type", "application/json; charset=utf-8"); res.setHeader("Cache-Control", "no-store"); res.setHeader("X-Content-Type-Options", "nosniff"); return res.status(200).send(JSON.stringify({ status: "healthy", service: "ATHEER ARABIA", timestamp: new Date().toISOString(), uptime_seconds: Math.floor(process.uptime()), runtime: process.version })); } };
 const escapeXml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;", "'":"&apos;" }[char]));
 const cleanText = (value, fallback, max) => String(value || fallback).replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max) || fallback;
 function makeOgImage(title, description) {
@@ -15,7 +15,7 @@ function makeOgImage(title, description) {
   <rect width="1200" height="630" fill="url(#bg)"/><circle cx="930" cy="230" r="430" fill="url(#glow)"/>
   <rect x="58" y="58" width="1084" height="514" rx="30" fill="none" stroke="#d7dce0" stroke-opacity=".22"/>
   <g transform="translate(105 140)" fill="none" stroke="#edf0f2" stroke-width="5"><path d="M65 0 125 35v70l-60 35L5 105V35Z"/><path d="m31 102 34-61 34 61M45 82h40" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <text x="270" y="183" fill="#d5dbe0" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="7">AUREVON TECH</text>
+  <text x="270" y="183" fill="#d5dbe0" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="7">ATHEER ARABIA</text>
   <text x="105" y="335" fill="#fff" font-family="Arial,sans-serif" font-size="56" font-weight="700">${safeTitle}</text>
   <foreignObject x="108" y="370" width="960" height="110"><div xmlns="http://www.w3.org/1999/xhtml" style="font:26px/1.55 Arial,sans-serif;color:#c2c9ce">${safeDescription}</div></foreignObject>
   <text x="108" y="525" fill="#aab2b8" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">STRATEGY · DESIGN · ENGINEERING</text>
@@ -23,10 +23,10 @@ function makeOgImage(title, description) {
 }
 function renderHtml(data, req, parsedUrl) {
   let html = data.toString("utf8");
-  const title = cleanText(parsedUrl.searchParams.get("share_title"), "AUREVON TECH — منتجات رقمية وتجارب ذكية", 90);
+  const title = cleanText(parsedUrl.searchParams.get("share_title"), "ATHEER ARABIA — منتجات رقمية وتجارب ذكية", 90);
   const description = cleanText(parsedUrl.searchParams.get("share_description"), "نحوّل الأفكار إلى منتجات رقمية وتجارب تعليمية ذكية تجمع بين الاستراتيجية والتصميم والهندسة.", 180);
-  let origin = "https://aurevon-tech-site.vercel.app";
-  try { origin = new URL("https://" + String(req.headers.host || "aurevon-tech-site.vercel.app").replace(/[^a-zA-Z0-9.:-]/g, "")).origin; } catch {}
+  let origin = "https://atheer.com";
+  try { origin = new URL("https://" + String(req.headers.host || "atheer.com").replace(/[^a-zA-Z0-9.:-]/g, "")).origin; } catch {}
   const imageUrl = origin + "/og-image.svg?title=" + encodeURIComponent(title) + "&description=" + encodeURIComponent(description);
   const replaceMeta = (pattern, tag) => { html = html.replace(pattern, tag); };
   replaceMeta(/<meta property="og:title"[^>]*>/, '<meta property="og:title" content="' + escapeXml(title) + '">');
@@ -86,7 +86,7 @@ const server = http.createServer((req,res) => {
     return apiHandlers[pathname]({ ...req, query }, apiRes);
   }
   if (pathname === "/og-image.svg") {
-    const title = cleanText(parsedUrl.searchParams.get("title"), "AUREVON TECH", 90);
+    const title = cleanText(parsedUrl.searchParams.get("title"), "ATHEER ARABIA", 90);
     const description = cleanText(parsedUrl.searchParams.get("description"), "Digital products, intelligent learning experiences and thoughtful engineering.", 180);
     const image = makeOgImage(title, description);
     res.writeHead(200, { "Content-Type":"image/svg+xml; charset=utf-8", "Cache-Control":"public, max-age=300", "X-Content-Type-Options":"nosniff" });
@@ -114,5 +114,5 @@ const server = http.createServer((req,res) => {
     res.end(data);
   });
 });
-server.on("error", (error) => { console.error("[AUREVON] HTTP server error:", error); process.exit(1); });
-server.listen(port, "0.0.0.0", () => { console.log(`[AUREVON] HTTP server listening on 0.0.0.0:${port}`); });
+server.on("error", (error) => { console.error("[ATHEER] HTTP server error:", error); process.exit(1); });
+server.listen(port, "0.0.0.0", () => { console.log(`[ATHEER] HTTP server listening on 0.0.0.0:${port}`); });
