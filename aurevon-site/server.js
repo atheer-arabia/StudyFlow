@@ -18,7 +18,7 @@ function makeOgImage(title, description) {
   <text x="270" y="183" fill="#f0d995" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="7">ATHEER ARABIA</text>
   <text x="105" y="335" fill="#f0e5cb" font-family="Arial,sans-serif" font-size="56" font-weight="700">${safeTitle}</text>
   <foreignObject x="108" y="370" width="960" height="110"><div xmlns="http://www.w3.org/1999/xhtml" style="font:26px/1.55 Arial,sans-serif;color:#e0d3b3">${safeDescription}</div></foreignObject>
-  <text x="108" y="525" fill="#c8b27d" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">STRATEGY · DESIGN · ENGINEERING</text>
+  <text x="108" y="525" fill="#c8b27d" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">TECHNOLOGY · INTELLIGENCE · SIMPLICITY</text>
 </svg>`;
 }
 function renderHtml(data, req, parsedUrl) {
