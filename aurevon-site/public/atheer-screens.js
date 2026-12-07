@@ -66,6 +66,27 @@
   document.body.appendChild(counter);
   document.body.appendChild(progress);
 
+  // Theme: black and gold by default. The button switches to ivory and gold and remembers the choice.
+  var themeBtn = document.createElement("button");
+  themeBtn.type = "button";
+  themeBtn.className = "screen-theme";
+  function applyTheme(mode) {
+    var ivory = mode === "ivory";
+    document.documentElement.classList.toggle("ivory", ivory);
+    themeBtn.textContent = ivory ? "أسود وذهبي" : "عاجي وذهبي";
+    themeBtn.setAttribute("aria-pressed", ivory ? "true" : "false");
+    themeBtn.setAttribute("aria-label", ivory ? "التبديل إلى الأسود والذهبي" : "التبديل إلى العاجي والذهبي");
+  }
+  themeBtn.addEventListener("click", function () {
+    var next = document.documentElement.classList.contains("ivory") ? "black" : "ivory";
+    applyTheme(next);
+    try { localStorage.setItem("atheer-theme", next); } catch (err) {}
+  });
+  document.body.appendChild(themeBtn);
+  var storedTheme = null;
+  try { storedTheme = localStorage.getItem("atheer-theme"); } catch (err) {}
+  applyTheme(storedTheme === "ivory" ? "ivory" : "black");
+
   var current = "home";
   function nameFromHash() {
     var h = (location.hash || "").replace(/^#/, "");
