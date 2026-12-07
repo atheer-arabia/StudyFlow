@@ -26,7 +26,7 @@ function renderHtml(data, req, parsedUrl) {
   const title = cleanText(parsedUrl.searchParams.get("share_title"), "ATHEER ARABIA — التقنية بذكاء، والحياة ببساطة", 90);
   const description = cleanText(parsedUrl.searchParams.get("share_description"), "أثير أرابيا تطوّر تطبيقات ذكية تساعد على تبسيط الحياة اليومية.", 180);
   let origin = "https://atheer-preview-production.up.railway.app";
-  try { origin = new URL("https://" + String(req.headers.host || "atheer.com").replace(/[^a-zA-Z0-9.:-]/g, "")).origin; } catch {}
+  try { origin = new URL("https://" + String(req.headers.host || "atheer-preview-production.up.railway.app").replace(/[^a-zA-Z0-9.:-]/g, "")).origin; } catch {}
   const imageUrl = origin + "/og-image.svg?title=" + encodeURIComponent(title) + "&description=" + encodeURIComponent(description);
   const replaceMeta = (pattern, tag) => { html = html.replace(pattern, tag); };
   replaceMeta(/<meta property="og:title"[^>]*>/, '<meta property="og:title" content="' + escapeXml(title) + '">');
