@@ -9,9 +9,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png', 'icon.svg'],
       manifest: {
-        name: 'VAYORA 1.0.0 — Stable Release',
-        short_name: 'VAYORA',
-        description: 'VAYORA — An intelligent, integrated learning platform.',
+        name: 'مسار | MASAR',
+        short_name: 'MASAR',
+        description: 'مسار — منصة تعليمية عربية لتنظيم الدراسة ومتابعة التقدم.',
         lang: 'ar',
         dir: 'rtl',
         start_url: '/',
