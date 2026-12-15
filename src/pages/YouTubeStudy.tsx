@@ -129,6 +129,8 @@ export default function YouTubeStudy() {
     setAnswer('');
     setTranscript('');
     setLiveText('');
+    setQuickQuiz([]);
+    setQuickAnswers({});
 
     if (Capacitor.isNativePlatform()) {
       try {
@@ -254,7 +256,7 @@ export default function YouTubeStudy() {
         <label className="label" htmlFor="youtube-url">رابط الفيديو</label>
         <input id="youtube-url" className="input" type="url" dir="ltr" inputMode="url"
           placeholder="https://www.youtube.com/watch?v=..." value={url}
-          onChange={event => { setUrl(event.target.value); setTranscript(''); setAnswer(''); setError(''); }} />
+          onChange={event => { setUrl(event.target.value); setTranscript(''); setAnswer(''); setError(''); setQuickQuiz([]); setQuickAnswers({}); setQuizError(''); }} />
         {videoId ? (
           <>
             <div className="aspect-video overflow-hidden rounded-xl bg-black">
