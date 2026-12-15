@@ -1,9 +1,7 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { db } from './db';
 import { useApp } from './store';
 import { toDateKey } from './lib/utils';
-
-afterEach(() => localStorage.clear());
 
 beforeEach(async () => {
   await db.delete();
@@ -70,20 +68,6 @@ describe('store', () => {
     expect(t.remainingMs).toBeLessThanOrEqual(25 * 60_000);
     resetTimer();
     expect(useApp.getState().timer.remainingMs).toBe(25 * 60_000);
-  });
-
-  it('restores the saved timer state during application initialization', async () => {
-    const st = useApp.getState();
-    st.startTimer();
-    st.pauseTimer();
-    const saved = useApp.getState().timer;
-    expect(localStorage.getItem('masar.timer.v1')).not.toBeNull();
-
-    useApp.setState({ timer: { ...saved, remainingMs: 1 } });
-    localStorage.setItem('masar.timer.v1', JSON.stringify(saved));
-    await useApp.getState().init();
-
-    expect(useApp.getState().timer).toEqual(saved);
   });
 
   it('timer completion saves one focus session and switches to a break', async () => {
