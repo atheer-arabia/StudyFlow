@@ -25,6 +25,7 @@ export const ROUTES = [
   'help',
   'today',
   'pronunciation',
+  'university-guide',
 ] as const;
 export type Route = (typeof ROUTES)[number];
 
