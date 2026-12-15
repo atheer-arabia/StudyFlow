@@ -2,7 +2,7 @@ import type { LucideIcon } from 'lucide-react';
 import {
   Award, BarChart3, BookOpen, Bot, Calculator, CalendarClock, CalendarCheck,
   FileBarChart, GitBranch, Layers, ListChecks, Repeat, Info,
-  Settings as SettingsIcon, Timer as TimerIcon, CircleHelp, Youtube, AudioLines,
+  Settings as SettingsIcon, Timer as TimerIcon, CircleHelp, Youtube, AudioLines, GraduationCap,
 } from 'lucide-react';
 import { PageTitle } from '../components/ui';
 
@@ -51,6 +51,13 @@ const GROUPS: { title: string; description: string; items: Item[] }[] = [
       { href: '#/achievements', label: 'الإنجازات', Icon: Award, tone: 'yellow' },
       { href: '#/reports', label: 'تقارير الدراسة', Icon: FileBarChart, tone: 'purple' },
       { href: '#/stats', label: 'الإحصاءات', Icon: BarChart3, tone: 'rose' },
+    ],
+  },
+  {
+    title: 'الإرشاد الجامعي',
+    description: 'تعرّف إلى مؤسسات التعليم العالي السورية ومصادر بياناتها.',
+    items: [
+      { href: '#/university-guide', label: 'المرشد الجامعي السوري', Icon: GraduationCap, tone: 'blue' },
     ],
   },
   {
