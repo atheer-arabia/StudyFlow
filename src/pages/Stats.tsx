@@ -1,10 +1,8 @@
 import { useMemo } from 'react';
-import { Award } from 'lucide-react';
 import { useApp } from '../store';
 import { Empty, PageTitle } from '../components/ui';
 import {
   accuracyBySubject,
-  computeBadges,
   computeStreak,
   lastNDays,
   minutesBySubject,
@@ -102,7 +100,6 @@ export default function Stats() {
       readiness,
       answered: attempts.length,
       correct,
-      badges: computeBadges({ totalMin, streak, answered: attempts.length, correct }),
     };
   }, [sessions, attempts, questions, subjects, exams, lessons, goal, today]);
 
@@ -114,7 +111,7 @@ export default function Stats() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-4">
-      <PageTitle title="الإحصاءات والإنجازات" subtitle="تابع تقدمك وحافظ على حماسك" />
+      <PageTitle title="الإحصاءات الدراسية" subtitle="حلّل وقت دراستك وأداءك وحدد المواد والوحدات التي تحتاج إلى مراجعة." />
 
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Tile label="اليوم" value={formatMinutes(data.todayMin)} />
