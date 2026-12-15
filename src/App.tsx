@@ -15,6 +15,7 @@ import {
   X,
   HelpCircle,
   ChevronDown,
+  GraduationCap,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useApp } from './store';
@@ -46,6 +47,7 @@ const MindMap = lazy(() => import('./pages/MindMap'));
 const Help = lazy(() => import('./pages/Help'));
 const Today = lazy(() => import('./pages/Today'));
 const PronunciationCoach = lazy(() => import('./pages/PronunciationCoach'));
+const UniversityGuide = lazy(() => import('./pages/UniversityGuide'));
 
 type NavItem = { route: Route; label: string; Icon: LucideIcon };
 
@@ -63,6 +65,7 @@ const PAGE_HINTS: Partial<Record<Route, string>> = {
   youtube: 'أدخل رابط فيديو، ثم أضف نص الترجمة لتسأل دليل عن محتواه.',
   today: 'هذه لوحة مختصرة تجمع مهامك ومراجعاتك ووقت تركيزك لهذا اليوم.',
   pronunciation: 'تدرّب على مخارج الحروف العربية، واستمع إلى النماذج وكرّر بصوتك.',
+  'university-guide': 'ابحث عن مؤسسات التعليم العالي السورية وراجع مصادر بياناتها وتاريخها قبل اتخاذ قرار التقديم.',
 };
 
 const SEARCH_PAGES: { route: Route; label: string; keywords: string }[] = [
@@ -88,6 +91,7 @@ const SEARCH_PAGES: { route: Route; label: string; keywords: string }[] = [
   { route: 'settings', label: 'الإعدادات', keywords: 'صوت مظهر نسخ احتياطي مواد' },
   { route: 'help', label: 'شرح أزرار التطبيق', keywords: 'دليل مساعدة تعليمات' },
   { route: 'pronunciation', label: 'مدرّب مخارج الحروف', keywords: 'النطق مخارج الحروف تدريب صوت قراءة فصحى' },
+  { route: 'university-guide', label: 'المرشد الجامعي السوري', keywords: 'دليل الجامعات السورية حكومية خاصة معاهد مؤسسات التعليم العالي' },
 ];
 
 /** التنقل المختصر؛ جميع الصفحات متاحة من «كل الميزات» */
@@ -133,6 +137,7 @@ const PAGES: Record<Route, ComponentType<any>> = {
   help: Help,
   today: Today,
   pronunciation: PronunciationCoach,
+  'university-guide': UniversityGuide,
 };
 
 function useOnline(): boolean {
