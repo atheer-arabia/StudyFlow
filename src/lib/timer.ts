@@ -1,5 +1,4 @@
 import type { Settings } from '../db';
-import type { TimerState } from '../store';
 
 const TIMER_STORAGE_KEY = 'masar.timer.v1';
 
@@ -49,6 +48,15 @@ export function restoreTimerState(settings: Pick<Settings, 'focusMin' | 'shortMi
 }
 
 export type TimerMode = 'focus' | 'short' | 'long';
+
+export interface TimerState {
+  mode: TimerMode;
+  running: boolean;
+  endAt: number | null;
+  remainingMs: number;
+  subjectId: number | null;
+  cycles: number;
+}
 
 export const MODE_LABEL: Record<TimerMode, string> = {
   focus: 'تركيز',
