@@ -167,6 +167,13 @@ describe('store', () => {
     expect(useApp.getState().marks[0].mark).toBeNull();
   });
 
+  it('restores the persisted timer during application initialization', async () => {
+    const saved = { mode: 'short' as const, running: false, endAt: null, remainingMs: 75_000, subjectId: null, cycles: 2 };
+    localStorage.setItem('masar.timer.v1', JSON.stringify(saved));
+    await useApp.getState().init();
+    expect(useApp.getState().timer).toEqual(saved);
+  });
+
   it('records the selected answer for later mistake analysis', async () => {
     const question = useApp.getState().questions[0];
     await useApp.getState().recordAttempt(question, false, 1);
