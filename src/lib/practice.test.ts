@@ -95,6 +95,22 @@ describe('practice', () => {
     expect(Math.round(w[0].accuracy * 100)).toBe(33);
   });
 
+  it('mistakesPrompt includes the latest selected wrong option when recorded', () => {
+    const question = { ...q(1), options: ['اختيار خاطئ', 'الإجابة الصحيحة'], answerIndex: 1 };
+    const attempts = [
+      { ...at(1, false, 10), id: 1, selectedIndex: 0 },
+      { ...at(1, false, 11), id: 2, selectedIndex: 0 },
+    ];
+    const prompt = mistakesPrompt([question], () => 'الرياضيات', attempts);
+    expect(prompt).toContain('إجابة الطالب: اختيار خاطئ');
+    expect(prompt).toContain('الإجابة الصحيحة: الإجابة الصحيحة');
+  });
+
+  it('mistakesPrompt handles legacy attempts without a selected option', () => {
+    const prompt = mistakesPrompt([q(1)], () => 'الفيزياء', [at(1, false, 1)]);
+    expect(prompt).toContain('إجابة الطالب: غير مسجل في هذه المحاولة');
+  });
+
   it('mistakesPrompt lists at most 6 questions with the correct answer', () => {
     const qs = Array.from({ length: 8 }, (_, i) => ({ id: i, subjectId: 1, text: 'سؤال' + i, options: ['خطأ', 'صح'], answerIndex: 1 }));
     const p = mistakesPrompt(qs, () => 'الفيزياء');

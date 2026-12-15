@@ -97,7 +97,7 @@ interface AppState {
   addQuestion: (q: NewQuestion) => Promise<void>;
   removeQuestion: (id: number) => Promise<void>;
   importQuestions: (list: ExportedQuestion[]) => Promise<number>;
-  recordAttempt: (q: Question, correct: boolean) => Promise<void>;
+  recordAttempt: (q: Question, correct: boolean, selectedIndex?: number) => Promise<void>;
   saveResult: (r: NewResult) => Promise<void>;
 
   setBranch: (branch: Branch, grade: Grade) => Promise<void>;
@@ -342,11 +342,12 @@ export const useApp = create<AppState>((set, get) => {
       return count;
     },
 
-    recordAttempt: async (q, correct) => {
+    recordAttempt: async (q, correct, selectedIndex) => {
       await db.attempts.add({
         questionId: q.id,
         subjectId: q.subjectId,
         correct,
+        ...(Number.isInteger(selectedIndex) && selectedIndex! >= 0 && selectedIndex! < q.options.length ? { selectedIndex } : {}),
         at: Date.now(),
         dateKey: toDateKey(),
       });
