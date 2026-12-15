@@ -11,6 +11,7 @@ import {
   minutesByDay,
 } from '../lib/stats';
 import { addDays, daysUntil, formatMinutes, toDateKey, weekdayShort } from '../lib/utils';
+import { weakUnits as findWeakUnits } from '../lib/practice';
 
 export default function Stats() {
   const sessions = useApp((s) => s.sessions);
@@ -31,32 +32,25 @@ export default function Stats() {
     const correct = attempts.filter((a) => a.correct).length;
     const subjectMin = [...minutesBySubject(sessions).entries()].sort((a, b) => b[1] - a[1]);
     const acc = [...accuracyBySubject(attempts).entries()];
-    const questionById = new Map(questions.map((q) => [q.id, q]));
     const subjectStats = new Map<number, { total: number; wrong: number }>();
-    const unitStats = new Map<string, { subjectId: number; unit: string; total: number; wrong: number }>();
     for (const attempt of attempts) {
       const subject = subjectStats.get(attempt.subjectId) ?? { total: 0, wrong: 0 };
       subject.total += 1;
       if (!attempt.correct) subject.wrong += 1;
       subjectStats.set(attempt.subjectId, subject);
-      const unit = questionById.get(attempt.questionId)?.unit?.trim();
-      if (unit) {
-        const key = String(attempt.subjectId) + ':' + unit;
-        const stats = unitStats.get(key) ?? { subjectId: attempt.subjectId, unit, total: 0, wrong: 0 };
-        stats.total += 1;
-        if (!attempt.correct) stats.wrong += 1;
-        unitStats.set(key, stats);
-      }
     }
     const weakSubjects = [...subjectStats.entries()]
       .filter(([, s]) => s.total >= 3 && s.wrong / s.total >= 0.35)
       .map(([id, s]) => ({ id, total: s.total, wrong: s.wrong, accuracy: Math.round(((s.total - s.wrong) / s.total) * 100) }))
       .sort((a, b) => a.accuracy - b.accuracy);
-    const weakUnits = [...unitStats.entries()]
-      .filter(([, s]) => s.total >= 3 && s.wrong / s.total >= 0.35)
-      .map(([key, s]) => ({ key, ...s, accuracy: Math.round(((s.total - s.wrong) / s.total) * 100) }))
-      .sort((a, b) => a.accuracy - b.accuracy)
-      .slice(0, 5);
+    const weakUnits = findWeakUnits(attempts, questions, 3, 5).map((unit) => ({
+      key: String(unit.subjectId) + ':' + unit.unit,
+      subjectId: unit.subjectId,
+      unit: unit.unit,
+      total: unit.attempts,
+      wrong: unit.attempts - Math.round(unit.accuracy * unit.attempts),
+      accuracy: Math.round(unit.accuracy * 100),
+    }));
     const weakest = weakUnits[0];
     const weakestSubject = weakSubjects[0];
     const recommendation = weakest

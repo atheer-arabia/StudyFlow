@@ -95,6 +95,34 @@ describe('practice', () => {
     expect(Math.round(w[0].accuracy * 100)).toBe(33);
   });
 
+
+  it('weakUnits uses a strict 70% accuracy threshold and requires three attempts', () => {
+    const qs = [q(1), q(2), q(3), q(4), q(5), q(6)].map((question, index) => ({
+      ...question,
+      unit: index < 3 ? 'عتبة 70' : index < 5 ? 'محاولتان' : 'أقل من 70',
+    }));
+    const attempts = [
+      at(1, true, 1), at(2, true, 2), at(3, false, 3),
+      at(1, true, 9), at(2, true, 10), at(3, true, 11), at(1, true, 12),
+      at(2, true, 13), at(3, false, 14), at(1, false, 15),
+      at(4, false, 4), at(5, false, 5),
+      at(6, true, 6), at(6, false, 7), at(6, false, 8),
+    ];
+    const result = weakUnits(attempts, qs);
+    expect(result.map((item) => item.unit)).toEqual(['أقل من 70']);
+    expect(result[0].accuracy).toBeCloseTo(1 / 3);
+    expect(result[0].attempts).toBe(3);
+  });
+
+  it('weakUnits respects custom minimum attempts and result limit', () => {
+    const qs = [q(1), q(2), q(3), q(4)].map((question, index) => ({
+      ...question,
+      unit: index < 2 ? 'وحدة أ' : 'وحدة ب',
+    }));
+    const attempts = [at(1, false, 1), at(2, true, 2), at(3, false, 3), at(4, false, 4)];
+    expect(weakUnits(attempts, qs, 2, 1)).toHaveLength(1);
+  });
+
   it('mistakesPrompt lists at most 6 questions with the correct answer', () => {
     const qs = Array.from({ length: 8 }, (_, i) => ({ id: i, subjectId: 1, text: 'سؤال' + i, options: ['خطأ', 'صح'], answerIndex: 1 }));
     const p = mistakesPrompt(qs, () => 'الفيزياء');
