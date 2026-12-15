@@ -15,7 +15,6 @@ import {
   X,
   HelpCircle,
   ChevronDown,
-  GraduationCap,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useApp } from './store';
