@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Browser } from '@capacitor/browser';
 import { Capacitor } from '@capacitor/core';
-import { Download, ExternalLink, Youtube, Compass, MessageCircle, Mic, MicOff, Send, Loader2 } from 'lucide-react';
+import { ExternalLink, Youtube, Compass, MessageCircle, Mic, MicOff, Send, Loader2 } from 'lucide-react';
 import { PageTitle } from '../components/ui';
 import { askVideo, requestQuiz } from '../lib/chatStore';
 import { parseGeneratedQuiz, type ExportedQuestion } from '../lib/questionsIO';
@@ -129,6 +129,8 @@ export default function YouTubeStudy() {
     setAnswer('');
     setTranscript('');
     setLiveText('');
+    setQuickQuiz([]);
+    setQuickAnswers({});
 
     if (Capacitor.isNativePlatform()) {
       try {
@@ -234,15 +236,15 @@ export default function YouTubeStudy() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-4">
-      <PageTitle title="YouTube داخل VAYORA" subtitle="تصفّح YouTube وابحث عن الدروس وشاهدها من داخل تجربة VAYORA." />
+      <PageTitle title="التعلّم من الفيديو" subtitle="شاهد الدرس، حوّل شرحه إلى نص، ثم اسأل دليل واختبر فهمك." />
 
       <section className="card space-y-3">
         <div className="flex items-center gap-2">
           <Youtube size={22} className="text-rose-500" />
-          <h2 className="font-bold">تصفّح YouTube من داخل VAYORA</h2>
+          <h2 className="font-bold">تصفّح YouTube</h2>
         </div>
         <p className="text-sm leading-6 text-muted">
-          افتح واجهة YouTube لتبحث عن الفيديوهات وتتصفحها وتشاهدها. في تطبيق Android تُفتح نافذة تصفح مدمجة؛ أما نسخة الويب فقد تفتح YouTube في تبويب جديد بسبب قيود المتصفح.
+          افتح YouTube للبحث عن الدروس ومشاهدتها. في Android تُفتح نافذة تصفح مدمجة، وفي الويب قد يُفتح تبويب جديد بحسب المتصفح.
         </p>
         <button type="button" className="btn btn-primary w-full" onClick={() => void openYouTube()}>
           <Compass size={17} /> فتح YouTube
@@ -250,11 +252,11 @@ export default function YouTubeStudy() {
       </section>
 
       <section className="card space-y-3">
-        <h2 className="font-bold">مشاهدة فيديو داخل VAYORA</h2>
+        <h2 className="font-bold">مشاهدة الفيديو</h2>
         <label className="label" htmlFor="youtube-url">رابط الفيديو</label>
         <input id="youtube-url" className="input" type="url" dir="ltr" inputMode="url"
           placeholder="https://www.youtube.com/watch?v=..." value={url}
-          onChange={event => { setUrl(event.target.value); setTranscript(''); setAnswer(''); setError(''); }} />
+          onChange={event => { setUrl(event.target.value); setTranscript(''); setAnswer(''); setError(''); setQuickQuiz([]); setQuickAnswers({}); setQuizError(''); }} />
         {videoId ? (
           <>
             <div className="aspect-video overflow-hidden rounded-xl bg-black">
@@ -267,13 +269,7 @@ export default function YouTubeStudy() {
               <a className="btn btn-ghost" href={videoUrl} target="_blank" rel="noreferrer">
                 <ExternalLink size={16} /> فتح على YouTube
               </a>
-              <a className="btn btn-ghost" href={videoUrl} target="_blank" rel="noreferrer">
-                <Download size={16} /> خيارات التنزيل الرسمية
-              </a>
             </div>
-            <p className="text-xs leading-5 text-muted">
-              التنزيل متاح فقط عبر خيارات YouTube الرسمية عندما يسمح الفيديو والمنطقة والحساب بذلك. لا يتيح VAYORA تنزيل ملفات الفيديو من خوادم YouTube.
-            </p>
           </>
         ) : url.trim() ? (
           <p className="text-xs text-bad">الرابط غير صالح. استخدم رابط فيديو عادي أو Shorts أو youtu.be.</p>
@@ -285,10 +281,10 @@ export default function YouTubeStudy() {
       <section className="card space-y-3">
         <div className="flex items-center gap-2">
           <MessageCircle size={19} className="text-accent" />
-          <h2 className="font-bold">اسأل AVORA عن الفيديو</h2>
+          <h2 className="font-bold">اسأل دليل عن الفيديو</h2>
         </div>
         <p className="text-sm leading-6 text-muted">
-          شغّل الفيديو ثم ابدأ الالتقاط. على Android يلتقط VAYORA صوت تشغيل الوسائط المسموح به من النظام ويحوّله محلياً إلى نص باستخدام Whisper المضمّن داخل التطبيق، دون استخدام الميكروفون بديلاً. نسخة الويب تحتفظ بالتقاط الميكروفون.
+          شغّل الفيديو ثم ابدأ الالتقاط. على Android يحاول التطبيق التقاط صوت الوسائط المسموح به من النظام وتحويله محلياً إلى نص. في نسخة الويب يُستخدم الميكروفون، لذلك قد تحتاج إلى تشغيل الصوت عبر مكبر الجهاز.
         </p>
         <div className="flex flex-wrap gap-2">
           {!capturing ? (
@@ -341,16 +337,16 @@ export default function YouTubeStudy() {
           {quickQuiz.length > 0 && Object.keys(quickAnswers).length === quickQuiz.length && <p className="text-sm font-bold">نتيجتك: {quickQuiz.filter((item, index) => quickAnswers[index] === item.answerIndex).length} من {quickQuiz.length}</p>}
         </div>
         <label className="label" htmlFor="avora-video-question">سؤالك عن الفيديو</label>
-        <input id="avora-video-question" className="input" value={question}
+        <input id="daleel-video-question" className="input" value={question}
           onChange={event => setQuestion(event.target.value)} maxLength={500}
           placeholder="مثلاً: لخّص الفكرة الرئيسية واشرحها..." />
         <button className="btn btn-primary w-full" type="button"
           onClick={() => void submitQuestion()}
           disabled={!videoId || transcript.trim().length < 20 || !question.trim() || busy || capturing}>
-          {busy ? <><Loader2 size={17} className="animate-spin" /> جارٍ التحليل...</> : <><Send size={17} /> اسأل AVORA</>}
+          {busy ? <><Loader2 size={17} className="animate-spin" /> جارٍ التحليل...</> : <><Send size={17} /> اسأل دليل</>}
         </button>
         {error && <p role="alert" className="text-sm text-bad">{error}</p>}
-        {answer && <div className="rounded-xl border border-subtle p-4 space-y-2"><h3 className="font-bold">إجابة AVORA</h3><p className="text-sm leading-7 whitespace-pre-wrap">{answer}</p></div>}
+        {answer && <div className="rounded-xl border border-subtle p-4 space-y-2"><h3 className="font-bold">إجابة دليل</h3><p className="text-sm leading-7 whitespace-pre-wrap">{answer}</p></div>}
         <p className="text-xs leading-5 text-muted">
           على Android تتم معالجة الصوت محلياً بمحرك Whisper المضمّن، ولا يعتمد تحويله إلى نص على خدمة تعرّف خارجية. قد يمنع Android التقاط صوت بعض التطبيقات أو الفيديوهات وفق سياسة الحماية. في نسخة الويب يبقى الالتقاط عبر الميكروفون وخدمة التعرّف المتاحة في المتصفح.
         </p>

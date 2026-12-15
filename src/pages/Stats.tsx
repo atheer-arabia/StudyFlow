@@ -1,10 +1,8 @@
 import { useMemo } from 'react';
-import { Award } from 'lucide-react';
 import { useApp } from '../store';
 import { Empty, PageTitle } from '../components/ui';
 import {
   accuracyBySubject,
-  computeBadges,
   computeStreak,
   lastNDays,
   minutesBySubject,
@@ -102,7 +100,6 @@ export default function Stats() {
       readiness,
       answered: attempts.length,
       correct,
-      badges: computeBadges({ totalMin, streak, answered: attempts.length, correct }),
     };
   }, [sessions, attempts, questions, subjects, exams, lessons, goal, today]);
 
@@ -114,7 +111,7 @@ export default function Stats() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-4">
-      <PageTitle title="الإحصاءات والإنجازات" subtitle="تابع تقدمك وحافظ على حماسك" />
+      <PageTitle title="الإحصاءات الدراسية" subtitle="حلّل وقت دراستك وأداءك وحدد المواد والوحدات التي تحتاج إلى مراجعة." />
 
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Tile label="اليوم" value={formatMinutes(data.todayMin)} />
@@ -261,23 +258,6 @@ export default function Stats() {
         )}
       </section>
 
-      <section className="card">
-        <h2 className="mb-3 font-bold">الأوسمة</h2>
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {data.badges.map((b) => (
-            <li
-              key={b.id}
-              className={`rounded-xl border p-3 text-center transition ${
-                b.earned ? 'border-accent/60 bg-accent/10' : 'border-line opacity-50'
-              }`}
-            >
-              <Award className={`mx-auto mb-1 ${b.earned ? 'text-accent' : 'text-muted'}`} size={24} />
-              <p className="text-sm font-bold">{b.title}</p>
-              <p className="mt-0.5 text-[11px] text-muted">{b.desc}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
     </div>
   );
 }

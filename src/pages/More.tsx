@@ -21,8 +21,8 @@ const GROUPS: { title: string; description: string; items: Item[] }[] = [
     ],
   },
   {
-    title: 'تدريب النطق',
-    description: 'تعلّم مخارج الحروف العربية واستمع إلى نماذج صوتية ثم تدرّب بصوتك.',
+    title: 'مهارات اللغة',
+    description: 'تعلّم مواضع الحروف واستمع إلى أمثلة ثم راجع تفريغ قراءتك التقريبي.',
     items: [
       { href: '#/pronunciation', label: 'مدرّب مخارج الحروف', Icon: AudioLines, tone: 'violet' },
     ],
@@ -48,9 +48,9 @@ const GROUPS: { title: string; description: string; items: Item[] }[] = [
     title: 'متابعة التقدم',
     description: 'راجع إنجازاتك واطّلع على تقاريرك.',
     items: [
-      { href: '#/achievements', label: 'الإنجازات', Icon: Award, tone: 'yellow' },
-      { href: '#/reports', label: 'تقارير الدراسة', Icon: FileBarChart, tone: 'purple' },
-      { href: '#/stats', label: 'الإحصاءات', Icon: BarChart3, tone: 'rose' },
+      { href: '#/achievements', label: 'نقاط الخبرة والشارات', Icon: Award, tone: 'yellow' },
+      { href: '#/reports', label: 'التقرير الأسبوعي والطباعة', Icon: FileBarChart, tone: 'purple' },
+      { href: '#/stats', label: 'تحليل الأداء ونقاط الضعف', Icon: BarChart3, tone: 'rose' },
     ],
   },
   {
