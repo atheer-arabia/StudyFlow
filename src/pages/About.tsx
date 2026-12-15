@@ -1,5 +1,5 @@
 import { ArrowLeft, BookOpen, BrainCircuit, GraduationCap } from 'lucide-react';
-import PageTitle from '../components/PageTitle';
+import { PageTitle } from '../components/ui';
 
 export default function About() {
   return (
