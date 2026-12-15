@@ -128,10 +128,28 @@ export function weakUnits(attempts: readonly Attempt[], questions: readonly Ques
 }
 
 /** طلب للمعلّم: تحليل نمط أخطائي (حتى 6 أسئلة) واقتراح خطة إصلاح قصيرة */
-export function mistakesPrompt(mistakes: readonly Question[], subjectName: (id: number) => string): string {
+export function mistakesPrompt(
+  mistakes: readonly Question[],
+  subjectName: (id: number) => string,
+  attempts: readonly Attempt[] = [],
+): string {
+  const latest = new Map<number, Attempt>();
+  for (const attempt of attempts) {
+    const previous = latest.get(attempt.questionId);
+    if (!previous || attempt.at > previous.at || (attempt.at === previous.at && attempt.id > previous.id)) {
+      latest.set(attempt.questionId, attempt);
+    }
+  }
   const list = mistakes
     .slice(0, 6)
-    .map((q, i) => `${i + 1}) [${subjectName(q.subjectId)}] ${q.text}\nالإجابة الصحيحة: ${q.options[q.answerIndex]}`)
-    .join('\n\n');
-  return `هذه أسئلة أخطأت فيها مؤخراً. حلّل لي أنماط أخطائي (ما الذي أخلط فيه؟)، ثم اقترح خطة مراجعة قصيرة من 3 نقاط:\n\n${list}`;
+    .map((q, i) => {
+      const attempt = latest.get(q.id);
+      const selected = attempt?.selectedIndex;
+      const chosen = Number.isInteger(selected) && selected! >= 0 && selected! < q.options.length
+        ? q.options[selected!]
+        : 'غير مسجل في هذه المحاولة';
+      return `${i + 1}) [${subjectName(q.subjectId)}] ${q.text}\nإجابة الطالب: ${chosen}\nالإجابة الصحيحة: ${q.options[q.answerIndex]}`;
+    })
+    .join('\\n\\n');
+  return `هذه أسئلة أخطأت فيها مؤخراً. قارن إجابة الطالب بالإجابة الصحيحة، وحدد المفهوم أو سبب الخلط المحتمل دون افتراض معلومات غير موجودة، ثم اقترح خطة مراجعة قصيرة من 3 نقاط:\\n\\n${list}`;
 }
