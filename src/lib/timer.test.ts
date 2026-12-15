@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { DEFAULT_SETTINGS } from '../seed';
-import type { TimerState } from '../store';
+import type { TimerState } from './timer';
 import { modeMs, persistTimerState, restoreTimerState } from './timer';
 
 afterEach(() => localStorage.clear());
