@@ -96,7 +96,7 @@ export default function Quiz() {
     const ok = i === q.answerIndex;
     if (ok) setScore((s) => s + 1);
     else setWrong((w) => [...w, q]);
-    void recordAttempt(q, ok);
+    void recordAttempt(q, ok, i);
   };
 
   const next = () => {
@@ -323,7 +323,7 @@ export default function Quiz() {
                 className="btn btn-ghost w-full"
                 onClick={() => {
                   const name = (id: number) => subjects.find((s) => s.id === id)?.name ?? 'مادة';
-                  void useChat.getState().send(mistakesPrompt(mistakes, name));
+                  void useChat.getState().send(mistakesPrompt(mistakes, name, attempts));
                   window.location.hash = '#/assistant';
                 }}
               >
