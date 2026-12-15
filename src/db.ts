@@ -55,6 +55,8 @@ export interface Attempt {
   questionId: number;
   subjectId: number;
   correct: boolean;
+  /** الخيار الذي اختاره الطالب؛ غير موجود في المحاولات القديمة. */
+  selectedIndex?: number;
   at: number;
   dateKey: string;
 }
