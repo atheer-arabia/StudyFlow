@@ -1,4 +1,4 @@
-name: VAYORA quality checks
+name: MASAR quality checks
 
 on:
   push:
@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: vayora-ci-${{ github.workflow }}-${{ github.ref }}
+  group: masar-ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
