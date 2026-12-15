@@ -48,6 +48,11 @@ describe('timer persistence', () => {
     expect(restoreTimerState(settings)).toEqual(timer);
   });
 
+  it('keeps an expired running timer at zero for the normal completion tick', () => {
+    persistTimerState({ mode: 'focus', running: true, endAt: Date.now() - 1, remainingMs: 1, subjectId: null, cycles: 0 });
+    expect(restoreTimerState(settings)).toMatchObject({ running: true, remainingMs: 0, endAt: Date.now() - 1 });
+  });
+
   it('rejects malformed persisted data safely', () => {
     localStorage.setItem('masar.timer.v1', JSON.stringify({
       mode: 'unknown',
