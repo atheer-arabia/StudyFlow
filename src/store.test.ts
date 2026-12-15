@@ -167,6 +167,13 @@ describe('store', () => {
     expect(useApp.getState().marks[0].mark).toBeNull();
   });
 
+  it('records the selected answer for later mistake analysis', async () => {
+    const question = useApp.getState().questions[0];
+    await useApp.getState().recordAttempt(question, false, 1);
+    const attempt = useApp.getState().attempts.at(-1);
+    expect(attempt?.selectedIndex).toBe(1);
+  });
+
   it('saveResult stores quiz and simulator results', async () => {
     await useApp.getState().saveResult({ kind: 'simulator', subjectId: null, score: 7, total: 10, seconds: 90 });
     const [r] = useApp.getState().results;
