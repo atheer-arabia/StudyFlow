@@ -55,6 +55,8 @@ export interface Attempt {
   questionId: number;
   subjectId: number;
   correct: boolean;
+  /** Selected answer; absent on attempts from older app versions. */
+  selectedIndex?: number;
   at: number;
   dateKey: string;
 }

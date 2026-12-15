@@ -22,7 +22,7 @@ import { applyTheme } from './lib/theme';
 import { primeAudio } from './lib/sound';
 import { speak } from './lib/voice';
 import { notify, requestNotifyPermission } from './lib/notify';
-import { modeMs, type TimerMode } from './lib/timer';
+import { modeMs, persistTimerState, restoreTimerState, type TimerMode, type PersistedTimerState } from './lib/timer';
 import { toDateKey } from './lib/utils';
 import { cardDue, nextStep, sanitizeIntervals, scheduleNext } from './lib/spaced';
 import { DEFAULT_MAX } from './lib/calc';
@@ -30,14 +30,7 @@ import { missingBranchSubjects } from './lib/bac';
 import { importBackup as writeBackup, parseBackup } from './lib/backup';
 import type { ExportedQuestion } from './lib/questionsIO';
 
-export interface TimerState {
-  mode: TimerMode;
-  running: boolean;
-  endAt: number | null;
-  remainingMs: number;
-  subjectId: number | null;
-  cycles: number;
-}
+export type TimerState = PersistedTimerState;
 
 type NewTask = Omit<Task, 'id' | 'done'>;
 type NewExam = Omit<Exam, 'id'>;
@@ -97,7 +90,7 @@ interface AppState {
   addQuestion: (q: NewQuestion) => Promise<void>;
   removeQuestion: (id: number) => Promise<void>;
   importQuestions: (list: ExportedQuestion[]) => Promise<number>;
-  recordAttempt: (q: Question, correct: boolean) => Promise<void>;
+  recordAttempt: (q: Question, correct: boolean, selectedIndex?: number) => Promise<void>;
   saveResult: (r: NewResult) => Promise<void>;
 
   setBranch: (branch: Branch, grade: Grade) => Promise<void>;
@@ -187,7 +180,7 @@ export const useApp = create<AppState>((set, get) => {
       const settings = await readSettings();
       await loadAll();
       applyTheme(settings.theme);
-      set({ settings, timer: initialTimer(settings), ready: true });
+      set({ settings, timer: restoreTimerState(settings) ?? initialTimer(settings), ready: true });
     },
 
     updateSettings: async (patch) => {
@@ -342,11 +335,12 @@ export const useApp = create<AppState>((set, get) => {
       return count;
     },
 
-    recordAttempt: async (q, correct) => {
+    recordAttempt: async (q, correct, selectedIndex) => {
       await db.attempts.add({
         questionId: q.id,
         subjectId: q.subjectId,
         correct,
+        ...(Number.isInteger(selectedIndex) && selectedIndex! >= 0 && selectedIndex! < q.options.length ? { selectedIndex } : {}),
         at: Date.now(),
         dateKey: toDateKey(),
       });
@@ -602,4 +596,10 @@ export const useApp = create<AppState>((set, get) => {
       else notify('انتهت الاستراحة', 'هيا نبدأ جلسة تركيز جديدة.');
     },
   };
+});
+
+
+// Persist the timer independently from study data so reloads can restore it.
+useApp.subscribe((state, previous) => {
+  if (state.timer !== previous.timer) persistTimerState(state.timer);
 });

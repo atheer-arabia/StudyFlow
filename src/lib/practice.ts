@@ -6,12 +6,12 @@ export function currentMistakes(attempts: readonly Attempt[], questions: readonl
   const last = new Map<number, Attempt>();
   for (const a of attempts) {
     const prev = last.get(a.questionId);
-    if (!prev || a.at >= prev.at) last.set(a.questionId, a);
+    if (!prev || a.at > prev.at || (a.at === prev.at && a.id > prev.id)) last.set(a.questionId, a);
   }
   const byId = new Map(questions.map((q) => [q.id, q]));
   return [...last.values()]
     .filter((a) => !a.correct && byId.has(a.questionId))
-    .sort((a, b) => b.at - a.at)
+    .sort((a, b) => b.at - a.at || b.id - a.id)
     .map((a) => byId.get(a.questionId) as Question);
 }
 
@@ -128,10 +128,13 @@ export function weakUnits(attempts: readonly Attempt[], questions: readonly Ques
 }
 
 /** طلب للمعلّم: تحليل نمط أخطائي (حتى 6 أسئلة) واقتراح خطة إصلاح قصيرة */
-export function mistakesPrompt(mistakes: readonly Question[], subjectName: (id: number) => string): string {
-  const list = mistakes
-    .slice(0, 6)
-    .map((q, i) => `${i + 1}) [${subjectName(q.subjectId)}] ${q.text}\nالإجابة الصحيحة: ${q.options[q.answerIndex]}`)
-    .join('\n\n');
-  return `هذه أسئلة أخطأت فيها مؤخراً. حلّل لي أنماط أخطائي (ما الذي أخلط فيه؟)، ثم اقترح خطة مراجعة قصيرة من 3 نقاط:\n\n${list}`;
+export function mistakesPrompt(mistakes: readonly Question[], subjectName: (id: number) => string, attempts: readonly Attempt[] = []): string {
+  const latest = new Map<number, Attempt>();
+  for (const a of attempts) { const prev = latest.get(a.questionId); if (!prev || a.at > prev.at || (a.at === prev.at && a.id > prev.id)) latest.set(a.questionId, a); }
+  const list = mistakes.slice(0, 6).map((q, i) => {
+    const selected = latest.get(q.id)?.selectedIndex;
+    const chosen = Number.isInteger(selected) && selected! >= 0 && selected! < q.options.length ? q.options[selected!] : 'غير مسجل في هذه المحاولة';
+    return `${i + 1}) [${subjectName(q.subjectId)}] ${q.text}\nإجابة الطالب: ${chosen}\nالإجابة الصحيحة: ${q.options[q.answerIndex]}`;
+  }).join('\n\n');
+  return `هذه أسئلة أخطأت فيها مؤخراً. قارن إجابة الطالب بالإجابة الصحيحة، وحدد سبب الخلط المحتمل دون افتراض معلومات غير موجودة، ثم اقترح خطة مراجعة قصيرة من 3 نقاط:\n\n${list}`;
 }
