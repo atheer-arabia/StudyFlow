@@ -20,6 +20,17 @@ describe('practice', () => {
     expect(currentMistakes([], questions)).toEqual([]);
   });
 
+  it('currentMistakes uses the larger attempt id when timestamps are equal', () => {
+    const questions = [q(1), q(2)];
+    const attempts = [
+      { ...at(1, true, 100), id: 10 },
+      { ...at(1, false, 100), id: 11 },
+      { ...at(2, false, 100), id: 20 },
+      { ...at(2, true, 100), id: 21 },
+    ];
+    expect(currentMistakes(attempts, questions).map((question) => question.id)).toEqual([1]);
+  });
+
   it('mistakesBySubject counts per subject', () => {
     const m = mistakesBySubject([q(1, 1), q(2, 1), q(3, 2)]);
     expect(m.get(1)).toBe(2);
