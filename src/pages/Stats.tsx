@@ -258,23 +258,6 @@ export default function Stats() {
         )}
       </section>
 
-      <section className="card">
-        <h2 className="mb-3 font-bold">الأوسمة</h2>
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {data.badges.map((b) => (
-            <li
-              key={b.id}
-              className={`rounded-xl border p-3 text-center transition ${
-                b.earned ? 'border-accent/60 bg-accent/10' : 'border-line opacity-50'
-              }`}
-            >
-              <Award className={`mx-auto mb-1 ${b.earned ? 'text-accent' : 'text-muted'}`} size={24} />
-              <p className="text-sm font-bold">{b.title}</p>
-              <p className="mt-0.5 text-[11px] text-muted">{b.desc}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
     </div>
   );
 }
