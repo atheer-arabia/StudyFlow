@@ -82,6 +82,15 @@ describe('store', () => {
     expect(after.timer.cycles).toBe(1);
   });
 
+  it('records the selected answer option with each new attempt', async () => {
+    const question = useApp.getState().questions[0];
+    await useApp.getState().recordAttempt(question, false, 1);
+    const saved = await db.attempts.orderBy('id').last();
+    expect(saved?.questionId).toBe(question.id);
+    expect(saved?.correct).toBe(false);
+    expect(saved?.selectedIndex).toBe(1);
+  });
+
   it('importQuestions creates missing subjects', async () => {
     const n = await useApp.getState().importQuestions([
       { subject: 'مادة جديدة', text: 'س؟', options: ['أ', 'ب'], answerIndex: 0 },
