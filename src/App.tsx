@@ -347,14 +347,14 @@ function OfflineChip() {
 
 function Brand() {
   return (
-    <a href="#/home" className="masar-brand flex items-center gap-3" aria-label="مسار — الرئيسية">
-      <span className="masar-brand-mark">
+    <a href="#/home" className="vayora-brand flex items-center gap-3" aria-label="مسار — الرئيسية">
+      <span className="vayora-brand-mark">
         <img src="/icon.svg" alt="" width={38} height={38} className="h-9 w-9 object-contain" />
       </span>
       <span className="flex flex-col leading-tight">
-        <span className="masar-brand-name" dir="ltr">MASAR</span>
+        <span className="vayora-brand-name" dir="ltr">MASAR</span>
         <span className="text-[10px] text-muted">مسار النهضة · منصة تعليمية</span>
-        <span className="masar-brand-parent mt-1" dir="ltr"><span aria-hidden="true">◆</span> ATHEER</span>
+        <span className="vayora-brand-parent mt-1" dir="ltr"><span aria-hidden="true">◆</span> ATHEER</span>
       </span>
     </a>
   );
