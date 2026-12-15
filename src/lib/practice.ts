@@ -6,12 +6,12 @@ export function currentMistakes(attempts: readonly Attempt[], questions: readonl
   const last = new Map<number, Attempt>();
   for (const a of attempts) {
     const prev = last.get(a.questionId);
-    if (!prev || a.at >= prev.at) last.set(a.questionId, a);
+    if (!prev || a.at > prev.at || (a.at === prev.at && a.id > prev.id)) last.set(a.questionId, a);
   }
   const byId = new Map(questions.map((q) => [q.id, q]));
   return [...last.values()]
     .filter((a) => !a.correct && byId.has(a.questionId))
-    .sort((a, b) => b.at - a.at)
+    .sort((a, b) => b.at - a.at || b.id - a.id)
     .map((a) => byId.get(a.questionId) as Question);
 }
 
