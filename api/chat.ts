@@ -1,7 +1,7 @@
 import { createClient } from 'redis';
 
 /**
- * AVORA uses Groq's free API tier as its primary engine, with OpenRouter as an
+ * Daleel uses Groq's API tier as its primary engine, with OpenRouter as an
  * optional fallback. Provider keys remain server-side only.
  */
 
@@ -412,7 +412,7 @@ async function handlePost(request: Request): Promise<Response> {
       if (upstream?.status === 429) {
         return json({
           code: 'extra_usage_consent_required',
-          error: 'انتهى رصيدك المجاني الحالي. هل توافق على تفعيل الاستخدام الإضافي لمتابعة العمل مع AVORA AI؟ قد تترتب تكلفة إضافية، ولن نفعّله دون موافقتك.',
+          error: 'انتهى رصيدك المجاني الحالي. هل توافق على تفعيل الاستخدام الإضافي لمتابعة العمل مع دليل؟ قد تترتب تكلفة إضافية، ولن نفعّله دون موافقتك.',
         }, 402);
       }
       const transient = upstream === null || upstream.status >= 500;
@@ -475,7 +475,7 @@ const MOBILE_APP_ORIGINS = new Set([
 ]);
 
 const CONFIGURED_WEB_ORIGINS = new Set(
-  (environment().VAYORA_ALLOWED_ORIGINS ?? '')
+  (environment().MASAR_ALLOWED_ORIGINS ?? environment().VAYORA_ALLOWED_ORIGINS ?? '')
     .split(',')
     .map((origin) => origin.trim())
     .filter(Boolean),
@@ -484,7 +484,6 @@ const CONFIGURED_WEB_ORIGINS = new Set(
 const TRUSTED_WEB_HOSTS = new Set([
   'studyflow-preview-preview.up.railway.app',
   'study-flow-mhm23.vercel.app',
-  'aurevon-tech-site.vercel.app',
 ]);
 
 function isAllowedOrigin(origin: string, request?: Request): boolean {
@@ -516,7 +515,7 @@ function isAllowedOrigin(origin: string, request?: Request): boolean {
   const trustedHost = parsedOrigin.protocol === 'https:'
     && TRUSTED_WEB_HOSTS.has(parsedOrigin.hostname.toLowerCase());
   const vercelPreview = parsedOrigin.protocol === 'https:'
-    && /^aurevonteam-[a-z0-9-]+-mhm23\.vercel\.app$/i.test(parsedOrigin.hostname);
+    && /^atheer-[a-z0-9-]+-mhm23\.vercel\.app$/i.test(parsedOrigin.hostname);
 
   return sameHost || configured || mobile || trustedHost || vercelPreview;
 }
