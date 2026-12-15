@@ -159,8 +159,8 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchText, setSearchText] = useState('');
   const [hintVisible, setHintVisible] = useState(false);
-  const [avoraCallOpen, setAvoraCallOpen] = useState(false);
-  const [avoraToolsOpen, setAvoraToolsOpen] = useState(false);
+  const [daleelCallOpen, setDaleelCallOpen] = useState(false);
+  const [daleelToolsOpen, setDaleelToolsOpen] = useState(false);
   const route = useHashRoute();
   const online = useOnline();
   const visibleNav = NAV;
@@ -168,7 +168,7 @@ export default function App() {
   const searchResults = SEARCH_PAGES.filter((item) => (item.label + ' ' + item.keywords).toLowerCase().includes(searchText.trim().toLowerCase()));
 
   useEffect(() => {
-    setAvoraToolsOpen(false);
+    setDaleelToolsOpen(false);
   }, [route]);
 
   useEffect(() => {
@@ -228,41 +228,41 @@ export default function App() {
         </div>
       )}
       {route !== 'assistant' && route !== 'home' && (
-        <div className="avora-launcher fixed bottom-[calc(5.2rem+env(safe-area-inset-bottom))] right-4 z-30 flex flex-col items-end gap-2 md:bottom-6 md:right-6">
-          {avoraToolsOpen && (
-            <div id="avora-launcher-menu" className="avora-launcher-menu flex min-w-[13.5rem] flex-col gap-1.5 rounded-2xl border border-line bg-card/95 p-2 shadow-2xl backdrop-blur-xl" role="group" aria-label="أدوات دليل">
+        <div className="daleel-launcher fixed bottom-[calc(5.2rem+env(safe-area-inset-bottom))] right-4 z-30 flex flex-col items-end gap-2 md:bottom-6 md:right-6">
+          {daleelToolsOpen && (
+            <div id="daleel-launcher-menu" className="daleel-launcher-menu flex min-w-[13.5rem] flex-col gap-1.5 rounded-2xl border border-line bg-card/95 p-2 shadow-2xl backdrop-blur-xl" role="group" aria-label="أدوات دليل">
               <button
                 type="button"
-                onClick={() => { setAvoraToolsOpen(false); setAvoraCallOpen(true); }}
-                className="avora-launcher-option"
+                onClick={() => { setDaleelToolsOpen(false); setDaleelCallOpen(true); }}
+                className="daleel-launcher-option"
               >
-                <span className="avora-launcher-option-icon"><Phone size={17} /></span>
+                <span className="daleel-launcher-option-icon"><Phone size={17} /></span>
                 <span><strong>مكالمة المعلم</strong><small>محادثة صوتية مباشرة</small></span>
               </button>
               <a
                 href="#/assistant"
-                onClick={() => setAvoraToolsOpen(false)}
-                className="avora-launcher-option"
+                onClick={() => setDaleelToolsOpen(false)}
+                className="daleel-launcher-option"
               >
-                <span className="avora-launcher-option-icon"><Bot size={17} /></span>
+                <span className="daleel-launcher-option-icon"><Bot size={17} /></span>
                 <span><strong>المساعد الدراسي</strong><small>محادثة وشرح وملفات</small></span>
               </a>
             </div>
           )}
           <button
             type="button"
-            aria-label={avoraToolsOpen ? "إغلاق أدوات دليل" : "فتح أدوات دليل"}
-            aria-expanded={avoraToolsOpen}
-            aria-controls="avora-launcher-menu"
-            onClick={() => setAvoraToolsOpen((open) => !open)}
-            className="avora-launcher-trigger"
+            aria-label={daleelToolsOpen ? "إغلاق أدوات دليل" : "فتح أدوات دليل"}
+            aria-expanded={daleelToolsOpen}
+            aria-controls="daleel-launcher-menu"
+            onClick={() => setDaleelToolsOpen((open) => !open)}
+            className="daleel-launcher-trigger"
           >
-            <span className="avora-launcher-trigger-icon">{avoraToolsOpen ? <X size={19} /> : <Bot size={20} />}</span>
+            <span className="daleel-launcher-trigger-icon">{daleelToolsOpen ? <X size={19} /> : <Bot size={20} />}</span>
             <span>دليل</span>
-            <ChevronDown size={15} className={avoraToolsOpen ? "rotate-180 transition-transform" : "transition-transform"} />
+            <ChevronDown size={15} className={daleelToolsOpen ? "rotate-180 transition-transform" : "transition-transform"} />
           </button>
         </div>
-      )}      <Suspense fallback={null}><VoiceTeacher open={avoraCallOpen} onClose={() => setAvoraCallOpen(false)} /></Suspense>
+      )}      <Suspense fallback={null}><VoiceTeacher open={daleelCallOpen} onClose={() => setDaleelCallOpen(false)} /></Suspense>
       {/* الشريط الجانبي (شاشات كبيرة) */}
       <aside className="app-sidebar sticky top-0 hidden h-screen w-60 shrink-0 flex-col gap-1 overflow-y-auto p-4 md:flex">
         <Brand />
@@ -307,7 +307,7 @@ export default function App() {
               <button type="button" className="btn btn-ghost !px-2 !py-1 text-xs" onClick={() => { setHintVisible(false); try { localStorage.setItem('studyflow-hint-' + route, '1'); } catch { /* لا يؤثر على الاستخدام */ } }}>فهمت</button>
             </div>
           )}
-          <Suspense fallback={<div className="grid min-h-[40vh] place-items-center text-muted" role="status">جارٍ تحميل الصفحة…</div>}>{route === 'assistant' ? <Assistant onCallOpen={() => setAvoraCallOpen(true)} /> : <Page />}</Suspense>
+          <Suspense fallback={<div className="grid min-h-[40vh] place-items-center text-muted" role="status">جارٍ تحميل الصفحة…</div>}>{route === 'assistant' ? <Assistant onCallOpen={() => setDaleelCallOpen(true)} /> : <Page />}</Suspense>
         </main>
 
         {/* شريط التنقل السفلي (جوال) */}
@@ -347,14 +347,14 @@ function OfflineChip() {
 
 function Brand() {
   return (
-    <a href="#/home" className="vayora-brand flex items-center gap-3" aria-label="مسار — الرئيسية">
-      <span className="vayora-brand-mark">
+    <a href="#/home" className="masar-brand flex items-center gap-3" aria-label="مسار — الرئيسية">
+      <span className="masar-brand-mark">
         <img src="/icon.svg" alt="" width={38} height={38} className="h-9 w-9 object-contain" />
       </span>
       <span className="flex flex-col leading-tight">
-        <span className="vayora-brand-name" dir="ltr">MASAR</span>
+        <span className="masar-brand-name" dir="ltr">MASAR</span>
         <span className="text-[10px] text-muted">مسار النهضة · منصة تعليمية</span>
-        <span className="vayora-brand-parent mt-1" dir="ltr"><span aria-hidden="true">◆</span> ATHEER</span>
+        <span className="masar-brand-parent mt-1" dir="ltr"><span aria-hidden="true">◆</span> ATHEER</span>
       </span>
     </a>
   );
