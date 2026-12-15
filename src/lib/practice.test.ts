@@ -104,6 +104,7 @@ describe('practice', () => {
     const attempts = [
       at(1, true, 1), at(2, true, 2), at(3, false, 3),
       at(1, true, 9), at(2, true, 10), at(3, true, 11), at(1, true, 12),
+      at(2, true, 13), at(3, false, 14), at(1, false, 15),
       at(4, false, 4), at(5, false, 5),
       at(6, true, 6), at(6, false, 7), at(6, false, 8),
     ];
