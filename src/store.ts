@@ -22,22 +22,13 @@ import { applyTheme } from './lib/theme';
 import { primeAudio } from './lib/sound';
 import { speak } from './lib/voice';
 import { notify, requestNotifyPermission } from './lib/notify';
-import { modeMs, type TimerMode } from './lib/timer';
+import { modeMs, persistTimerState, restoreTimerState, type TimerMode, type TimerState } from './lib/timer';
 import { toDateKey } from './lib/utils';
 import { cardDue, nextStep, sanitizeIntervals, scheduleNext } from './lib/spaced';
 import { DEFAULT_MAX } from './lib/calc';
 import { missingBranchSubjects } from './lib/bac';
 import { importBackup as writeBackup, parseBackup } from './lib/backup';
 import type { ExportedQuestion } from './lib/questionsIO';
-
-export interface TimerState {
-  mode: TimerMode;
-  running: boolean;
-  endAt: number | null;
-  remainingMs: number;
-  subjectId: number | null;
-  cycles: number;
-}
 
 type NewTask = Omit<Task, 'id' | 'done'>;
 type NewExam = Omit<Exam, 'id'>;
@@ -187,7 +178,7 @@ export const useApp = create<AppState>((set, get) => {
       const settings = await readSettings();
       await loadAll();
       applyTheme(settings.theme);
-      set({ settings, timer: initialTimer(settings), ready: true });
+      set({ settings, timer: restoreTimerState(settings) ?? initialTimer(settings), ready: true });
     },
 
     updateSettings: async (patch) => {
@@ -602,4 +593,10 @@ export const useApp = create<AppState>((set, get) => {
       else notify('انتهت الاستراحة', 'هيا نبدأ جلسة تركيز جديدة.');
     },
   };
+});
+
+
+// Keep timer state across reloads without moving the main study database out of IndexedDB.
+useApp.subscribe((state, previous) => {
+  if (state.timer !== previous.timer) persistTimerState(state.timer);
 });
