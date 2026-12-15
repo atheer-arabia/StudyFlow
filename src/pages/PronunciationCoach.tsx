@@ -46,18 +46,6 @@ const LESSONS: LetterLesson[] = [
 
 const GROUPS = ['الكل', 'الحلق', 'أقصى اللسان', 'وسط اللسان', 'حافة اللسان', 'طرف اللسان', 'الشفتان'];
 
-function normalizeArabic(value: string): string {
-  return value
-    .normalize('NFKC')
-    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
-    .replace(/[إأآٱ]/g, 'ا')
-    .replace(/[ىي]/g, 'ي')
-    .replace(/[\u200f\u200e]/g, '')
-    .replace(/[،؛؟,.!؟:]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
 export default function PronunciationCoach() {
   const [selectedGroup, setSelectedGroup] = useState('الكل');
   const [selectedLetter, setSelectedLetter] = useState('ع');
