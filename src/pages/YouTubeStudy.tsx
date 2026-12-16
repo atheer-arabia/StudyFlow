@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Browser } from '@capacitor/browser';
 import { Capacitor } from '@capacitor/core';
-import { Download, ExternalLink, Youtube, Compass, MessageCircle, Mic, MicOff, Send, Loader2 } from 'lucide-react';
+import { ExternalLink, Youtube, Compass, MessageCircle, Mic, MicOff, Send, Loader2 } from 'lucide-react';
 import { PageTitle } from '../components/ui';
 import { askVideo, requestQuiz } from '../lib/chatStore';
 import { parseGeneratedQuiz, type ExportedQuestion } from '../lib/questionsIO';
@@ -129,6 +129,8 @@ export default function YouTubeStudy() {
     setAnswer('');
     setTranscript('');
     setLiveText('');
+    setQuickQuiz([]);
+    setQuickAnswers({});
 
     if (Capacitor.isNativePlatform()) {
       try {
@@ -234,12 +236,12 @@ export default function YouTubeStudy() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-4">
-      <PageTitle title="YouTube داخل MASAR" subtitle="تصفّح YouTube وابحث عن الدروس وشاهدها من داخل تجربة MASAR." />
+      <PageTitle title="التعلّم من الفيديو" subtitle="شاهد الدرس، حوّل شرحه إلى نص، ثم اسأل دليل واختبر فهمك." />
 
       <section className="card space-y-3">
         <div className="flex items-center gap-2">
           <Youtube size={22} className="text-rose-500" />
-          <h2 className="font-bold">تصفّح YouTube من داخل MASAR</h2>
+          <h2 className="font-bold">تصفّح YouTube</h2>
         </div>
         <p className="text-sm leading-6 text-muted">
           افتح واجهة YouTube لتبحث عن الفيديوهات وتتصفحها وتشاهدها. في تطبيق Android تُفتح نافذة تصفح مدمجة؛ أما نسخة الويب فقد تفتح YouTube في تبويب جديد بسبب قيود المتصفح.
@@ -250,11 +252,11 @@ export default function YouTubeStudy() {
       </section>
 
       <section className="card space-y-3">
-        <h2 className="font-bold">مشاهدة فيديو داخل MASAR</h2>
+        <h2 className="font-bold">مشاهدة فيديو</h2>
         <label className="label" htmlFor="youtube-url">رابط الفيديو</label>
         <input id="youtube-url" className="input" type="url" dir="ltr" inputMode="url"
           placeholder="https://www.youtube.com/watch?v=..." value={url}
-          onChange={event => { setUrl(event.target.value); setTranscript(''); setAnswer(''); setError(''); }} />
+          onChange={event => { setUrl(event.target.value); setTranscript(''); setAnswer(''); setError(''); setQuickQuiz([]); setQuickAnswers({}); }} />
         {videoId ? (
           <>
             <div className="aspect-video overflow-hidden rounded-xl bg-black">
@@ -266,9 +268,6 @@ export default function YouTubeStudy() {
             <div className="flex flex-wrap gap-2">
               <a className="btn btn-ghost" href={videoUrl} target="_blank" rel="noreferrer">
                 <ExternalLink size={16} /> فتح على YouTube
-              </a>
-              <a className="btn btn-ghost" href={videoUrl} target="_blank" rel="noreferrer">
-                <Download size={16} /> خيارات التنزيل الرسمية
               </a>
             </div>
             <p className="text-xs leading-5 text-muted">
