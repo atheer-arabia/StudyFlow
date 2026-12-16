@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AudioLines, BookOpen, CheckCircle2, Mic, MicOff, RotateCcw, Volume2 } from 'lucide-react';
+import { AudioLines, BookOpen, Mic, MicOff, RotateCcw, Volume2 } from 'lucide-react';
 import { PageTitle } from '../components/ui';
 import { canListen, canSpeak, listen, prepareVoice, speak, stopSpeaking } from '../lib/voice';
 
@@ -46,18 +46,6 @@ const LESSONS: LetterLesson[] = [
 
 const GROUPS = ['الكل', 'الحلق', 'أقصى اللسان', 'وسط اللسان', 'حافة اللسان', 'طرف اللسان', 'الشفتان'];
 
-function normalizeArabic(value: string): string {
-  return value
-    .normalize('NFKC')
-    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
-    .replace(/[إأآٱ]/g, 'ا')
-    .replace(/[ىي]/g, 'ي')
-    .replace(/[\u200f\u200e]/g, '')
-    .replace(/[،؛؟,.!؟:]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
 export default function PronunciationCoach() {
   const [selectedGroup, setSelectedGroup] = useState('الكل');
   const [selectedLetter, setSelectedLetter] = useState('ع');
@@ -67,7 +55,6 @@ export default function PronunciationCoach() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [practiceCount, setPracticeCount] = useState(0);
-  const [recognized, setRecognized] = useState(false);
   const stopRef = useRef<(() => void) | null>(null);
   const transcriptRef = useRef('');
 
@@ -101,7 +88,6 @@ export default function PronunciationCoach() {
       setFeedback('');
       setHeard('');
       transcriptRef.current = '';
-      setRecognized(false);
       setBusy(true);
       await prepareVoice();
       setBusy(false);
@@ -119,13 +105,7 @@ export default function PronunciationCoach() {
             setFeedback('لم ألتقط كلمات واضحة. استمع إلى المثال مرة أخرى، ثم أعد المحاولة بهدوء.');
             return;
           }
-          const expected = normalizeArabic(lesson.practice);
-          const actual = normalizeArabic(result);
-          const matched = expected.split(' ').filter(Boolean).some(word => actual.includes(word));
-          setRecognized(matched);
-          setFeedback(matched
-            ? 'التقط النظام كلمة أو أكثر من كلمات التدريب. أعد المحاولة ببطء، وركّز على موضع اللسان والشفتين الموضّح أعلاه.'
-            : 'لم تتطابق الكلمات الملتقطة مع المثال بوضوح. استمع للنموذج وكرّر الكلمات على مهل.');
+          setFeedback('تم التقاط نص تقريبي. قارنه بالنص الأصلي بنفسك؛ هذا التفريغ لا يقيس صحة مخرج الحرف أو صفاته.');
         },
       });
     } catch (cause) {
@@ -152,7 +132,7 @@ export default function PronunciationCoach() {
             <p className="text-xs leading-5 text-muted">استمع ← لاحظ موضع النطق ← كرّر ← راجع الكلمات التي التقطها الجهاز.</p>
           </div>
         </div>
-        <p className="text-xs leading-6 text-muted">ملاحظة مهمة: التعرّف الصوتي يساعد على متابعة الكلمات المسموعة، لكنه لا يقيس دقة مخرج الحرف أو صفاته قياساً صوتياً متخصصاً. استخدم إرشادات النطق والتدريب السمعي، ولا تعتبر ظهور الكلمة حكماً نهائياً على صحة المخرج.</p>
+        <p className="text-xs leading-6 text-muted">ملاحظة مهمة: التعرّف الصوتي يعرض تفريغاً تقريبياً لما سمعه الجهاز فقط؛ لا يقيس دقة مخرج الحرف أو صفاته. استخدمه لمراجعة الكلمات، واعتمد على الاستماع والتوجيه التعليمي لتصحيح النطق.</p>
       </section>
 
       <section className="space-y-3">
@@ -165,7 +145,7 @@ export default function PronunciationCoach() {
         </div>
         <div className="grid grid-cols-5 gap-2 sm:grid-cols-7 md:grid-cols-10">
           {visibleLessons.map(item => (
-            <button key={item.letter} type="button" onClick={() => { setSelectedLetter(item.letter); setHeard(''); transcriptRef.current = ''; setFeedback(''); setError(''); setRecognized(false); stopPractice(); stopSpeaking(); }} aria-pressed={selectedLetter === item.letter} className={`grid aspect-square place-items-center rounded-xl border text-2xl font-bold transition ${selectedLetter === item.letter ? 'border-accent bg-accent/15 text-accent shadow-sm' : 'border-line bg-card text-main hover:border-accent/50'}`}>
+            <button key={item.letter} type="button" onClick={() => { setSelectedLetter(item.letter); setHeard(''); transcriptRef.current = ''; setFeedback(''); setError(''); stopPractice(); stopSpeaking(); }} aria-pressed={selectedLetter === item.letter} className={`grid aspect-square place-items-center rounded-xl border text-2xl font-bold transition ${selectedLetter === item.letter ? 'border-accent bg-accent/15 text-accent shadow-sm' : 'border-line bg-card text-main hover:border-accent/50'}`}>
               {item.letter}
             </button>
           ))}
@@ -200,7 +180,7 @@ export default function PronunciationCoach() {
         <div className="flex flex-wrap gap-2">
           {!listening ? (
             <button type="button" onClick={() => void startPractice()} disabled={busy || !canListen()} className="btn btn-primary inline-flex items-center gap-2">
-              <Mic size={17} /> {busy ? 'جارٍ تجهيز الميكروفون…' : 'ابدأ التدريب بصوتك'}
+              <Mic size={17} /> {busy ? 'جارٍ تجهيز الميكروفون…' : 'ابدأ القراءة بصوتك'}
             </button>
           ) : (
             <button type="button" onClick={stopPractice} className="btn btn-danger inline-flex items-center gap-2">
@@ -213,7 +193,7 @@ export default function PronunciationCoach() {
         </div>
         {listening && <p className="text-sm text-accent" role="status">يستمع الآن… اقرأ جملة التدريب بصوت واضح.</p>}
         {heard && <div className="rounded-xl border border-line p-3"><p className="text-xs text-muted">الكلمات التي التقطها النظام</p><p className="mt-1 text-sm font-semibold">{heard}</p></div>}
-        {feedback && <div className={`rounded-xl border p-3 text-sm leading-6 ${recognized ? 'border-emerald-500/25 bg-emerald-500/5' : 'border-line bg-base'}`} role="status">{recognized && <CheckCircle2 size={16} className="mb-1 inline ml-1 text-emerald-500" />}{feedback}</div>}
+        {feedback && <p className="rounded-xl border border-line bg-base p-3 text-sm leading-6" role="status">{feedback}</p>}
         {error && <p className="rounded-xl border border-red-500/25 bg-red-500/5 p-3 text-sm text-red-500" role="alert">{error}</p>}
         <p className="text-[11px] text-muted">محاولاتك في هذه الجلسة: {practiceCount}</p>
       </section>

@@ -1,8 +1,7 @@
 import { useMemo } from 'react';
 import { Bot, CalendarClock, Check, Circle, Flame, Gauge, ListChecks, Repeat, ShieldCheck, Target } from 'lucide-react';
 import { useApp } from '../store';
-import { TaskRow } from '../components/TaskRow';
-import { Empty, PageTitle, ProgressRing } from '../components/ui';
+import { PageTitle, ProgressRing } from '../components/ui';
 import { computeStreak, minutesByDay } from '../lib/stats';
 import { backupReminderDue, dailyPhrase, motivationMessage, SLOGAN } from '../lib/motivation';
 import { currentMistakes, dailyResult } from '../lib/practice';
@@ -74,7 +73,7 @@ export default function Dashboard() {
       </div>
 
       <a href="#/today" className="card flex items-center justify-between gap-3 border-accent/30 bg-accent/5 transition hover:border-accent">
-        <div><p className="font-bold">لوحة يومي الدراسي</p><p className="mt-1 text-xs text-muted">مهامك ومراجعاتك ووقت تركيزك في شاشة واحدة.</p></div>
+        <div><p className="font-bold">لوحة يومي الدراسي</p><p className="mt-1 text-xs text-muted">افتح مهامك ومراجعاتك وتفاصيل يومك الدراسي.</p></div>
         <span className="btn btn-primary shrink-0 !px-3 !py-2 text-xs">افتح يومي ←</span>
       </a>
 
@@ -105,24 +104,6 @@ export default function Dashboard() {
             <p className="mt-1 text-xs text-muted">{SLOGAN}</p>
           </div>
         </div>
-      </section>
-
-      <section className="card">
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-bold">مهام اليوم</h2>
-          <a href="#/plan" className="text-sm text-accent">
-            فتح الخطة
-          </a>
-        </div>
-        {todayTasks.length === 0 ? (
-          <Empty>لا مهام لليوم. أضف مهمة من صفحة الخطة.</Empty>
-        ) : (
-          <ul className="space-y-2">
-            {todayTasks.map((t) => (
-              <TaskRow key={t.id} task={t} />
-            ))}
-          </ul>
-        )}
       </section>
 
       <details className="card group">
