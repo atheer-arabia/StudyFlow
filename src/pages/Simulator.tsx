@@ -62,7 +62,7 @@ export default function Simulator() {
     void (async () => {
       for (let i = 0; i < d.length; i++) {
         const picked = a[i];
-        if (picked !== null) await recordAttempt(d[i], picked === d[i].answerIndex);
+        if (picked !== null) await recordAttempt(d[i], picked === d[i].answerIndex, picked);
       }
       await saveResult({
         kind: 'simulator',

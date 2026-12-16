@@ -20,6 +20,15 @@ describe('practice', () => {
     expect(currentMistakes([], questions)).toEqual([]);
   });
 
+  it('uses the higher attempt id to resolve equal timestamps', () => {
+    const qs = [q(1), q(2)];
+    const attempts = [
+      { ...at(1, true, 100), id: 10 }, { ...at(1, false, 100), id: 11 },
+      { ...at(2, false, 100), id: 20 }, { ...at(2, true, 100), id: 21 },
+    ];
+    expect(currentMistakes(attempts, qs).map((x) => x.id)).toEqual([1]);
+  });
+
   it('mistakesBySubject counts per subject', () => {
     const m = mistakesBySubject([q(1, 1), q(2, 1), q(3, 2)]);
     expect(m.get(1)).toBe(2);
@@ -93,6 +102,20 @@ describe('practice', () => {
     expect(w[0].unit).toBe('الحركة');
     expect(w[0].questions.map((x) => x.id)).toEqual([1, 2]);
     expect(Math.round(w[0].accuracy * 100)).toBe(33);
+  });
+
+  it('mistakesPrompt includes the selected wrong answer when it is recorded', () => {
+    const question = { ...q(1), options: ['خاطئة', 'صحيحة'], answerIndex: 1 };
+    const prompt = mistakesPrompt([question], () => 'الرياضيات', [
+      { ...at(1, false, 10), id: 1, selectedIndex: 0 },
+    ]);
+    expect(prompt).toContain('إجابة الطالب: خاطئة');
+    expect(prompt).toContain('الإجابة الصحيحة: صحيحة');
+  });
+
+  it('mistakesPrompt explicitly marks the selected answer as unavailable for legacy attempts', () => {
+    const prompt = mistakesPrompt([q(1)], () => 'الفيزياء', [at(1, false, 1)]);
+    expect(prompt).toContain('إجابة الطالب: غير مسجل في هذه المحاولة');
   });
 
   it('mistakesPrompt lists at most 6 questions with the correct answer', () => {
