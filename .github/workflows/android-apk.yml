@@ -3,7 +3,7 @@ name: Build MASAR Android APK
 on:
   workflow_dispatch:
   push:
-    branches: ["main"]
+    branches: ["main", "release/masar-blue-1.0.4"]
     paths:
       - "src/**"
       - "public/**"
