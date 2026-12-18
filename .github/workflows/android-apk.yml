@@ -3,7 +3,7 @@ name: Build MASAR Android APK
 on:
   workflow_dispatch:
   push:
-    branches: ["main", "release/masar-blue-1.0.4"]
+    branches: ["main", "release/masar-blue-1.0.4", "release/masar-water-1.0.5"]
     paths:
       - "src/**"
       - "public/**"
@@ -117,7 +117,7 @@ jobs:
       - name: Upload signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: MASAR-1.0.4-Signed-APK
+          name: MASAR-1.0.5-Water-Signed-APK
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
