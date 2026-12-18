@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22.1)
-project(vayora_whisper LANGUAGES C CXX)
+project(masar_whisper LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -22,10 +22,10 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(whisper_cpp)
 
-add_library(vayora_whisper SHARED whisper_jni.cpp)
-target_include_directories(vayora_whisper PRIVATE
+add_library(masar_whisper SHARED whisper_jni.cpp)
+target_include_directories(masar_whisper PRIVATE
     ${whisper_cpp_SOURCE_DIR}/include
     ${whisper_cpp_SOURCE_DIR}/ggml/include
 )
 find_library(android-log log)
-target_link_libraries(vayora_whisper PRIVATE whisper android ${android-log})
+target_link_libraries(masar_whisper PRIVATE whisper android ${android-log})

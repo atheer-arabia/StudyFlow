@@ -74,7 +74,7 @@ async function serveFrontend(pathname: string, method: string, outgoing: import(
     }
   }
 
-  const isHashedAsset = /\\.[a-f0-9]{8,}\\./i.test(servedPath);
+  const isHashedAsset = /\.[a-f0-9]{8,}\./i.test(servedPath);
   outgoing.writeHead(200, {
     'content-type': MIME_TYPES[extname(servedPath).toLowerCase()] || 'application/octet-stream',
     'content-length': body.byteLength,
