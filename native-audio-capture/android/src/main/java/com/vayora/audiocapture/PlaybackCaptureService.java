@@ -49,7 +49,7 @@ public final class PlaybackCaptureService extends Service {
             : new Notification.Builder(this);
         Notification notification = builder
             .setSmallIcon(android.R.drawable.ic_btn_speak_now)
-            .setContentTitle("MASAR — AVORA")
+            .setContentTitle("MASAR | دليل")
             .setContentText("يحلّل صوت الفيديو المسموح به من النظام")
             .setOngoing(true)
             .setCategory(Notification.CATEGORY_SERVICE)
