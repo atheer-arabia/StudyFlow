@@ -2,7 +2,7 @@ name: Build ATHEER MASAR Android Debug APK
 
 on:
   push:
-    branches: ["atheer-masar-brand-preview", "feat/syrian-university-guide", "feat/masar-dalil-call-redesign", "feat/masar-full-redesign-preview", "fix/masar-release-readiness"]
+    branches: ["atheer-masar-brand-preview", "feat/syrian-university-guide", "feat/masar-dalil-call-redesign", "feat/masar-full-redesign-preview", "fix/masar-release-readiness", "work/masar-base-apk-water-1.0.4"]
     paths:
       - "src/**"
       - "public/**"
@@ -92,20 +92,20 @@ jobs:
           APK="android/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
           BADGING="$($ANDROID_HOME/build-tools/35.0.0/aapt dump badging "$APK")"
-          echo "$BADGING" | grep -F "package: name='com.atheer.masar' versionCode='5' versionName='1.0'"
+          echo "$BADGING" | grep -F "package: name='com.atheer.masar' versionCode='7' versionName='1.0.4'"
 
       - name: Prepare named APK
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p release
-          cp android/app/build/outputs/apk/debug/app-debug.apk "release/تحديث 1.0.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "release/MASAR-DEBUG-1.0.4.apk"
 
       - name: Upload named APK
         uses: actions/upload-artifact@v4
         with:
-          name: مسار البداية - تحديث 1.0
-          path: release/تحديث 1.0.apk
+          name: MASAR-DEBUG-1.0.4
+          path: release/MASAR-DEBUG-1.0.4.apk
           if-no-files-found: error
           retention-days: 14
 
