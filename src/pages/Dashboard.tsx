@@ -82,7 +82,7 @@ export default function Dashboard() {
         <div className="dashboard-orb dashboard-orb-one" aria-hidden="true" />
         <div className="dashboard-orb dashboard-orb-two" aria-hidden="true" />
         <div className="relative z-10">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-2"><p className="text-xs font-semibold text-accent">✦ مساحة إنجازك اليومية</p><span className="rounded-full border border-accent/25 bg-accent/5 px-3 py-1 text-[9px] font-black tracking-[0.16em] text-accent" dir="ltr">MASAR · ATHEER</span></div>
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2"><p className="text-xs font-semibold text-accent">✦ مساحة إنجازك اليومية</p><span className="rounded-full border border-accent/25 bg-accent/5 px-3 py-1 text-[9px] font-black tracking-[0.16em] text-accent" dir="ltr">MASAR · BY ATHEER</span></div>
           <div className="flex flex-col items-center gap-5 sm:flex-row sm:justify-between">
             <div className="order-2 flex-1 text-center sm:order-1 sm:text-start">
               <p className="text-sm text-muted">مدة دراستك اليوم</p>
@@ -244,12 +244,12 @@ export default function Dashboard() {
           </p>
         </div>
       </a>
-      <a href="#/about" className="group relative block overflow-hidden rounded-3xl border border-accent/25 bg-gradient-to-br from-[#101b2b] via-[#17283d] to-[#26364b] p-5 text-white shadow-xl shadow-slate-950/15 transition hover:-translate-y-0.5 hover:border-amber-200/45 sm:p-6" aria-label="اكتشف مسار">
+      <a href="#/about" className="group relative block overflow-hidden rounded-3xl border border-accent/25 bg-gradient-to-br from-[#101b2b] via-[#17283d] to-[#26364b] p-5 text-white shadow-xl shadow-slate-950/15 transition hover:-translate-y-0.5 hover:border-amber-200/45 sm:p-6" aria-label="اكتشف منظومة ATHEER وMASAR ودليل">
         <div className="pointer-events-none absolute -left-12 -top-16 h-40 w-40 rounded-full bg-amber-300/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-16 -right-10 h-40 w-40 rounded-full bg-slate-300/10 blur-3xl" />
         <div className="relative">
           <div className="text-center">
-            <p className="text-[9px] font-black tracking-[0.28em] text-amber-200/80" dir="ltr">ATHEER · MASAR</p>
+            <p className="text-[9px] font-black tracking-[0.28em] text-amber-200/80" dir="ltr">THE ATHEER ECOSYSTEM</p>
             <h2 className="mt-2 text-lg font-black sm:text-xl">منظومة تعليمية بتكامل أذكى</h2>
             <p className="mt-1 text-xs text-slate-300">شركة تقود، منصة تجمع، وذكاء يساند رحلتك.</p>
           </div>
@@ -271,7 +271,7 @@ export default function Dashboard() {
             </div>
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t border-white/10 pt-3 text-[10px] font-semibold text-slate-200 sm:text-xs">
-            <span>أثير تطوّر</span><span className="text-slate-500">·</span><span>مسار تنظّم</span><span className="text-slate-500">·</span><span>دليل يساند</span>
+            <span>ATHEER تقود</span><span className="text-slate-500">·</span><span>MASAR تجمع</span><span className="text-slate-500">·</span><span>دليل تساعد</span>
           </div>
           <p className="mt-2 text-center text-[10px] font-bold text-amber-200 transition group-hover:text-white">اكتشف كيف تعمل المنظومة معاً ←</p>
         </div>
