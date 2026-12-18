@@ -16,7 +16,7 @@ on:
       - feat/syrian-university-guide
       - feat/masar-dalil-call-redesign
       - fix/masar-release-readiness
-      - design/masar-water-ui
+      - design/masar-water-ui\n      - work/masar-base-apk-water-1.0.4
   pull_request:
     branches:
       - feat/masar-full-redesign-preview
