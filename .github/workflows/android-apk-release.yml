@@ -4,7 +4,9 @@ on:
   push:
     branches: ["fix/masar-dalil-reliability", "design/masar-water-ui", "work/masar-base-apk-water-1.0.4"]
     paths:
-      - ".github/workflows/android-apk-release.yml"\n      - "src/index.css"\n      - "package.json"
+      - ".github/workflows/android-apk-release.yml"
+      - "src/index.css"
+      - "package.json"
       - "android/app/src/main/res/values/**"
       - "android/app/src/main/res/values-en/**"
       - "native-audio-capture/android/src/main/java/**"
