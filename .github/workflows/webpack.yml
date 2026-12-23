@@ -10,6 +10,7 @@ on:
     branches:
       - main
       - titan-enhancements
+      - release/masar-water-1.0.5
 
 permissions:
   contents: read
