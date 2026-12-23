@@ -55,7 +55,6 @@ export function cleanForSpeech(text: string): string {
     // Remove textual emoji shortcodes if a model emits them instead of Unicode glyphs.
     .replace(/:[a-z0-9_+-]{2,}:/gi, ' ')
     .replace(/\bدليل\b/gi, 'دليل')
-    .replace(/\bمسار\b/gi, 'فايورا')
     .replace(/[*#_`>~|]/g, ' ')
     .replace(/https?:\/\/\S+/gi, 'رابط')
     .replace(/\s+/g, ' ')
