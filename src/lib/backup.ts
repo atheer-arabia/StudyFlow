@@ -29,8 +29,29 @@ export async function exportBackup(): Promise<string> {
   return JSON.stringify(file);
 }
 
+/** حد أقصى لحجم ملف النسخة الاحتياطية قبل محاولة تحليله. */
+export const MAX_BACKUP_CHARS = 20 * 1024 * 1024;
+const MAX_BACKUP_ROWS = 100_000;
+const MAX_TOTAL_BACKUP_ROWS = 250_000;
+const PRIMARY_KEYS: Record<(typeof BACKUP_TABLES)[number], string> = {
+  subjects: 'id',
+  tasks: 'id',
+  sessions: 'id',
+  exams: 'id',
+  questions: 'id',
+  attempts: 'id',
+  settings: 'key',
+  lessons: 'id',
+  cards: 'id',
+  marks: 'subjectId',
+  results: 'id',
+};
+
 /** يتحقق من النص ويرمي خطأ بالعربية إن لم يكن نسخة صالحة */
 export function parseBackup(json: string): BackupFile {
+  if (typeof json !== 'string' || json.length === 0 || json.length > MAX_BACKUP_CHARS) {
+    throw new Error('حجم ملف النسخة الاحتياطية غير صالح أو يتجاوز الحد المسموح');
+  }
   let raw: unknown;
   try {
     raw = JSON.parse(json);
@@ -38,10 +59,41 @@ export function parseBackup(json: string): BackupFile {
     throw new Error('الملف ليس نسخة احتياطية صالحة');
   }
   const o = raw as Partial<BackupFile> | null;
-  if (!o || o.app !== 'studyflow' || o.version !== 1 || typeof o.tables !== 'object' || o.tables === null)
-    throw new Error('الملف ليس نسخة احتياطية من StudyFlow');
+  if (
+    !o ||
+    typeof o !== 'object' ||
+    o.app !== 'studyflow' ||
+    o.version !== 1 ||
+    !Number.isFinite(o.exportedAt) ||
+    typeof o.tables !== 'object' ||
+    o.tables === null ||
+    Array.isArray(o.tables)
+  ) {
+    throw new Error('الملف ليس نسخة احتياطية صالحة من StudyFlow');
+  }
+
+  const tableNames = Object.keys(o.tables);
+  if (tableNames.some((name) => !BACKUP_TABLES.includes(name as (typeof BACKUP_TABLES)[number]))) {
+    throw new Error('النسخة تحتوي على جداول غير معروفة');
+  }
+
+  let totalRows = 0;
   for (const name of BACKUP_TABLES) {
-    if (!Array.isArray(o.tables[name])) throw new Error(`النسخة ناقصة: الجدول «${name}» مفقود`);
+    const rows = o.tables[name];
+    if (!Array.isArray(rows)) throw new Error(`النسخة ناقصة: الجدول «${name}» مفقود`);
+    if (rows.length > MAX_BACKUP_ROWS || (totalRows += rows.length) > MAX_TOTAL_BACKUP_ROWS) {
+      throw new Error('النسخة الاحتياطية تحتوي على عدد سجلات يتجاوز الحد المسموح');
+    }
+    const key = PRIMARY_KEYS[name];
+    for (const row of rows) {
+      if (!row || typeof row !== 'object' || Array.isArray(row) || Object.getPrototypeOf(row) !== Object.prototype) {
+        throw new Error(`النسخة تحتوي على سجل غير صالح في جدول «${name}»`);
+      }
+      const value = (row as Record<string, unknown>)[key];
+      if (name === 'settings' ? value !== 'app' : typeof value !== 'number' || !Number.isSafeInteger(value) || value < 0) {
+        throw new Error(`النسخة تحتوي على مفتاح غير صالح في جدول «${name}»`);
+      }
+    }
   }
   return o as BackupFile;
 }
