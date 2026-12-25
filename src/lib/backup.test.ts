@@ -27,10 +27,53 @@ describe('backup', () => {
 
   it('rejects invalid files with Arabic messages', () => {
     expect(() => parseBackup('not json')).toThrow('الملف ليس نسخة احتياطية صالحة');
-    expect(() => parseBackup('{"app":"other"}')).toThrow('ليس نسخة احتياطية من StudyFlow');
+    expect(() => parseBackup('{"app":"other"}')).toThrow('نسخة احتياطية صالحة من StudyFlow');
     expect(() =>
       parseBackup(JSON.stringify({ app: 'studyflow', version: 1, exportedAt: 0, tables: {} })),
     ).toThrow('النسخة ناقصة');
+  });
+
+  it('rejects oversized backup text before parsing', () => {
+    expect(() => parseBackup(' '.repeat(20 * 1024 * 1024 + 1))).toThrow('يتجاوز الحد المسموح');
+  });
+
+  it('rejects non-object records and invalid primary keys', () => {
+    const base = {
+      app: 'studyflow',
+      version: 1,
+      exportedAt: Date.now(),
+      tables: {
+        subjects: [],
+        tasks: [{ id: 'not-a-number', title: 'مهمة' }],
+        sessions: [],
+        exams: [],
+        questions: [],
+        attempts: [],
+        settings: [{ key: 'app' }],
+        lessons: [],
+        cards: [],
+        marks: [],
+        results: [],
+      },
+    };
+    expect(() => parseBackup(JSON.stringify(base))).toThrow('مفتاح غير صالح');
+
+    base.tables.tasks = [null] as unknown as typeof base.tables.tasks;
+    expect(() => parseBackup(JSON.stringify(base))).toThrow('سجل غير صالح');
+  });
+
+  it('rejects unknown backup tables', () => {
+    const valid = JSON.parse(JSON.stringify({
+      app: 'studyflow',
+      version: 1,
+      exportedAt: Date.now(),
+      tables: Object.fromEntries([
+        'subjects', 'tasks', 'sessions', 'exams', 'questions', 'attempts',
+        'settings', 'lessons', 'cards', 'marks', 'results',
+      ].map((name) => [name, []])),
+    }));
+    valid.tables.injected = [];
+    expect(() => parseBackup(JSON.stringify(valid))).toThrow('جداول غير معروفة');
   });
 
   it('importBackup replaces existing rows', async () => {
